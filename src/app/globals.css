@@ -1,103 +1,170 @@
 @import "tailwindcss";
 @source not "../../banners"; /* Marketing banners are standalone HTML; their classes must not reach the site CSS. */
 
-/* `light:` styles apply under the light theme only (for the few things that differ beyond the tokens). */
-@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+/* `dark:` styles apply under the dark theme only (for the few things that differ beyond the tokens). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * VersaLabs Studio design tokens. The palette is the brand's and stays as it is: a near-black and white monochrome
- * base with zinc greys, and colour only for status (emerald live, amber early, violet in development, red errors).
- * Dark is the default. The light theme is the same system inverted, chosen with the switch in the header and kept in
- * the browser (data-theme on <html>, set before the first paint by the script in src/app/layout.tsx).
+ * VersaLabs Studio design tokens (v3, December 2026).
  *
- * Components use the semantic names below (bg-surface, text-fg-3, border-line ...), never raw hex or zinc classes.
- * docs/03-UI-UX-GUIDELINES.md describes the system.
+ * The page is a cool, light ground with white cards. Everything loud happens inside panels: large rounded blocks of one
+ * flat colour, with the real product on them. Light is the default; the dark theme is chosen with the switch in the
+ * header and kept in the browser (data-theme on <html>, set before the first paint by the script in src/app/layout.tsx).
+ *
+ * The one idea to know: a panel is a scope. `.ink` and every `.tint-*` class below redefine the same tokens the page
+ * uses (--bg, --fg, --line, --btn ...), so text-foreground, a border or a button inside a panel takes that panel's
+ * colours with no special class. Components use the semantic names (bg-surface, text-fg-3, border-line ...), never raw
+ * hex or zinc classes. scripts/check-contrast.mjs reads this file and fails if any text pair drops below AA.
+ *
+ * Flat colour only: no gradients, glows, blurs or textures. docs/03-UI-UX-GUIDELINES.md describes the system.
  */
 
 :root {
-  color-scheme: dark;
-
-  /* Surfaces: the page, then two steps up. */
-  --bg: #0d0d0f;
-  --surface: #161618;
-  --surface-2: #1c1c1f;
-  --muted: #27272a;
-
-  /* Text, from headings down to the smallest label. Each passes AA on every surface above. */
-  --fg: #ffffff;
-  --fg-2: #d4d4d8;
-  --fg-3: #a1a1aa;
-  --fg-4: #8e8e98;
-
-  /* Hairlines and hover washes. */
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.16);
-  --wash: rgba(255, 255, 255, 0.04);
-  --grid: rgba(255, 255, 255, 0.045);
-
-  /* Status. */
-  --ok: #34d399;
-  --ok-bg: rgba(16, 185, 129, 0.1);
-  --ok-line: rgba(16, 185, 129, 0.28);
-  --warn: #fbbf24;
-  --warn-bg: rgba(245, 158, 11, 0.1);
-  --warn-line: rgba(245, 158, 11, 0.28);
-  --dev: #a78bfa;
-  --dev-bg: rgba(139, 92, 246, 0.12);
-  --dev-line: rgba(139, 92, 246, 0.32);
-  --err: #fca5a5;
-  --err-bg: rgba(239, 68, 68, 0.1);
-  --err-line: rgba(239, 68, 68, 0.32);
-
-  /* The logo mark's facets (src/components/layout/Logo.tsx): the light variant of the mark on dark. */
-  --logo-1: #a1a1aa;
-  --logo-2: #fafafa;
-  --logo-3: #52525b;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
-}
-
-:root[data-theme="light"] {
   color-scheme: light;
 
-  --bg: #ffffff;
-  --surface: #f5f5f6;
-  --surface-2: #ebebed;
-  --muted: #d4d4d8;
+  /* Surfaces: the ground, a card, and a recessed area. */
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #e7ebf3;
+  --muted: #d3d9e5;
 
+  /* Text, from headings down to the smallest label. Each passes AA on every surface above. */
   --fg: #0d0d0f;
-  --fg-2: #3f3f46;
-  --fg-3: #52525b;
-  --fg-4: #5c5c64;
+  --fg-2: #30333c;
+  --fg-3: #525763;
+  --fg-4: #5d6270;
 
+  /* Hairlines and hover washes. */
   --line: rgba(13, 13, 15, 0.1);
   --line-2: rgba(13, 13, 15, 0.2);
-  --wash: rgba(13, 13, 15, 0.04);
-  --grid: rgba(13, 13, 15, 0.06);
+  --wash: rgba(13, 13, 15, 0.05);
 
-  --ok: #047857;
-  --ok-bg: rgba(4, 120, 87, 0.08);
-  --ok-line: rgba(4, 120, 87, 0.3);
-  --warn: #92400e;
-  --warn-bg: rgba(180, 83, 9, 0.08);
-  --warn-line: rgba(180, 83, 9, 0.3);
-  --dev: #6d28d9;
-  --dev-bg: rgba(109, 40, 217, 0.08);
-  --dev-line: rgba(109, 40, 217, 0.3);
+  /* The accent: cobalt. --accent is text and links on the ground; --btn is a filled button. */
+  --accent: #1f4dff;
+  --accent-soft: #dfe6ff;
+  --btn: #1f4dff;
+  --btn-hover: #1338d6;
+  --btn-fg: #ffffff;
+
+  /* Status and form errors. */
+  --ok: #0a7a55;
+  --dev: #5b3df5;
   --err: #b91c1c;
-  --err-bg: rgba(185, 28, 28, 0.07);
-  --err-line: rgba(185, 28, 28, 0.3);
+  --err-bg: #fdecec;
+  --err-line: #e3a1a1;
 
+  /* A phone's bezel. */
+  --bezel: #0d0d0f;
+
+  /* The logo mark's facets (src/components/layout/Logo.tsx): the brand kit's on-light colours. */
   --logo-1: #52525b;
   --logo-2: #0d0d0f;
   --logo-3: #a1a1aa;
-  --shadow: 0 1px 2px rgba(13, 13, 15, 0.06), 0 12px 32px -12px rgba(13, 13, 15, 0.18);
+
+  --sh-card: 0 1px 2px rgba(13, 20, 40, 0.04), 0 10px 30px -18px rgba(13, 20, 40, 0.18);
+  --sh-shot: 0 2px 6px rgba(13, 20, 40, 0.1), 0 24px 60px -24px rgba(13, 20, 40, 0.4);
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d0d0f;
+  --surface: #17181c;
+  --surface-2: #212329;
+  --muted: #33363f;
+
+  --fg: #ffffff;
+  --fg-2: #d6d8de;
+  --fg-3: #a9acb6;
+  --fg-4: #9599a4;
+
+  --line: rgba(255, 255, 255, 0.1);
+  --line-2: rgba(255, 255, 255, 0.2);
+  --wash: rgba(255, 255, 255, 0.06);
+
+  --accent: #9db0ff;
+  --accent-soft: #232b4a;
+
+  --ok: #4ade9f;
+  --dev: #b3a5ff;
+  --err: #fca5a5;
+  --err-bg: #2c1719;
+  --err-line: #7f3a3a;
+
+  --bezel: #2d2f37;
+
+  --logo-1: #a1a1aa;
+  --logo-2: #fafafa;
+  --logo-3: #52525b;
+
+  --sh-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sh-shot: 0 2px 6px rgba(0, 0, 0, 0.3), 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+}
+
+/* ── Panels ── Two groups: dark grounds with white text, and bright grounds with ink text. Each colour then sets its
+   ground (--bg), its flat circle (--disc) and its secondary text (--fg-2). */
+.ink,
+.tint-cobalt,
+.tint-navy,
+.tint-green,
+.tint-rose,
+.tint-violet {
+  --fg: #ffffff;
+  --line: rgba(255, 255, 255, 0.18);
+  --line-2: rgba(255, 255, 255, 0.34);
+  --wash: rgba(255, 255, 255, 0.12);
+  --btn: #ffffff;
+  --btn-hover: #e7ebf3;
+  --btn-fg: #0d0d0f;
+  --accent: #ffffff;
+  --ok: #ffffff;
+  --dev: #ffffff;
+  --logo-1: #a1a1aa;
+  --logo-2: #fafafa;
+  --logo-3: #52525b;
+}
+.tint-lime,
+.tint-amber,
+.tint-orange,
+.tint-lemon,
+.tint-sky,
+.tint-stone {
+  --fg: #0d0d0f;
+  --line: rgba(13, 13, 15, 0.18);
+  --line-2: rgba(13, 13, 15, 0.34);
+  --wash: rgba(13, 13, 15, 0.08);
+  --btn: #0d0d0f;
+  --btn-hover: #30333c;
+  --btn-fg: #ffffff;
+  --accent: #0d0d0f;
+  --ok: #0d0d0f;
+  --dev: #0d0d0f;
+  --logo-1: #52525b;
+  --logo-2: #0d0d0f;
+  --logo-3: #a1a1aa;
+}
+
+.ink { --bg: #0d0d0f; --surface: #1c1d22; --disc: #18191e; --fg-2: #d6d8de; --fg-3: #b4b7c1; --fg-4: #a0a4af; --accent: #9db0ff; --ok: #4ade9f; --dev: #b3a5ff; }
+:root[data-theme="dark"] .ink { --bg: #1b1c22; --surface: #282a32; --disc: #22242b; }
+.tint-cobalt { --bg: #1f4dff; --disc: #173fe0; --fg-2: #eaefff; --fg-3: #eaefff; --fg-4: #eaefff; }
+.tint-navy { --bg: #0b1d44; --disc: #142c62; --fg-2: #d3def5; --fg-3: #c3d0ec; --fg-4: #c3d0ec; }
+.tint-green { --bg: #0b6b57; --disc: #095948; --fg-2: #dcf3ec; --fg-3: #dcf3ec; --fg-4: #dcf3ec; }
+.tint-rose { --bg: #c81e45; --disc: #ae1639; --fg-2: #ffe9ee; --fg-3: #ffe9ee; --fg-4: #ffe9ee; }
+.tint-violet { --bg: #5b3df5; --disc: #4a2ddb; --fg-2: #ece8ff; --fg-3: #ece8ff; --fg-4: #ece8ff; }
+.tint-lime { --bg: #b9e769; --disc: #a8da52; --fg-2: #28320f; --fg-3: #28320f; --fg-4: #28320f; }
+.tint-amber { --bg: #ffb938; --disc: #f7a81a; --fg-2: #3a2904; --fg-3: #3a2904; --fg-4: #3a2904; }
+.tint-orange { --bg: #ff8038; --disc: #f56d20; --fg-2: #351500; --fg-3: #351500; --fg-4: #351500; }
+.tint-lemon { --bg: #ffee82; --disc: #f8e15f; --fg-2: #35300c; --fg-3: #35300c; --fg-4: #35300c; }
+.tint-sky { --bg: #bfe0ff; --disc: #a6d2fb; --fg-2: #1b3048; --fg-3: #1b3048; --fg-4: #1b3048; }
+.tint-stone { --bg: #dbe2ec; --disc: #cbd5e3; --fg-2: #30333c; --fg-3: #3e434f; --fg-4: #3e434f; }
 
 @theme inline {
   --color-background: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-muted: var(--muted);
+  --color-disc: var(--disc);
+  --color-bezel: var(--bezel);
   --color-foreground: var(--fg);
   --color-fg-2: var(--fg-2);
   --color-fg-3: var(--fg-3);
@@ -105,25 +172,23 @@
   --color-line: var(--line);
   --color-line-2: var(--line-2);
   --color-wash: var(--wash);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-btn: var(--btn);
+  --color-btn-hover: var(--btn-hover);
+  --color-btn-fg: var(--btn-fg);
   --color-ok: var(--ok);
-  --color-ok-bg: var(--ok-bg);
-  --color-ok-line: var(--ok-line);
-  --color-warn: var(--warn);
-  --color-warn-bg: var(--warn-bg);
-  --color-warn-line: var(--warn-line);
   --color-dev: var(--dev);
-  --color-dev-bg: var(--dev-bg);
-  --color-dev-line: var(--dev-line);
   --color-err: var(--err);
   --color-err-bg: var(--err-bg);
   --color-err-line: var(--err-line);
 
-  /* Outfit, the brand face, for headings and text; Geist Mono for labels and figures. */
+  /* Outfit, the brand face, for everything. */
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, Arial, sans-serif;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --shadow-frame: var(--shadow);
+  --shadow-card: var(--sh-card);
+  --shadow-shot: var(--sh-shot);
 }
 
 html {
@@ -140,31 +205,18 @@ body {
      scroll (and fail the overflow check), not be hidden. */
 }
 
-/* ── Focus ── Unlayered, so it wins over utilities that remove outlines. */
+/* ── Focus ── Unlayered, so it wins over utilities that remove outlines. It takes the panel's text colour. */
 :focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--fg);
-  color: var(--bg);
+  background: #1f4dff;
+  color: #ffffff;
 }
 
-/* ── The hairline grid ── A quiet ruled-paper texture for the first view and the product plates. Lines only, no
-   colour, and it fades out toward the edges through a mask. */
-.grid-paper {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.grid-paper-fade {
-  mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, #000 30%, transparent 75%);
-}
-
-/* ── Entrance ── A section settles 24px upward as it scrolls into view, driven by the scroll position itself, so no
+/* ── Entrance ── A section settles 28px upward as it scrolls into view, driven by the scroll position itself, so no
    script runs. It moves and never fades: a half-transparent heading at the edge of the screen would fail a contrast
    check and read as disabled. Browsers without scroll-driven animations, and anyone who asks for reduced motion, see
    it in place. Never put it on a page's first view. */
@@ -180,14 +232,14 @@ body {
 
 @keyframes reveal-up {
   from {
-    transform: translateY(24px);
+    transform: translateY(28px);
   }
   to {
     transform: none;
   }
 }
 
-/* The full-size viewer and the carousel cross-fade their images. */
+/* The full-size viewer cross-fades its images. */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -210,17 +262,4 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* ── Scrollbar ── */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--line-2);
-  border-radius: 4px;
 }

@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { getProducts, projectPath } from '@/content/projects';
-import { STATUS_LABEL, STATUS_TONE, TONE_CLASS } from '@/content/labels';
+import { STATUS_LABEL } from '@/content/labels';
 import { CONTACT_EMAIL } from '@/lib/site';
-import { BUTTON_PRIMARY_SMALL, CONTAINER } from '@/components/ui/styles';
+import { StatusDot } from '@/components/ui/Badge';
+import { CONTAINER } from '@/components/ui/styles';
 import Logo from './Logo';
 
 // Every product, in the site's product order, each with its status dot. A hidden product drops out on its own.
@@ -26,31 +27,29 @@ const socialLinks = [
   { label: 'Telegram', href: 'https://t.me/kidusabdula' },
 ];
 
-const HEADING = 'mb-5 font-mono text-[12px] uppercase tracking-[0.14em] text-fg-3';
-const LINK = 'text-[14px] text-fg-2 transition-colors hover:text-foreground';
+const HEADING = 'mb-4 text-[15px] font-medium text-fg-4';
+const LINK = 'inline-flex min-h-6 items-center text-[17px] text-foreground transition-colors hover:text-accent';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-surface">
-      <div className={`${CONTAINER} pt-16 pb-10 md:pt-20`}>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 rounded-md" aria-label="VersaLabs Studio, home">
-              <Logo className="h-[22px] w-auto" />
-              <span className="font-display text-[17px] font-semibold tracking-[-0.01em] text-foreground">
-                VersaLabs <span className="font-normal text-fg-3">Studio</span>
-              </span>
+    <footer className="ink mt-20 rounded-t-[28px] bg-background text-foreground md:mt-28 lg:rounded-t-[40px]">
+      <div className={`${CONTAINER} pt-16 pb-8 md:pt-24`}>
+        <div className="grid gap-14 px-3 lg:grid-cols-12 lg:px-10">
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-flex items-center gap-3 rounded-full" aria-label="VersaLabs Studio, home">
+              <Logo className="h-9 w-auto" />
+              <span className="font-display text-[28px] font-semibold tracking-[-0.035em] text-foreground">VersaLabs Studio</span>
             </Link>
-            <p className="mt-5 max-w-[36ch] text-[15px] leading-[1.6] text-fg-3">
+            <p className="mt-6 max-w-[34ch] text-[18px] leading-[1.5] text-fg-2">
               Business software products, and custom software built for companies in Ethiopia and abroad. From Addis
               Ababa.
             </p>
-            <Link href="/contact" className={`${BUTTON_PRIMARY_SMALL} mt-7`}>
-              Start a Project
-            </Link>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-6 inline-block text-[18px] font-semibold text-accent hover:underline hover:underline-offset-4">
+              {CONTACT_EMAIL}
+            </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
             <nav aria-labelledby="footer-products" className="col-span-2 sm:col-span-1">
               <h2 id="footer-products" className={HEADING}>
                 Products
@@ -58,8 +57,8 @@ export default function Footer() {
               <ul className="flex flex-col gap-3">
                 {productLinks.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className={`${LINK} inline-flex items-center gap-2.5`}>
-                      <span className={`h-1.5 w-1.5 rounded-full ${TONE_CLASS[STATUS_TONE[link.status]].dot}`} aria-hidden="true" />
+                    <Link href={link.href} className={`${LINK} gap-2.5`}>
+                      <StatusDot status={link.status} />
                       {link.label}
                       <span className="sr-only">({STATUS_LABEL[link.status]})</span>
                     </Link>
@@ -94,19 +93,14 @@ export default function Footer() {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
-                    Email Us
-                  </a>
-                </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-6 text-[13px] text-fg-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} VersaLabs Studio. Addis Ababa, Ethiopia.</p>
-        </div>
+        <p className="mt-16 border-t border-line px-3 pt-6 text-[15px] text-fg-3 md:mt-24 lg:mx-10 lg:px-0">
+          © {new Date().getFullYear()} VersaLabs Studio. Addis Ababa, Ethiopia.
+        </p>
       </div>
     </footer>
   );

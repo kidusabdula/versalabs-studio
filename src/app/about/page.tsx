@@ -4,7 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import CallToAction from '@/components/sections/CallToAction';
 import { SectionHeader } from '@/components/sections/HomeSections';
 import { Reveal } from '@/components/ui/motion';
-import { CARD, CONTAINER, DISPLAY, EYEBROW, H2, H3, LEAD, PAGE_HEAD, RULE, SECTION, TEXT_LINK } from '@/components/ui/styles';
+import PageHero from '@/components/sections/PageHero';
+import { Disc } from '@/components/ui/ProductShot';
+import { BODY, BUTTON_PRIMARY, CARD, CONTAINER, H2, H3, LEAD, PANEL, PANEL_PAD, SECTION } from '@/components/ui/styles';
 import { VERSA_OPS, VERSA_RENT, VERSA_ESTATE } from '@/content/product-names';
 import { VISIBLE_TEAM } from '@/content/team';
 import { pageMetadata } from '@/lib/site';
@@ -26,12 +28,14 @@ const OFFERS = [
     text: `Business software of our own. ${VERSA_ESTATE}, for real estate developers, is out now. Versa FX, for forex bureaus, is open as a live demo, and ${VERSA_OPS} and ${VERSA_RENT} are coming soon.`,
     href: '/products',
     link: 'See Our Products',
+    tint: 'tint-violet',
   },
   {
     title: 'Custom Software',
     text: 'When a ready-made product doesn’t fit, we build what your business needs: a custom ERP, an online store, a website or an AI tool.',
     href: '/services',
     link: 'See Our Services',
+    tint: 'tint-lime',
   },
 ];
 
@@ -63,16 +67,15 @@ const MILESTONES = [
   { year: '2026', event: `Our own products, coming soon: ${VERSA_OPS}, ${VERSA_RENT} and VersaLabs ADE` },
 ];
 
+// A team member with no portrait yet: their initials, large, on a flat colour.
 function Initials({ name }: { name: string }) {
   const initials = name
     .split(' ')
     .map((part) => part[0])
     .join('');
   return (
-    <div className="grid-paper flex h-full w-full items-center justify-center bg-surface-2" aria-hidden="true">
-      <span className="flex h-24 w-24 items-center justify-center rounded-2xl border border-line-2 bg-surface font-display text-3xl font-semibold tracking-[-0.02em] text-fg-2">
-        {initials}
-      </span>
+    <div className="tint-stone flex h-full w-full items-center justify-center bg-background" aria-hidden="true">
+      <span className="font-display text-[88px] font-semibold tracking-[-0.05em] text-foreground">{initials}</span>
     </div>
   );
 }
@@ -80,54 +83,44 @@ function Initials({ name }: { name: string }) {
 export default function AboutPage() {
   return (
     <>
-      <header className={`${PAGE_HEAD} relative overflow-hidden border-b border-line`}>
-        <div className="grid-paper grid-paper-fade pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className={`${CONTAINER} relative`}>
-          <span className={EYEBROW}>About VersaLabs Studio</span>
-          <h1 className={`${DISPLAY} mt-5 max-w-[16ch]`}>A Product Studio in Addis Ababa</h1>
-          <p className={`${LEAD} mt-6`}>
-            VersaLabs Studio makes business software. We make products of our own and build custom systems for
-            companies, organisations and events in Ethiopia and abroad, then help their teams put it to work.
-          </p>
-        </div>
-      </header>
+      <PageHero
+        eyebrow="About VersaLabs Studio"
+        title="A Product Studio"
+        accent="in Addis Ababa"
+        text="VersaLabs Studio makes business software. We make products of our own and build custom systems for companies, organisations and events in Ethiopia and abroad, then help their teams put it to work."
+      />
 
-      <section aria-labelledby="what-we-do" className={SECTION}>
-        <Reveal className={CONTAINER}>
-          <SectionHeader id="what-we-do" eyebrow="What We Do" title="Products and Custom Builds" />
-          <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
-            {OFFERS.map((offer, i) => (
-              <li key={offer.title} className={`${CARD} flex flex-col p-7 md:p-10`}>
-                <span className="font-mono text-[12px] text-fg-4" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-8 font-display text-[26px] font-semibold tracking-[-0.02em] text-foreground">{offer.title}</h3>
-                <p className="mt-3 mb-8 flex-1 text-[16px] leading-[1.65] text-fg-3">{offer.text}</p>
-                <Link href={offer.href} className={`${TEXT_LINK} self-start`}>
-                  {offer.link}
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-0.5" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+      <section aria-label="What we do" className={`${CONTAINER} pt-3 sm:pt-5`}>
+        <ul className="grid gap-3 sm:gap-5 md:grid-cols-2">
+          {OFFERS.map((offer) => (
+            <li key={offer.title} className={`${PANEL} ${offer.tint} flex flex-col items-start px-6 py-10 sm:px-10 md:py-14 lg:px-14`}>
+              <Disc className="-right-[24%] -bottom-[60%] w-[90%]" />
+              <h2 className={`${H2} relative`}>{offer.title}</h2>
+              <p className={`${LEAD} relative mt-5 mb-10 flex-1`}>{offer.text}</p>
+              <Link href={offer.href} className={`${BUTTON_PRIMARY} relative`}>
+                {offer.link}
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section aria-labelledby="how-we-work-with-you" className={`${RULE} ${SECTION}`}>
+      <section aria-labelledby="how-we-work-with-you" className={SECTION}>
         <Reveal className={CONTAINER}>
           <SectionHeader id="how-we-work-with-you" eyebrow="Our Approach" title="How We Work With You" />
-          <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {PRINCIPLES.map((principle) => (
-              <li key={principle.title} className="border-t border-line-2 pt-6">
+              <li key={principle.title} className={`${CARD} p-6 md:p-8`}>
                 <h3 className={H3}>{principle.title}</h3>
-                <p className="mt-3 text-[15px] leading-[1.6] text-fg-3">{principle.text}</p>
+                <p className={`${BODY} mt-3`}>{principle.text}</p>
               </li>
             ))}
           </ul>
         </Reveal>
       </section>
 
-      <section aria-labelledby="team" className={`${RULE} ${SECTION}`}>
+      <section aria-labelledby="team" className={SECTION}>
         <Reveal className={CONTAINER}>
           <SectionHeader
             id="team"
@@ -135,10 +128,10 @@ export default function AboutPage() {
             title="The People You'll Work With"
             intro="A small team, so you work directly with the people designing and building your software."
           />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {VISIBLE_TEAM.map((member) => (
               <li key={member.name} className={`${CARD} flex h-full flex-col overflow-hidden`}>
-                <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-line bg-surface-2">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2">
                   {member.portrait ? (
                     <Image
                       src={member.portrait}
@@ -151,10 +144,10 @@ export default function AboutPage() {
                     <Initials name={member.name} />
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-[17px] font-semibold text-foreground">{member.name}</h3>
-                  <p className="mt-1 font-mono text-[12px] uppercase tracking-[0.08em] text-fg-2">{member.role}</p>
-                  <p className="mt-3 text-[14px] leading-[1.6] text-fg-3">{member.bio}</p>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className={H3}>{member.name}</h3>
+                  <p className="mt-1 text-[16px] font-medium text-accent">{member.role}</p>
+                  <p className={`${BODY} mt-3`}>{member.bio}</p>
                 </div>
               </li>
             ))}
@@ -162,22 +155,24 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="milestones" className={`${RULE} ${SECTION}`}>
-        <Reveal className={`${CONTAINER} grid gap-10 lg:grid-cols-12`}>
-          <div className="lg:col-span-4">
-            <span className={EYEBROW}>Our Journey</span>
-            <h2 id="milestones" className={`${H2} mt-4`}>
+      <section aria-labelledby="milestones" className={SECTION}>
+        <Reveal className={CONTAINER}>
+          <div className={`${PANEL} ink ${PANEL_PAD} grid gap-10 py-14 md:py-20 lg:grid-cols-12`}>
+            <h2 id="milestones" className={`${H2} lg:col-span-4`}>
               Milestones
             </h2>
+            <ol className="lg:col-span-8">
+              {MILESTONES.map((milestone) => (
+                <li
+                  key={milestone.event}
+                  className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-4 border-t border-line py-6 first:border-t-0 first:pt-2 md:grid-cols-[8rem_minmax(0,1fr)]"
+                >
+                  <span className="font-display text-[22px] font-semibold tracking-[-0.03em] text-accent md:text-[28px] md:leading-[1.2]">{milestone.year}</span>
+                  <p className="text-[18px] leading-[1.5] text-foreground md:text-[20px]">{milestone.event}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="border-t border-line lg:col-span-8">
-            {MILESTONES.map((milestone) => (
-              <li key={milestone.event} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-6 border-b border-line py-5 md:grid-cols-[6rem_minmax(0,1fr)]">
-                <span className="pt-0.5 font-mono text-[13px] text-fg-3">{milestone.year}</span>
-                <p className="text-[16px] leading-[1.55] text-fg-2">{milestone.event}</p>
-              </li>
-            ))}
-          </ol>
         </Reveal>
       </section>
 

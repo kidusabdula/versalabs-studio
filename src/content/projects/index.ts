@@ -3,7 +3,10 @@ import { projectSchema, type GalleryImage, type Project, type ProjectInput, type
 import { findBannedTerms } from '../plain-language';
 import { PRODUCT_SITES } from '../product-sites';
 import { AVAILABILITY } from '../labels';
-import { isPhoneScreen, leadShots } from '../../lib/shots';
+import { SHOWCASE, type Tint } from '../showcase';
+import revaxAddis from './revax-addis';
+import apexExamCenter from './apex-exam-center';
+import seniorAcademy from './senior-academy';
 import versaOps from './versa-ops';
 import safeframe from './safeframe';
 import printonlineEt from './printonline-et';
@@ -28,11 +31,15 @@ import minabClothing from './minab-clothing';
 const ENTRIES: ProjectInput[] = [
   versaOps,
   safeframe,
+  revaxAddis,
+  apexExamCenter,
   printonlineEt,
-  eventology,
-  panaSport,
+  seniorAcademy,
   pavilion360,
   oskazEcommerce,
+  liveAddis,
+  panaSport,
+  eventology,
   tamemKitfo,
   versaFx,
   versaEstate,
@@ -40,7 +47,6 @@ const ENTRIES: ProjectInput[] = [
   versalabsAde,
   jarvis,
   unlockEthiopiaPotential,
-  liveAddis,
   minabClothing,
 ];
 
@@ -89,6 +95,21 @@ for (const [slug, url] of Object.entries(PRODUCT_SITES)) {
   const product = VISIBLE.find((project) => project.slug === slug);
   if (!product || product.section !== 'products') throw new Error(`PRODUCT_SITES lists "${slug}", which is not a visible product`);
   if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(url)) throw new Error(`PRODUCT_SITES["${slug}"] must be an https URL, got "${url}"`);
+}
+
+// How each project looks on a tile and at the top of its page (src/content/showcase.ts): every visible project has an
+// entry, and each picture it names is in that project's gallery and the right way up.
+for (const project of LOADED) {
+  const entry = SHOWCASE[project.slug];
+  if (!entry) {
+    if (project.visibility === 'hide') continue;
+    throw new Error(`"${project.slug}" has no entry in src/content/showcase.ts`);
+  }
+  for (const [src, portrait] of [...(entry.shot ? [[entry.shot, false] as const] : []), ...(entry.phones ?? []).map((phone) => [phone, true] as const)]) {
+    const image = project.gallery.find((item) => item.src === src);
+    if (!image) throw new Error(`showcase.ts gives "${project.slug}" the picture ${src}, which is not in its gallery`);
+    if (image.height > image.width !== portrait) throw new Error(`showcase.ts: ${src} is the wrong way up for its place`);
+  }
 }
 
 // The order products appear in, everywhere they are listed: the home page, /products, the footer and the product
@@ -169,15 +190,20 @@ export interface ProjectCard {
   liveUrl?: string;
   // The product's own site, when it has one (src/content/product-sites.ts).
   site?: string;
-  cover?: GalleryImage;
-  // A product shown only on phones: the phone screens that stand beside its
-  // phone cover (see src/lib/shots.ts). Empty for every other cover.
-  coverPhones: GalleryImage[];
+  // How it looks on a tile (src/content/showcase.ts): its colour, a desktop picture and phone pictures.
+  tint: Tint;
+  shot?: GalleryImage;
+  phones: GalleryImage[];
 }
 
-function leadPhones(project: Project): GalleryImage[] {
-  const { lead, beside } = leadShots(project);
-  return lead && isPhoneScreen(lead) && lead.src === project.cover ? beside : [];
+// A project's colour and lead pictures, resolved from its gallery.
+export function showcase(project: Project): { tint: Tint; shot?: GalleryImage; phones: GalleryImage[] } {
+  const { tint, shot, phones = [] } = SHOWCASE[project.slug];
+  return {
+    tint,
+    shot: shot ? getImage(project, shot) : undefined,
+    phones: phones.flatMap((src) => getImage(project, src) ?? []),
+  };
 }
 
 export function toCard(project: Project): ProjectCard {
@@ -201,7 +227,6 @@ export function toCard(project: Project): ProjectCard {
     live: Boolean(project.links.live),
     liveUrl: project.links.live,
     site: project.section === 'products' ? PRODUCT_SITES[project.slug] : undefined,
-    cover: project.cover ? getImage(project, project.cover) : undefined,
-    coverPhones: leadPhones(project),
+    ...showcase(project),
   };
 }

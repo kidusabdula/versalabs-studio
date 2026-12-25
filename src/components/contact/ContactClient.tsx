@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { Disc } from '@/components/ui/ProductShot';
 import { BUTTON_PRIMARY, BUTTON_SECONDARY, CARD, CONTAINER, DISPLAY, EYEBROW, INLINE_LINK, INPUT, LEAD } from '@/components/ui/styles';
 import { Send, CheckCircle, ArrowRight } from 'lucide-react';
 import { BUDGETS, HONEYPOT_FIELD, PROJECT_TYPES } from '@/lib/contact-schema';
@@ -21,9 +22,10 @@ const EMPTY_FORM = {
 type FormField = keyof typeof EMPTY_FORM;
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-const LABEL = 'mb-2 block text-[14px] font-medium text-foreground';
-const INFO_TERM = 'font-mono text-[12px] uppercase tracking-[0.14em] text-fg-3';
-const INFO_LINK = 'text-[15px] text-fg-2 underline decoration-line-2 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground';
+const LABEL = 'mb-2 block text-[15px] font-medium text-foreground';
+const INFO_TERM = 'text-[15px] text-fg-3';
+const INFO_LINK = 'font-medium text-foreground underline decoration-line-2 underline-offset-4 transition-colors hover:decoration-foreground';
+const INFO_ROW = 'grid grid-cols-[4.75rem_minmax(0,1fr)] gap-3 border-t border-line py-4 text-[16px] sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4 sm:text-[17px]';
 
 const FALLBACK_ERROR = "We couldn't send your message. Please try again, or email us at contact@versalabs-studio.com.";
 
@@ -111,18 +113,18 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
 
   const fieldError = (field: FormField) =>
     fieldErrors[field] ? (
-      <p id={`${field}-error`} className="mt-2 text-[14px] text-err">{fieldErrors[field]}</p>
+      <p id={`${field}-error`} className="mt-2 text-[15px] text-err">{fieldErrors[field]}</p>
     ) : null;
 
   if (status === 'success') {
     return (
       <div className={`${CONTAINER} flex min-h-[70svh] items-center justify-center py-16 md:py-28`}>
-        <div className={`${CARD} max-w-2xl p-10 text-center md:p-12`}>
+        <div className={`${CARD} max-w-2xl p-10 text-center md:p-16 lg:rounded-[40px]`}>
           <CheckCircle className="mx-auto mb-6 h-12 w-12 text-ok" aria-hidden="true" />
-          <h1 ref={successHeading} tabIndex={-1} className="mb-4 font-display text-[32px] font-semibold tracking-[-0.03em] text-foreground">
+          <h1 ref={successHeading} tabIndex={-1} className="mb-4 font-display text-[40px] font-semibold leading-none tracking-[-0.035em] text-foreground">
             Message Received
           </h1>
-          <p className="mb-8 text-[16px] leading-[1.6] text-fg-3">
+          <p className="mb-8 text-[18px] leading-[1.55] text-fg-2">
             Thank you for reaching out. We&apos;ll review your project details and reply by email.
           </p>
           <button type="button" onClick={() => setStatus('idle')} className={BUTTON_SECONDARY}>
@@ -136,57 +138,62 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
   const isSubmitting = status === 'submitting';
 
   return (
-    <div className={`${CONTAINER} pt-12 pb-16 md:pt-20 md:pb-28`}>
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div className={`${CONTAINER} pt-3`}>
+      <div className="grid gap-3 sm:gap-5 lg:grid-cols-12">
         {/* Left: the heading and how to reach us. No entrance fade, so the heading and intro (the LCP) paint with
             the server HTML instead of after hydration. */}
-        <div className="lg:col-span-5">
-          <span className={EYEBROW}>Contact</span>
-          <h1 className={`${DISPLAY} mt-5`}>Let&apos;s Talk</h1>
-          <p className={`${LEAD} mt-6`}>
-            Ask for a demo of a product, or tell us about your project. We&apos;ll reply by email with how we would
-            approach it.
-          </p>
-          <dl className="mt-10 border-t border-line">
-            <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-line py-4">
-              <dt className={INFO_TERM}>Email</dt>
-              <dd>
-                <a href="mailto:contact@versalabs-studio.com" className={INFO_LINK}>
-                  contact@versalabs-studio.com
-                </a>
-              </dd>
-            </div>
-            <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-line py-4">
-              <dt className={INFO_TERM}>Location</dt>
-              <dd className="text-[15px] text-fg-2">Addis Ababa, Ethiopia</dd>
-            </div>
-            <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-line py-4">
-              <dt className={INFO_TERM}>Replies</dt>
-              <dd className="text-[15px] text-fg-2">By email, from the team directly</dd>
-            </div>
-            <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-line py-4">
-              <dt className={INFO_TERM}>Elsewhere</dt>
-              <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                <a href="https://t.me/kidusabdula" target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
-                  Telegram<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                <a href="https://linkedin.com/company/versalabs-studio" target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
-                  LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </dd>
-            </div>
-          </dl>
-          <Link
-            href="/services"
-            className="group mt-8 inline-flex items-center gap-2 text-[15px] text-fg-3 transition-colors hover:text-foreground"
-          >
-            Not sure what you need? <span className="font-medium text-foreground">Browse our services</span>
-            <ArrowRight className="h-4 w-4 text-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
+        <div className="tint-cobalt relative flex flex-col overflow-hidden rounded-[28px] bg-background px-6 pt-14 pb-10 text-foreground sm:px-10 lg:col-span-5 lg:rounded-[40px] lg:px-12 lg:pt-20 lg:pb-12">
+          <Disc className="-right-[40%] -bottom-[26%] w-[120%]" />
+          <div className="relative">
+            <span className={EYEBROW}>Contact</span>
+            <h1 className={`${DISPLAY} mt-5`}>Let&apos;s Talk</h1>
+            <p className={`${LEAD} mt-6`}>
+              Ask for a demo of a product, or tell us about your project. We&apos;ll reply by email with how we would
+              approach it.
+            </p>
+          </div>
+          <div className="relative mt-12 lg:mt-auto lg:pt-16">
+            <dl>
+              <div className={INFO_ROW}>
+                <dt className={INFO_TERM}>Email</dt>
+                <dd className="break-words">
+                  <a href="mailto:contact@versalabs-studio.com" className={INFO_LINK}>
+                    contact@versalabs-studio.com
+                  </a>
+                </dd>
+              </div>
+              <div className={INFO_ROW}>
+                <dt className={INFO_TERM}>Location</dt>
+                <dd>Addis Ababa, Ethiopia</dd>
+              </div>
+              <div className={INFO_ROW}>
+                <dt className={INFO_TERM}>Replies</dt>
+                <dd>By email, from the team directly</dd>
+              </div>
+              <div className={INFO_ROW}>
+                <dt className={INFO_TERM}>Elsewhere</dt>
+                <dd className="flex flex-wrap gap-x-5 gap-y-1">
+                  <a href="https://t.me/kidusabdula" target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
+                    Telegram<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a href="https://linkedin.com/company/versalabs-studio" target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
+                    LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+            <Link href="/services" className="group mt-6 inline-flex flex-wrap items-center gap-x-2 text-[17px] text-fg-2">
+              Not sure what you need?
+              <span className="inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-line-2 underline-offset-4 group-hover:decoration-foreground">
+                Browse our services
+                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
         </div>
 
         {/* Right: the form */}
-        <div className={`${CARD} p-6 md:p-8 lg:col-span-7`}>
+        <div className={`${CARD} p-6 py-10 sm:p-10 lg:col-span-7 lg:rounded-[40px] lg:p-14`}>
           <form onSubmit={handleSubmit} className="space-y-6" aria-busy={isSubmitting}>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
@@ -232,9 +239,9 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
                 <select id="projectType" name="projectType" value={formData.projectType} onChange={handleChange}
                   {...describe('projectType')}
                   className={INPUT}>
-                  <option value="" className="bg-background">Select type</option>
+                  <option value="" className="bg-surface">Select type</option>
                   {Object.entries(PROJECT_TYPES).map(([value, text]) => (
-                    <option key={value} value={value} className="bg-background">{text}</option>
+                    <option key={value} value={value} className="bg-surface">{text}</option>
                   ))}
                 </select>
                 {fieldError('projectType')}
@@ -244,9 +251,9 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
                 <select id="budget" name="budget" value={formData.budget} onChange={handleChange}
                   {...describe('budget')}
                   className={INPUT}>
-                  <option value="" className="bg-background">Select budget</option>
+                  <option value="" className="bg-surface">Select budget</option>
                   {Object.entries(BUDGETS).map(([value, text]) => (
-                    <option key={value} value={value} className="bg-background">{text}</option>
+                    <option key={value} value={value} className="bg-surface">{text}</option>
                   ))}
                 </select>
                 {fieldError('budget')}
@@ -280,7 +287,7 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
 
             <div role="alert">
               {status === 'error' && errorMessage && (
-                <p className="rounded-lg border border-err-line bg-err-bg px-4 py-3 text-[14px] text-err">
+                <p className="rounded-2xl border border-err-line bg-err-bg px-4 py-3 text-[15px] text-err">
                   {errorMessage}
                 </p>
               )}
@@ -294,13 +301,12 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
               <Send className="h-4 w-4" aria-hidden="true" />
               {isSubmitting ? 'Sending...' : 'Send Message'}
             </button>
-            <p className="text-center text-[13px] text-fg-3">
+            <p className="text-center text-[15px] text-fg-3">
               We use your details to reply to you. See our{' '}
               <Link href="/privacy" className={INLINE_LINK}>privacy notice</Link>.
             </p>
           </form>
         </div>
-
       </div>
     </div>
   );

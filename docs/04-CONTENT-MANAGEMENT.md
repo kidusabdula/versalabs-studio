@@ -108,7 +108,7 @@ sitemap all read from `src/content/projects/index.ts`.
   it out.
 - `credit` is required on an image that shows someone else's licensed material, such as SafeFrame's results screen,
   which shows a CC BY 4.0 sample clip. The credit appears under the screenshot and in the full-size viewer. Only a
-  `screen` can carry one, and it can't be the `cover` (the carousel and the cards have no caption to show it in).
+  `screen` can carry one, and it can't be the `cover` (the cards have no caption to show it in).
 - `scripts/check-images.mjs` runs first in `pnpm build`. It fails when `public/images` or `public/media` holds a file no
   project lists, a listed file is missing, an image folder passes 6 MB, a media folder passes 3 MB, or a video passes
   1.5 MB. Team portraits in `public/images/team/` are exempt from listing.
@@ -129,5 +129,5 @@ sitemap all read from `src/content/projects/index.ts`.
 
 ## 3. SEO & Web Vital Governance
 - Every page exports metadata through `pageMetadata()` in `src/lib/site.ts`, which sets the title, description, canonical URL, Open Graph and Twitter tags.
-- `<ProjectSlideshow />` marks only its first slide `priority`, so one image competes for the first paint, and not even
-  that when loops sit above it. Loop posters load lazily and videos load only in view.
+- Only a project page's lead picture is marked `priority`, so one image competes for the first paint. Gallery pictures and
+  loop posters load lazily, and videos load only in view.

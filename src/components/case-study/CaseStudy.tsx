@@ -1,51 +1,49 @@
 import Link from 'next/link';
 import { ArrowRight, ChevronRight, ExternalLink } from 'lucide-react';
 import type { Feature, GalleryImage, Project } from '@/content/schema';
-import { productSite, projectPath, type ProjectCard } from '@/content/projects';
-import {
-  AVAILABILITY,
-  IN_DEVELOPMENT,
-  STATUS_LABEL,
-  callToAction,
-  type CallToAction,
-} from '@/content/labels';
+import { productSite, projectPath, showcase, type ProjectCard } from '@/content/projects';
+import { AVAILABILITY, IN_DEVELOPMENT, KIND_LABEL, callToAction, type CallToAction } from '@/content/labels';
+import { tintClass } from '@/content/showcase';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
-import { galleryRest, isPhoneScreen, leadShots } from '@/lib/shots';
+import { galleryRest, isPortrait } from '@/lib/shots';
 import { Reveal } from '@/components/ui/motion';
-import ProductShot, { Plate, ShotPanel } from '@/components/ui/ProductShot';
-import { KindBadge, StatusBadge } from '@/components/ui/Badge';
+import ProductShot, { Disc } from '@/components/ui/ProductShot';
+import { StatusBadge } from '@/components/ui/Badge';
+import Name from '@/components/ui/Name';
+import { SectionHeader } from '@/components/sections/HomeSections';
+import { ClosingPanel } from '@/components/sections/CallToAction';
 import {
+  BADGE,
+  BODY,
   BUTTON_PRIMARY,
   BUTTON_SECONDARY,
+  CARD,
   CHIP,
   CONTAINER,
   DISPLAY,
-  EYEBROW,
   H1,
   H2,
   H3,
+  LABEL,
   LEAD,
-  RULE,
+  PANEL,
+  PANEL_PAD,
   SECTION,
   SUBTITLE,
 } from '@/components/ui/styles';
 import JsonLd from './JsonLd';
-import ProjectCardView, { ProductCard } from './ProjectCardView';
+import ProjectTile from './ProjectTile';
 import MediaCredit from './MediaCredit';
-import { MockupCarousel, ScreenGallery } from './Galleries';
+import { ScreenGallery } from './Galleries';
 import LoopShowcase from './LoopShowcase';
 
-// The page for /products/<slug> and /work/<slug>. It renders on the server; the first view (the title, the promise,
-// the facts and the lead picture) has no entrance animation, so it paints at once. Only the recordings, the carousel
-// and the gallery need JavaScript.
+// The page for /products/<slug> and /work/<slug>. It renders on the server; the first view (the title, the promise and
+// the lead picture) has no entrance animation, so it paints at once. Only the recordings and the gallery need JavaScript.
 //
-// A product page: the promise and the facts side by side → its picture (or plate) → who it's for → what it does, each
-// feature with its stage while it is being built → see it work → where it stands and one call to action.
-// A client story: the same system, quieter: the client and the facts → the picture → what they needed and what we
-// delivered → see it → start a similar project.
+// Both kinds open on a panel in the project's own colour (src/content/showcase.ts) with its real screens on it, then a
+// card of facts. A product goes on to who it's for, what it does, how it looks and one call to action. A client story
+// goes on to what they needed and what we delivered. Both end on the same colour they opened with.
 // Neither says how anything is built (docs/05-CONTENT-TONE-GUIDE.md).
-
-// A live link on client work opens the client's site; on a studio build it opens our demo.
 
 function CtaButton({ cta, className = BUTTON_PRIMARY }: { cta: CallToAction; className?: string }) {
   if (cta.external) {
@@ -60,7 +58,7 @@ function CtaButton({ cta, className = BUTTON_PRIMARY }: { cta: CallToAction; cla
   return (
     <Link href={cta.href} className={className}>
       {cta.label}
-      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
     </Link>
   );
 }
@@ -75,31 +73,17 @@ function OutLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-function SectionTitle({ id, eyebrow, title, children }: { id: string; eyebrow: string; title: string; children?: React.ReactNode }) {
-  return (
-    <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
-      <div>
-        <span className={EYEBROW}>{eyebrow}</span>
-        <h2 id={id} className={`${H2} mt-4`}>
-          {title}
-        </h2>
-      </div>
-      {children}
-    </div>
-  );
-}
-
 function Breadcrumb({ section, title }: { section: Project['section']; title: string }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-10 md:mb-14">
-      <ol className="flex flex-wrap items-center gap-1.5 text-[14px] text-fg-3">
+    <nav aria-label="Breadcrumb">
+      <ol className="flex flex-wrap items-center gap-1.5 text-[15px] text-fg-3">
         <li>
-          <Link href={`/${section}`} className="transition-colors hover:text-foreground">
+          <Link href={`/${section}`} className="inline-flex min-h-6 items-center underline decoration-transparent underline-offset-4 transition-colors hover:text-foreground hover:decoration-current">
             {section === 'products' ? 'Products' : 'Client Work'}
           </Link>
         </li>
         <li aria-hidden="true">
-          <ChevronRight className="h-3.5 w-3.5 text-fg-4" />
+          <ChevronRight className="h-4 w-4 text-fg-4" />
         </li>
         <li aria-current="page" className="text-fg-2">
           {title}
@@ -109,72 +93,57 @@ function Breadcrumb({ section, title }: { section: Project['section']; title: st
   );
 }
 
-// The facts beside the title: a ruled list of what a buyer checks first.
-function Facts({ rows }: { rows: { term: string; value: React.ReactNode }[] }) {
+// What a buyer checks first, on one card: in a row on a desktop, two to a row on a phone, with a longer answer across both.
+function Facts({ rows }: { rows: { term: string; value: React.ReactNode; wide?: boolean }[] }) {
   return (
-    <dl className="rounded-xl border border-line bg-surface/80">
-      {rows.map(({ term, value }) => (
-        <div key={term} className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-b border-line px-5 py-4 last:border-b-0">
-          <dt className="pt-0.5 font-mono text-[12px] uppercase tracking-[0.1em] text-fg-3">{term}</dt>
-          <dd className="text-[15px] leading-[1.55] text-fg-2">{value}</dd>
+    <dl className={`${CARD} grid grid-cols-2 gap-x-6 gap-y-7 p-6 sm:gap-x-10 sm:p-8 md:flex md:flex-wrap lg:rounded-[32px] lg:px-12 lg:py-10`}>
+      {rows.map(({ term, value, wide }) => (
+        <div key={term} className={wide ? 'col-span-2 md:min-w-[280px] md:flex-[2]' : 'md:min-w-[140px] md:flex-1'}>
+          <dt className={LABEL}>{term}</dt>
+          <dd className="mt-2 text-[17px] leading-[1.5] text-foreground">{value}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-// The picture that leads the page, in its frame on a surface panel, with the same page on a phone beside it when
-// there is one. A product shown only on phones leads with three phone screens, its cover in the middle (one on a
-// phone). A product with no screenshots yet shows its plate.
-function LeadShot({ project, lead, beside }: { project: Project; lead?: GalleryImage; beside: GalleryImage[] }) {
-  if (!lead) {
-    if (project.section !== 'products') return null;
+// The pictures at the foot of the opening panel. A desktop screen is shown whole, standing on the panel's bottom edge,
+// with the same product on a phone in front of it (that one is cropped, so it carries no description here and appears
+// again in the gallery). A project shown only on phones stands them in a row on the same edge.
+function LeadShots({ shot, phones }: { shot?: GalleryImage; phones: GalleryImage[] }) {
+  if (shot) {
+    const phone = phones[0];
     return (
-      <Plate
-        words={project.scope}
-        top={`${project.title} / ${STATUS_LABEL[project.status]}`}
-        foot={project.tagline}
-        label={`${project.title}: ${project.scope?.join(', ')}. No screenshots yet: it is ${STATUS_LABEL[project.status].toLowerCase()}.`}
-        className="md:aspect-[16/6]"
-      />
-    );
-  }
-  if (isPhoneScreen(lead)) {
-    const [left, right] = beside;
-    const side = 'hidden w-full max-w-[240px] md:block';
-    // A phone lead is never the largest paint (the intro paragraph is), so it loads eagerly but is not preloaded at
-    // high priority: a high-priority preload only competes with the fonts and CSS that the paragraph waits for.
-    return (
-      <ShotPanel>
-        <div className="flex items-start justify-center gap-10">
-          {left && <ProductShot image={left} sizes="240px" className={side} />}
-          <ProductShot image={lead} sizes="(max-width: 768px) 280px, 240px" eager className="w-full max-w-[280px] md:max-w-[240px]" />
-          {right && <ProductShot image={right} sizes="240px" className={side} />}
-        </div>
-      </ShotPanel>
-    );
-  }
-  const [phone] = beside;
-  if (!phone) {
-    return (
-      <ShotPanel>
-        <ProductShot image={lead} sizes="(max-width: 1280px) calc(100vw - 64px), 1120px" priority />
-      </ShotPanel>
+      <div className="relative mt-12 md:mt-16">
+        <ProductShot
+          image={shot}
+          sizes="(max-width: 1368px) 90vw, 1192px"
+          priority
+          className={`rounded-b-none sm:rounded-b-none ${phone ? 'lg:w-[90%]' : ''}`}
+        />
+        {phone && (
+          <div className="absolute right-[3%] -bottom-[7%] w-[23%] lg:right-0 lg:w-[20%]">
+            <ProductShot image={phone} alt="" eager />
+          </div>
+        )}
+      </div>
     );
   }
   return (
-    <ShotPanel>
-      <div className="grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.3fr)] md:gap-8">
-        <ProductShot image={lead} sizes="(max-width: 768px) calc(100vw - 64px), (max-width: 1280px) 72vw, 860px" priority />
-        <ProductShot image={phone} sizes="260px" className="mx-auto hidden w-full max-w-[260px] md:block" />
-      </div>
-    </ShotPanel>
+    <div className="mt-12 grid grid-cols-2 items-end gap-4 sm:grid-cols-3 sm:gap-8 md:mt-16 lg:gap-14">
+      {phones.map((phone, i) => (
+        <div key={phone.src} className={`${i === 2 ? 'max-sm:hidden' : ''} ${i === 1 ? '' : '-mb-[14%]'}`}>
+          <ProductShot image={phone} sizes="(max-width: 640px) 45vw, 340px" eager className="mx-auto max-w-[340px]" />
+        </div>
+      ))}
+    </div>
   );
 }
 
-// Each feature that has a screenshot gets a row: the screenshot on one side, the feature on the other, alternating.
-// The rest follow as a ruled grid. A product carries one status; features carry no stage of their own (Kidus, 2026-11-02).
-function Features({ project }: { project: Project }) {
+// Each feature that has a screenshot gets a row: the screenshot on the project's colour, the feature beside it,
+// alternating. The rest follow as cards. A product carries one status; features carry no stage of their own (Kidus,
+// 2026-11-02).
+function Features({ project, tint }: { project: Project; tint: string }) {
   const image = (feature: Feature) => project.gallery.find((entry) => entry.src === feature.image);
   const rows = project.features.flatMap((feature) => {
     const shot = image(feature);
@@ -187,77 +156,64 @@ function Features({ project }: { project: Project }) {
       {rows.length > 0 && (
         <ul className="flex flex-col gap-16 md:gap-24">
           {rows.map(({ feature, shot }, i) => (
-            <li key={feature.title} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+            <li key={feature.title} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
               <figure className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-                <ShotPanel tight>
-                  <ProductShot image={shot} sizes="(max-width: 1024px) calc(100vw - 64px), 660px" />
-                </ShotPanel>
-                <figcaption className="mt-3 text-[13px] leading-[1.5] text-fg-3">
+                <div className={`${tint} relative overflow-hidden rounded-[24px] bg-background p-5 sm:p-10 lg:rounded-[32px]`}>
+                  <Disc className="-right-[20%] -bottom-[60%] w-[80%]" />
+                  <ProductShot
+                    image={shot}
+                    sizes="(max-width: 1024px) 85vw, 660px"
+                    className={isPortrait(shot) ? 'mx-auto max-w-[280px]' : ''}
+                  />
+                </div>
+                <figcaption className="mt-4 px-3 text-[15px] leading-[1.5] text-fg-3">
                   {shot.alt}
                   {shot.credit && <MediaCredit credit={shot.credit} className="mt-1 block" />}
                 </figcaption>
               </figure>
-              <div className={`lg:col-span-5 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                <span className="font-mono text-[12px] text-fg-4" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="mt-4 font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground md:text-[32px]">
+              <div className={`px-3 lg:col-span-5 lg:px-0 ${i % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <h3 className="font-display text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-foreground text-balance md:text-[40px]">
                   {feature.title}
                 </h3>
-                <p className={`${LEAD} mt-4`}>{feature.description}</p>
+                <p className={`${LEAD} mt-5`}>{feature.description}</p>
               </div>
             </li>
           ))}
         </ul>
       )}
-      {others.length > 0 && (
-        <ul
-          className={`grid gap-x-8 gap-y-12 sm:grid-cols-2 ${others.length % 2 === 0 && others.length < 6 ? '' : 'lg:grid-cols-3'} ${rows.length > 0 ? 'mt-16 md:mt-24' : ''}`}
-        >
-          {others.map((feature, i) => (
-            <li key={feature.title} className="flex flex-col border-t border-line-2 pt-6">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-[12px] text-fg-4" aria-hidden="true">
-                  {String(rows.length + i + 1).padStart(2, '0')}
-                </span>
-              </div>
-              <h3 className={`${H3} mt-6`}>{feature.title}</h3>
-              <p className="mt-3 text-[15px] leading-[1.65] text-fg-3">{feature.description}</p>
-            </li>
-          ))}
-        </ul>
-      )}
+      {others.length > 0 && <FeatureCards features={others} className={rows.length > 0 ? 'mt-16 md:mt-24' : ''} />}
     </>
   );
 }
 
-// The recordings, then the mockups, then the screenshots not shown above. Not wrapped in Reveal: the galleries open a
-// full-screen viewer.
-function Visuals({ project, rest }: { project: Project; rest: GalleryImage[] }) {
-  const mockups = rest.filter((image) => image.kind === 'mockup');
-  const screens = rest.filter((image) => image.kind === 'screen');
-  if (project.loops.length === 0 && mockups.length === 0 && screens.length === 0) return null;
+// Features with no picture of their own: white cards, three to a row, or two or four when that fills the last row.
+function FeatureCards({ features, className = '' }: { features: Feature[]; className?: string }) {
+  const n = features.length;
+  const columns = n % 3 === 0 ? 'lg:grid-cols-3' : n === 4 ? 'lg:grid-cols-4' : n % 2 === 0 ? '' : 'lg:grid-cols-3';
+  return (
+    <ul className={`grid gap-3 sm:grid-cols-2 sm:gap-5 ${columns} ${className}`}>
+      {features.map((feature) => (
+        <li key={feature.title} className={`${CARD} p-6 md:p-8`}>
+          <h3 className={H3}>{feature.title}</h3>
+          <p className={`${BODY} mt-3`}>{feature.description}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The recordings, then the screens not shown above. Not wrapped in Reveal: the gallery opens a full-screen viewer.
+function Visuals({ project, screens }: { project: Project; screens: GalleryImage[] }) {
+  if (project.loops.length === 0 && screens.length === 0) return null;
 
   return (
-    <section aria-labelledby="see-it" className={`${RULE} ${SECTION}`}>
+    <section aria-labelledby="see-it" className={SECTION}>
       <div className={CONTAINER}>
-        <SectionTitle id="see-it" eyebrow="See It" title={project.section === 'products' ? 'See It Work' : 'What It Looks Like'} />
-        {project.loops.length > 0 && (
-          <div className="mb-16 md:mb-24">
-            <LoopShowcase loops={project.loops} />
-          </div>
-        )}
-        {mockups.length > 0 && (
-          <div className="mb-16 md:mb-24">
-            <MockupCarousel images={mockups} title={project.title} />
-          </div>
-        )}
-        {screens.length > 0 && (
-          <>
-            <h3 className={`${H3} mb-8`}>Screenshots</h3>
-            <ScreenGallery images={screens} title={project.title} />
-          </>
-        )}
+        <SectionHeader id="see-it" eyebrow="See It" title={project.section === 'products' ? 'See It Work' : 'What It Looks Like'} />
+        <div className="flex flex-col gap-14 md:gap-20">
+          {project.loops.length > 0 && <LoopShowcase loops={project.loops} />}
+          {screens.length > 0 && <ScreenGallery images={screens} title={project.title} />}
+        </div>
       </div>
     </section>
   );
@@ -266,14 +222,14 @@ function Visuals({ project, rest }: { project: Project; rest: GalleryImage[] }) 
 function Outcomes({ project }: { project: Project }) {
   if (project.metrics.length === 0) return null;
   return (
-    <section aria-labelledby="outcomes" className={`${RULE} ${SECTION}`}>
+    <section aria-labelledby="outcomes" className={SECTION}>
       <Reveal className={CONTAINER}>
-        <SectionTitle id="outcomes" eyebrow="Outcomes" title="What Changed" />
-        <dl className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionHeader id="outcomes" eyebrow="Outcomes" title="What Changed" />
+        <dl className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {project.metrics.map((metric) => (
-            <div key={metric.label} className="flex flex-col-reverse border-t border-line-2 pt-6">
-              <dt className="text-[14px] text-fg-3">{metric.label}</dt>
-              <dd className="mb-2 font-display text-[40px] font-semibold tracking-[-0.03em] text-foreground">{metric.value}</dd>
+            <div key={metric.label} className={`${CARD} flex flex-col-reverse justify-end p-6 md:p-8`}>
+              <dt className="text-[16px] text-fg-3">{metric.label}</dt>
+              <dd className="mb-2 font-display text-[52px] font-semibold leading-none tracking-[-0.04em] text-foreground">{metric.value}</dd>
             </div>
           ))}
         </dl>
@@ -285,61 +241,21 @@ function Outcomes({ project }: { project: Project }) {
 function Related({ related, isProduct }: { related: ProjectCard[]; isProduct: boolean }) {
   if (related.length === 0) return null;
   return (
-    <section aria-labelledby="related" className={`${RULE} ${SECTION}`}>
+    <section aria-labelledby="related" className={SECTION}>
       <Reveal className={CONTAINER}>
-        <SectionTitle id="related" eyebrow="Related" title={isProduct ? 'More Products' : 'More Client Work'}>
-          <Link
-            href={isProduct ? '/products' : '/work'}
-            className="inline-flex items-center gap-1.5 text-[15px] font-medium text-foreground underline decoration-line-2 underline-offset-[6px] hover:decoration-foreground"
-          >
-            {isProduct ? 'All Products' : 'All Client Work'}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </SectionTitle>
-        <ul className="grid gap-5 md:grid-cols-3 lg:gap-6">
-          {related.map((card) => (
-            <li key={card.slug}>
-              {isProduct ? (
-                <ProductCard product={card} sizes="(max-width: 768px) calc(100vw - 32px), 400px" />
-              ) : (
-                <ProjectCardView project={card} headingLevel="h3" sizes="(max-width: 768px) calc(100vw - 32px), 400px" />
-              )}
+        <SectionHeader
+          id="related"
+          eyebrow="Related"
+          title={isProduct ? 'More Products' : 'More Client Work'}
+          more={isProduct ? { href: '/products', label: 'All Products' } : { href: '/work', label: 'All Client Work' }}
+        />
+        <ul className="grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {related.map((card, i) => (
+            <li key={card.slug} className={i === 2 ? 'md:max-lg:col-span-2' : ''}>
+              <ProjectTile project={card} />
             </li>
           ))}
         </ul>
-      </Reveal>
-    </section>
-  );
-}
-
-// The closing panel: where it stands and the one thing to do next.
-function ClosingCta({
-  badge,
-  title,
-  text,
-  children,
-}: {
-  badge?: React.ReactNode;
-  title: string;
-  text: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section aria-labelledby="cta" className={`${RULE} ${SECTION}`}>
-      <Reveal className={CONTAINER}>
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface px-6 py-12 md:px-14 md:py-16">
-          <div className="grid-paper pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_90%_at_100%_100%,#000_20%,transparent_75%)]" aria-hidden="true" />
-          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              {badge}
-              <h2 id="cta" className={`${H2} ${badge ? 'mt-6' : ''}`}>
-                {title}
-              </h2>
-              <p className={`${LEAD} mt-5`}>{text}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">{children}</div>
-          </div>
-        </div>
       </Reveal>
     </section>
   );
@@ -352,10 +268,13 @@ export default function CaseStudy({ project, related }: { project: Project; rela
   const cta = callToAction(project);
   const site = isProduct ? productSite(project.slug) : undefined;
   const cover = project.cover ? project.gallery.find((image) => image.src === project.cover) : undefined;
-  const { lead, beside } = leadShots(project);
-  const rest = galleryRest(project, [lead, ...beside]);
+  const { tint: colour, shot, phones } = showcase(project);
+  const tint = tintClass(colour);
+  const screens = galleryRest(project, { shot, phones });
   const availability = project.availability ?? AVAILABILITY[project.status];
   const unreleased = IN_DEVELOPMENT.includes(project.status);
+  // One phone and nothing else stands beside the words; anything more goes under them.
+  const besideWords = !shot && phones.length === 1 ? phones[0] : undefined;
 
   // Client work links to the client's live site; a demo link on a product is the call to action itself, so it isn't
   // repeated here.
@@ -366,14 +285,14 @@ export default function CaseStudy({ project, related }: { project: Project; rela
 
   const facts = isProduct
     ? [
-        { term: 'Status', value: <StatusBadge status={project.status} /> },
-        { term: 'Availability', value: availability },
+        { term: 'Availability', value: availability, wide: true },
         ...(project.scope
           ? [
               {
                 term: 'Covers',
+                wide: true,
                 value: (
-                  <ul className="flex flex-wrap gap-1.5">
+                  <ul className="flex flex-wrap gap-2 pt-0.5">
                     {project.scope.map((word) => (
                       <li key={word} className={CHIP}>
                         {word}
@@ -388,9 +307,29 @@ export default function CaseStudy({ project, related }: { project: Project; rela
       ]
     : [
         ...(project.client ? [{ term: 'Client', value: project.client }] : []),
-        { term: 'Industry', value: project.industry.join(', ') },
+        { term: 'Industry', value: <Name>{project.industry.join(', ')}</Name> },
+        { term: 'Type', value: KIND_LABEL[project.kind] },
         { term: 'Year', value: project.year },
       ];
+
+  const buttons = (
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      <CtaButton cta={cta} />
+      {liveLink && <OutLink href={liveLink.href} label={liveLink.label} />}
+      {site && <OutLink href={site} label="Product Site" />}
+    </div>
+  );
+
+  const title = (
+    <>
+      {/* The status stays at the top, so nothing in development reads as shipped. */}
+      {isProduct ? <StatusBadge status={project.status} /> : <span className={BADGE}>{project.industry.join(', ')}</span>}
+      <h1 className={`${project.title.length > 18 ? H1 : DISPLAY} mt-5`}>
+        <Name>{project.title}</Name>
+      </h1>
+      <p className={`${SUBTITLE} mt-5 max-w-[30ch]`}>{project.subtitle}</p>
+    </>
+  );
 
   return (
     <article>
@@ -411,124 +350,110 @@ export default function CaseStudy({ project, related }: { project: Project; rela
         }}
       />
 
-      <header className="relative overflow-hidden pt-8 pb-16 md:pt-12 md:pb-24">
-        <div className="grid-paper grid-paper-fade pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className={`${CONTAINER} relative`}>
-          <Breadcrumb section={project.section} title={project.title} />
-
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <div className="mb-6 flex flex-wrap items-center gap-3">
-                {/* The status stays at the top too, so nothing in development reads as shipped. */}
-                {isProduct ? <StatusBadge status={project.status} /> : <KindBadge kind={project.kind} />}
-                <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-fg-3">
-                  {isProduct ? project.category : project.industry.join(' / ')}
-                </span>
+      <header className={`${CONTAINER} pt-3`}>
+        <div className={`${PANEL} ${tint}`}>
+          <Disc className="-right-[16%] -bottom-[30%] w-[74%] min-w-[420px]" />
+          <div className={`relative ${PANEL_PAD} pt-8 md:pt-12`}>
+            <Breadcrumb section={project.section} title={project.title} />
+            {besideWords ? (
+              <div className="mt-10 grid gap-12 pb-12 md:mt-14 md:pb-16 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7">
+                  {title}
+                  <p className={`${LEAD} mt-6`}>{project.description}</p>
+                  {buttons}
+                </div>
+                <div className="lg:col-span-5">
+                  <ProductShot image={besideWords} sizes="340px" eager className="mx-auto max-w-[260px] lg:max-w-[340px]" />
+                </div>
               </div>
-              <h1 className={isProduct ? DISPLAY : H1}>{project.title}</h1>
-              <p className={`${SUBTITLE} mt-5 max-w-[34ch]`}>{project.subtitle}</p>
-              <p className={`${LEAD} mt-6`}>{project.description}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <CtaButton cta={cta} />
-                {liveLink && <OutLink href={liveLink.href} label={liveLink.label} />}
-                {site && <OutLink href={site} label="Product Site" />}
-              </div>
-            </div>
-            <div className="lg:col-span-5 lg:pt-2">
-              <Facts rows={facts} />
-            </div>
+            ) : (
+              <>
+                <div className={`mt-10 grid gap-8 md:mt-14 lg:grid-cols-12 lg:items-end lg:gap-14 ${shot || phones.length > 0 ? '' : 'pb-14 md:pb-24'}`}>
+                  <div className="lg:col-span-7">{title}</div>
+                  <div className="lg:col-span-5">
+                    <p className={LEAD}>{project.description}</p>
+                    {buttons}
+                  </div>
+                </div>
+                {(shot || phones.length > 0) && <LeadShots shot={shot} phones={phones} />}
+              </>
+            )}
           </div>
         </div>
-
-        {(lead || isProduct) && (
-          <div className={`${CONTAINER} relative mt-12 md:mt-16`}>
-            <LeadShot project={project} lead={lead} beside={beside} />
-          </div>
-        )}
+        <div className="mt-3 sm:mt-5">
+          <Facts rows={facts} />
+        </div>
       </header>
 
       {isProduct ? (
         <>
-          <section aria-labelledby="audience" className={`${RULE} ${SECTION}`}>
-            <Reveal className={`${CONTAINER} grid gap-8 md:grid-cols-12 md:gap-12`}>
-              <div className="md:col-span-5">
-                <span className={EYEBROW}>Who It&apos;s For</span>
-                <h2 id="audience" className={`${H2} mt-4`}>
-                  Made for Teams Like Yours
-                </h2>
-              </div>
-              <div className="flex flex-col gap-5 md:col-span-7">
-                <p className="max-w-[62ch] text-[18px] leading-[1.6] text-fg-2 md:text-[20px]">{project.audience}</p>
+          <section aria-labelledby="audience" className={SECTION}>
+            <Reveal className={`${CONTAINER} grid gap-8 lg:grid-cols-12 lg:gap-14`}>
+              <h2 id="audience" className={`${H2} px-3 lg:col-span-5 lg:px-0`}>
+                Who It&apos;s For
+              </h2>
+              <div className="flex flex-col gap-6 px-3 lg:col-span-7 lg:px-0">
+                <p className="max-w-[44ch] font-display text-[24px] leading-[1.32] tracking-[-0.02em] text-foreground text-pretty md:text-[30px]">
+                  {project.audience}
+                </p>
                 <p className={LEAD}>{project.need}</p>
               </div>
             </Reveal>
           </section>
 
-          <section aria-labelledby="features" className={`${RULE} ${SECTION}`}>
+          <section aria-labelledby="features" className={SECTION}>
             <div className={CONTAINER}>
-              <SectionTitle
+              <SectionHeader
                 id="features"
                 eyebrow={unreleased ? 'What It Will Do' : 'What You Can Do'}
                 title={unreleased ? `What ${project.title} Will Do for You` : `What ${project.title} Does for You`}
               />
-              <Features project={project} />
+              <Features project={project} tint={tint} />
             </div>
           </section>
 
-          <Visuals project={project} rest={rest} />
+          <Visuals project={project} screens={screens} />
           <Outcomes project={project} />
 
-          <ClosingCta
+          <ClosingPanel
+            id="cta"
+            tint={tint}
             badge={<StatusBadge status={project.status} />}
             title={cta.label === 'Get Notified' ? `Hear When ${project.title} Launches` : `See ${project.title} for Yourself`}
             text={availability}
           >
             <CtaButton cta={cta} />
             {site && <OutLink href={site} label="Product Site" />}
-          </ClosingCta>
+          </ClosingPanel>
         </>
       ) : (
         <>
-          <section aria-label="The story" className={`${RULE} ${SECTION}`}>
-            <Reveal className={`${CONTAINER} grid gap-14 lg:grid-cols-2 lg:gap-20`}>
-              <div>
-                <span className={EYEBROW}>{isClient ? 'The Client' : 'The Need'}</span>
-                <h2 id="need" className={`${H2} mt-4`}>
-                  {isClient ? 'What They Needed' : 'Why It Exists'}
-                </h2>
-                <p className={`${LEAD} mt-6`}>{project.need}</p>
+          <section aria-label="The story" className={SECTION}>
+            <Reveal className={CONTAINER}>
+              <div className="grid gap-3 sm:gap-5 lg:grid-cols-2">
+                <div className={`${CARD} p-6 py-10 sm:p-10 lg:rounded-[32px] lg:p-14`}>
+                  <h2 id="need" className={H2}>
+                    {isClient ? 'What They Needed' : 'Why It Exists'}
+                  </h2>
+                  <p className={`${LEAD} mt-6`}>{project.need}</p>
+                </div>
+                <div className={`${tint} rounded-[24px] bg-background p-6 py-10 text-foreground sm:p-10 lg:rounded-[32px] lg:p-14`}>
+                  <h2 id="delivered" className={H2}>
+                    {isClient ? 'What We Delivered' : 'What We Made'}
+                  </h2>
+                  <p className={`${LEAD} mt-6`}>{project.delivered}</p>
+                </div>
               </div>
-              <div>
-                <span className={EYEBROW}>{isClient ? 'Our Work' : 'The Result'}</span>
-                <h2 id="delivered" className={`${H2} mt-4`}>
-                  {isClient ? 'What We Delivered' : 'What We Made'}
-                </h2>
-                <p className={`${LEAD} mt-6`}>{project.delivered}</p>
-              </div>
+              {project.features.length > 0 && <FeatureCards features={project.features} className="mt-3 sm:mt-5" />}
             </Reveal>
-            {project.features.length > 0 && (
-              <Reveal className={`${CONTAINER} mt-14 md:mt-20`}>
-                <ul
-                  className={`grid gap-x-8 gap-y-10 sm:grid-cols-2 ${project.features.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}
-                >
-                  {project.features.map((feature, i) => (
-                    <li key={feature.title} className="border-t border-line-2 pt-6">
-                      <span className="font-mono text-[12px] text-fg-4" aria-hidden="true">
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
-                      <h3 className="mt-5 text-[17px] font-semibold leading-[1.35] text-foreground">{feature.title}</h3>
-                      <p className="mt-2 text-[15px] leading-[1.6] text-fg-3">{feature.description}</p>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
           </section>
 
-          <Visuals project={project} rest={rest} />
+          <Visuals project={project} screens={screens} />
           <Outcomes project={project} />
 
-          <ClosingCta
+          <ClosingPanel
+            id="cta"
+            tint={tint}
             title="Need Something Like This?"
             text="Tell us about your business and what you want to change. We'll reply with how we would approach it."
           >
@@ -536,7 +461,7 @@ export default function CaseStudy({ project, related }: { project: Project; rela
             <Link href="/work" className={BUTTON_SECONDARY}>
               More Client Work
             </Link>
-          </ClosingCta>
+          </ClosingPanel>
         </>
       )}
 

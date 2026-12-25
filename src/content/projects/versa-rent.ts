@@ -8,6 +8,7 @@ import { VERSA_RENT } from '../product-names';
 // - it covers 1 to 20 office, commercial and mixed-use buildings;
 // - reminders go by Telegram, then email (SMS is undecided, so it isn't mentioned);
 // - the old frozen demo is not the product and is never linked.
+// Stills: captured 2026-12-25 from the public demo workspace (sample data only), with its demo banner hidden.
 export default defineProject({
   slug: "versa-rent",
   title: VERSA_RENT,
@@ -21,7 +22,14 @@ export default defineProject({
   kind: "product",
   industry: ["Real Estate"],
   links: {},
-  gallery: [],
+  cover: "/images/versa-rent/screen-arrears-desktop.webp",
+  gallery: [
+    { src: "/images/versa-rent/screen-arrears-desktop.webp", alt: "Versa Rent arrears list in a demo workspace with sample data: who owes what, and how late each balance is", kind: "screen", width: 1600, height: 1000, reviewed: true },
+    { src: "/images/versa-rent/screen-dashboard-desktop.webp", alt: "Versa Rent dashboard in a demo workspace with sample data", kind: "screen", width: 1600, height: 1000, reviewed: true },
+    { src: "/images/versa-rent/screen-payments-desktop.webp", alt: "Versa Rent payments in a demo workspace with sample data, each one waiting to be checked or already verified", kind: "screen", width: 1600, height: 1000, reviewed: true },
+    { src: "/images/versa-rent/screen-rent-roll-desktop.webp", alt: "Versa Rent rent roll in a demo workspace with sample data: every unit, its tenant and its rent", kind: "screen", width: 1600, height: 1000, reviewed: true },
+    { src: "/images/versa-rent/screen-arrears-mobile.webp", alt: "Versa Rent arrears on a phone, in a demo workspace with sample data", kind: "screen", width: 780, height: 1688, reviewed: true },
+  ],
   scope: ["Leases", "Rent", "Utilities", "Statements"], // C4, C13
   availability: "Coming soon, and nothing has shipped yet. Access is by request, and subscriptions are arranged by email.", // C1, C20
 
@@ -29,8 +37,8 @@ export default defineProject({
   need: "Landlords with a handful of buildings often keep rent in Excel, on paper or with a broker, which makes it hard to see who owes what today.", // C3, C7
   audience: "Owners and property managers running 1 to 20 office, commercial or mixed-use buildings in Addis Ababa, who keep rent in Excel, on paper or with a broker today.", // C2, C7
   features: [
-    { title: "See Who Owes What", stage: "planned", description: "Every lease's balance, what's overdue, what's due soon, and which payments are waiting for you to verify." }, // C3, C8
-    { title: "Every Payment, With Its Proof", stage: "planned", description: `Tenants pay you directly, by cash, bank transfer, Telebirr, CBE Birr or cheque. Record each payment with a screenshot or a photo as proof, then verify it. ${VERSA_RENT} never collects or holds rent.` }, // C5, C10
+    { title: "See Who Owes What", stage: "planned", image: "/images/versa-rent/screen-rent-roll-desktop.webp", description: "Every lease's balance, what's overdue, what's due soon, and which payments are waiting for you to verify." }, // C3, C8
+    { title: "Every Payment, With Its Proof", stage: "planned", image: "/images/versa-rent/screen-payments-desktop.webp", description: `Tenants pay you directly, by cash, bank transfer, Telebirr, CBE Birr or cheque. Record each payment with a screenshot or a photo as proof, then verify it. ${VERSA_RENT} never collects or holds rent.` }, // C5, C10
     { title: "Payment Requests and Statements", stage: "planned", description: "Send payment requests and statements of account as PDFs in your own brand, with both calendars and the amount in words." }, // C13
     { title: "Utilities at the Official Tariff", stage: "planned", description: "Turn sub-meter readings into utility charges at the official EEU and AAWSA tariffs, recharged at cost with no markup." }, // C15
     { title: "Reminders Without the Awkward Call", stage: "planned", description: "Tenants get reminders by Telegram and email, in Amharic or English: rent due soon, rent overdue, and a lease ending in 60 and in 30 days." }, // C6

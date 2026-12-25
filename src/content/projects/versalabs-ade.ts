@@ -4,6 +4,7 @@ import { defineProject } from '../schema';
 // comments). Kidus's decisions (2026-10-31): the only word on price is "free during the beta", never "free" on its
 // own and nothing about price after it; no roadmap; and no agent tools named, so the copy says "the agent tools you
 // already use".
+// The picture is the illustration from the ADE landing page, not a screenshot: nothing has shipped yet.
 export default defineProject({
   slug: "versalabs-ade",
   title: "VersaLabs ADE",
@@ -17,7 +18,10 @@ export default defineProject({
   kind: "product",
   industry: ["Developer Tools"],
   links: {},
-  gallery: [],
+  cover: "/images/versalabs-ade/mockup-window.webp",
+  gallery: [
+    { src: "/images/versalabs-ade/mockup-window.webp", alt: "Illustration of the planned VersaLabs ADE window: several coding agents side by side, each in its own pane", kind: "mockup", width: 1800, height: 703, reviewed: true },
+  ],
   scope: ["Agents", "Terminals", "Chat", "Changes"], // C4, C9, C11
   availability: "Coming soon, and nothing has shipped yet. It will be free during the beta.", // C2, C31
 

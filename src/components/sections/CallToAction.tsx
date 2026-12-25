@@ -1,11 +1,46 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Reveal } from '@/components/ui/motion';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CONTAINER, H2, LEAD, RULE, SECTION } from '@/components/ui/styles';
+import { Disc } from '@/components/ui/ProductShot';
+import { BUTTON_PRIMARY, BUTTON_SECONDARY, CONTAINER, H1, LEAD, PANEL, PANEL_PAD, SECTION } from '@/components/ui/styles';
+
+// The panel that ends a page: cobalt, or the project's own colour, with what to do next.
+export function ClosingPanel({
+  id,
+  tint = 'tint-cobalt',
+  badge,
+  title,
+  text,
+  children,
+}: {
+  id: string;
+  tint?: string;
+  badge?: React.ReactNode;
+  title: string;
+  text: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className={SECTION}>
+      <Reveal className={CONTAINER}>
+        <div className={`${PANEL} ${tint}`}>
+          <Disc className="-right-[10%] -bottom-[70%] w-[62%] min-w-[380px]" />
+          <div className={`relative ${PANEL_PAD} py-16 md:py-24`}>
+            {badge && <div className="mb-6">{badge}</div>}
+            <h2 id={id} className={`${H1} max-w-[17ch]`}>
+              {title}
+            </h2>
+            <p className={`${LEAD} mt-6`}>{text}</p>
+            <div className="mt-10 flex flex-wrap gap-3">{children}</div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
 
 // A page's closing call to action: one primary action (talk to us) and one way to keep reading, which defaults to the
-// products. It sits on the hairline grid, the same texture as the home page's first view, so a page ends where the
-// site began.
+// products.
 export default function CallToAction({
   title = 'Tell Us What Your Business Needs',
   text = 'Ask for a demo of one of our products, or tell us about the software you have in mind. We reply by email.',
@@ -16,29 +51,14 @@ export default function CallToAction({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <section aria-labelledby="get-in-touch" className={`${RULE} ${SECTION}`}>
-      <Reveal className={CONTAINER}>
-        <div className="relative overflow-hidden rounded-2xl border border-line bg-surface px-6 py-14 md:px-14 md:py-20">
-          <div className="grid-paper pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_90%_at_100%_100%,#000_20%,transparent_75%)]" aria-hidden="true" />
-          <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <h2 id="get-in-touch" className={H2}>
-                {title}
-              </h2>
-              <p className={`${LEAD} mt-5`}>{text}</p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
-              <Link href="/contact" className={BUTTON_PRIMARY}>
-                Start a Project
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href={secondary.href} className={BUTTON_SECONDARY}>
-                {secondary.label}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </Reveal>
-    </section>
+    <ClosingPanel id="get-in-touch" title={title} text={text}>
+      <Link href="/contact" className={BUTTON_PRIMARY}>
+        Start a Project
+        <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
+      </Link>
+      <Link href={secondary.href} className={BUTTON_SECONDARY}>
+        {secondary.label}
+      </Link>
+    </ClosingPanel>
   );
 }

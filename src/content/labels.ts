@@ -1,4 +1,4 @@
-import type { FeatureStage, ProjectKind, ProjectStatus } from './schema';
+import type { ProjectKind, ProjectStatus } from './schema';
 
 // One mapping for project badges on the home page, the listings and the project pages, so a status or kind always
 // reads and looks the same.
@@ -14,28 +14,6 @@ export const KIND_LABEL: Record<ProjectKind, string> = {
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
   Production: 'In Production',
   'Coming Soon': 'Coming Soon',
-};
-
-// The status colours are the only colour on the site. Emerald: in production. Violet: coming soon. Each is a token
-// pair from globals.css, tuned for AA in both themes.
-export type StatusTone = 'ok' | 'warn' | 'dev' | 'idle';
-
-export const STATUS_TONE: Record<ProjectStatus, StatusTone> = {
-  Production: 'ok',
-  'Coming Soon': 'dev',
-};
-
-export const TONE_CLASS: Record<StatusTone, { badge: string; dot: string; text: string }> = {
-  ok: { badge: 'text-ok bg-ok-bg border-ok-line', dot: 'bg-ok', text: 'text-ok' },
-  warn: { badge: 'text-warn bg-warn-bg border-warn-line', dot: 'bg-warn', text: 'text-warn' },
-  dev: { badge: 'text-dev bg-dev-bg border-dev-line', dot: 'bg-dev', text: 'text-dev' },
-  idle: { badge: 'text-fg-2 bg-wash border-line-2', dot: 'bg-fg-4', text: 'text-fg-3' },
-};
-
-// A feature's own stage on a product that is still being built: in development now, or planned for later.
-export const FEATURE_STAGE: Record<FeatureStage, { label: string; tone: StatusTone }> = {
-  'in-development': { label: 'In Development', tone: 'dev' },
-  planned: { label: 'Planned', tone: 'idle' },
 };
 
 // Statuses for software that isn't released yet. A product in one of these with no public demo offers "Get

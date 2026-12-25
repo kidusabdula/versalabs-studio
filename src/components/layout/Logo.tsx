@@ -1,7 +1,7 @@
 // The VersaLabs mark (brand kit brand-2026-12, 6 Dec 2026): a folded V of three facets, cropped to its own box. Inline,
-// so it paints with the HTML (no image request in the first view) and follows the theme through --logo-1/2/3 in
-// src/app/globals.css: the on-dark colours on dark, the on-light on light. Decorative: the wordmark beside it, or the
-// link's label, names it.
+// so it paints with the HTML (no image request in the first view). Its colours come from --logo-1/2/3 in
+// src/app/globals.css: the on-light set on the page, the on-dark set in the dark theme and on ink panels. Decorative:
+// the wordmark beside it, or the link's label, names it.
 export default function Logo({ className = 'h-6 w-auto' }: { className?: string }) {
   return (
     <svg viewBox="14 18 72 66" className={className} aria-hidden="true" focusable="false">

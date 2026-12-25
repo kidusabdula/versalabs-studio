@@ -20,6 +20,8 @@ export const INDUSTRIES = [
   'Made to Order',
   'Import & Trade',
   'E-Commerce',
+  'Education',
+  'Heating & Cooling',
   'Printing',
   'Events',
   'Finance',
@@ -165,8 +167,8 @@ export const projectSchema = z
       ctx.addIssue({ code: 'custom', path: ['cover'], message: 'the cover must be one of the gallery images' });
     }
     project.gallery.forEach((image, i) => {
-      // A credit is shown in the screenshot gallery and its viewer. The mockup
-      // carousel and the listing cards have no caption to show it in.
+      // A credit is shown in the screenshot gallery and its viewer. The
+      // listing cards have no caption to show it in.
       if (image.credit && image.kind !== 'screen') {
         ctx.addIssue({ code: 'custom', path: ['gallery', i, 'credit'], message: 'only a screenshot can carry a credit' });
       }

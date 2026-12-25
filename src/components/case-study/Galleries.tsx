@@ -1,55 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import ProjectSlideshow from '@/components/ui/ProjectSlideshow';
 import ImageLightbox from '@/components/ui/ImageLightbox';
-import ProductShot, { isPortrait } from '@/components/ui/ProductShot';
+import ProductShot from '@/components/ui/ProductShot';
 import { BUTTON_SECONDARY } from '@/components/ui/styles';
 import type { GalleryImage } from '@/content/schema';
+import { isPortrait } from '@/lib/shots';
 import MediaCredit from './MediaCredit';
 
-// Mockups play in the carousel and screenshots fill the gallery, so no image
-// shows twice. Each has its own full-size viewer.
+// A project's screens, and phones already cut out of a picture. Each opens in a full-size viewer.
 
-export function MockupCarousel({
-  images,
-  title,
-  priority = false,
-}: {
-  images: GalleryImage[];
-  title: string;
-  priority?: boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
-  if (images.length === 0) return null;
-
-  return (
-    <>
-      <ProjectSlideshow
-        images={images}
-        title={title}
-        priority={priority}
-        onImageClick={(i) => {
-          setIndex(i);
-          setOpen(true);
-        }}
-      />
-      <ImageLightbox
-        images={images}
-        currentIndex={index}
-        isOpen={open}
-        onClose={() => setOpen(false)}
-        onNavigate={setIndex}
-        title={title}
-      />
-    </>
-  );
-}
-
-// How many of each kind show before "Show All".
+// How many of each kind show before "Show All": a project with only phone pictures shows two rows of them.
 const INITIAL_DESKTOP = 4;
 const INITIAL_PHONE = 4;
+const INITIAL_PHONE_ONLY = 8;
 
 function Shot({ image, sizes, onOpen }: { image: GalleryImage; sizes: string; onOpen: () => void }) {
   return (
@@ -58,11 +22,11 @@ function Shot({ image, sizes, onOpen }: { image: GalleryImage; sizes: string; on
         type="button"
         onClick={onOpen}
         aria-label={`View full size: ${image.alt}`}
-        className="block w-full cursor-zoom-in rounded-xl text-left transition-opacity hover:opacity-90"
+        className="block w-full cursor-zoom-in rounded-[18px] text-left transition-transform duration-300 ease-out hover:-translate-y-1"
       >
         <ProductShot image={image} alt="" sizes={sizes} />
       </button>
-      <figcaption className="mt-3 text-[13px] leading-[1.5] text-fg-3">
+      <figcaption className="mt-4 text-[15px] leading-[1.5] text-fg-3">
         {image.alt}
         {image.credit && <MediaCredit credit={image.credit} className="mt-1 block" />}
       </figcaption>
@@ -70,8 +34,9 @@ function Shot({ image, sizes, onOpen }: { image: GalleryImage; sizes: string; on
   );
 }
 
-// Desktop screenshots in browser frames, two to a row; phone screenshots in
-// phone outlines, up to four to a row.
+// Desktop screenshots two to a row, the first one across both columns when there is an odd number. Phones three or four
+// to a row, whichever fills it; fewer than three stand together on a panel, so a single phone doesn't sit alone beside an
+// empty row.
 export function ScreenGallery({ images, title }: { images: GalleryImage[]; title: string }) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -83,7 +48,7 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
   // The viewer steps through the screenshots in the order they appear.
   const ordered = [...desktop, ...phone];
   const shownDesktop = showAll ? desktop : desktop.slice(0, INITIAL_DESKTOP);
-  const shownPhone = showAll ? phone : phone.slice(0, INITIAL_PHONE);
+  const shownPhone = showAll ? phone : phone.slice(0, desktop.length > 0 ? INITIAL_PHONE : INITIAL_PHONE_ONLY);
   const hidden = ordered.length - shownDesktop.length - shownPhone.length;
   const openAt = (image: GalleryImage) => {
     setIndex(ordered.indexOf(image));
@@ -91,21 +56,27 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
   };
 
   return (
-    <>
+    <div>
       {shownDesktop.length > 0 && (
-        <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2">
-          {shownDesktop.map((image) => (
-            <li key={image.src}>
+        <ul className="grid gap-x-5 gap-y-12 md:grid-cols-2">
+          {shownDesktop.map((image, i) => (
+            <li key={image.src} className={i === 0 && shownDesktop.length % 2 === 1 ? 'md:col-span-2' : ''}>
               <Shot image={image} sizes="(max-width: 768px) calc(100vw - 40px), 590px" onOpen={() => openAt(image)} />
             </li>
           ))}
         </ul>
       )}
       {shownPhone.length > 0 && (
-        <ul className={`grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 ${shownDesktop.length > 0 ? 'mt-12' : ''}`}>
+        <ul
+          className={`${shownDesktop.length > 0 ? 'mt-14' : ''} ${
+            shownPhone.length < 3
+              ? 'flex justify-center gap-5 rounded-[24px] bg-surface-2 px-5 py-10 sm:gap-14 md:py-16 lg:rounded-[32px]'
+              : `grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:gap-x-8 ${shownPhone.length % 3 === 0 ? '' : 'lg:grid-cols-4'}`
+          }`}
+        >
           {shownPhone.map((image) => (
-            <li key={image.src}>
-              <Shot image={image} sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 280px" onOpen={() => openAt(image)} />
+            <li key={image.src} className={shownPhone.length < 3 ? 'w-full max-w-[280px]' : ''}>
+              <Shot image={image} sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 400px" onOpen={() => openAt(image)} />
             </li>
           ))}
         </ul>
@@ -113,7 +84,7 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
       {hidden > 0 && (
         <div className="mt-12 text-center">
           <button type="button" onClick={() => setShowAll(true)} className={BUTTON_SECONDARY}>
-            Show All {images.length} Screenshots
+            Show All {images.length} {images.every((image) => image.kind === 'screen') ? 'Screenshots' : 'Pictures'}
           </button>
         </div>
       )}
@@ -125,6 +96,6 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
         onNavigate={setIndex}
         title={title}
       />
-    </>
+    </div>
   );
 }

@@ -8,7 +8,8 @@ import { VERSA_OPS } from '../product-names';
 // - the TIN line uses the safe wording and never says Versa Ops prints tax invoices;
 // - dates are "side by side", never "by Ethiopian fiscal year";
 // - the first client's trade isn't named, so the setups are "made-to-order work" and "importers and traders".
-// No screenshots until v5 reaches M2, so the page shows the neutral product plate. /products/obsidian-erp redirects here.
+// No screenshots until v5 reaches M2, so the page shows an illustration. /products/obsidian-erp redirects here.
+// The picture is the labelled illustration from the Versa Ops landing page (sample data), not a screenshot.
 export default defineProject({
   slug: "versa-ops",
   title: VERSA_OPS,
@@ -22,7 +23,10 @@ export default defineProject({
   kind: "product",
   industry: ["Made to Order", "Import & Trade"], // C5, C6; the old "Manufacturing" was v4.4
   links: {},
-  gallery: [],
+  cover: "/images/versa-ops/mockup-order-phone.webp",
+  gallery: [
+    { src: "/images/versa-ops/mockup-order-phone.webp", alt: "Illustration of a Versa Ops order on a phone, with sample data: what was ordered, the total with VAT, the deposit still due and one main button", kind: "mockup", width: 600, height: 1148, reviewed: true },
+  ],
   scope: ["Orders", "Jobs", "Stock", "Money"], // C2
   availability: "Coming soon, and not on sale yet. When it is ready, we set up your workspace and arrange the subscription with you by email.", // C1, C33, C34
 

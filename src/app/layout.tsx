@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, Geist_Mono } from "next/font/google";
+import { Outfit } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -14,22 +14,15 @@ import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, CONTACT_EMAIL } from "@/lib/s
 // loaded". The fallbacks are metric-matched Arial, so a missed font only looks
 // slightly plainer on a slow first visit; later pages have it cached.
 //
-// Two families, both variable, so each is one file whatever weights the pages use: Outfit (the brand face) for every
-// heading and paragraph, and Geist Mono for labels. Every font file starts before the first paint, so Lighthouse counts
-// it toward the mobile LCP; a third family (Geist for body text) cost 29 KB there and was dropped.
+// One variable family, so one file whatever weights the pages use: Outfit, the brand face. Every font file starts
+// before the first paint and Lighthouse counts it toward the mobile LCP, so a second family has to earn its place.
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
   display: "optional",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "optional",
-});
-
-// Applies a saved light theme before the first paint (src/components/layout/ThemeToggle.tsx). Dark needs nothing: it
+// Applies a saved dark theme before the first paint (src/components/layout/ThemeToggle.tsx). Light needs nothing: it
 // is the default in globals.css. Wrapped in try because storage can be blocked.
 const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
@@ -70,7 +63,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${outfit.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${outfit.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
@@ -91,7 +84,7 @@ export default function RootLayout({
         />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-background"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-background"
         >
           Skip to content
         </a>

@@ -1,6 +1,7 @@
 import { getProjectBySlug, getProjectsInSection, projectPath } from './projects';
 import { VERSA_OPS } from './product-names';
 import type { PROJECT_TYPES } from '@/lib/contact-schema';
+import type { Tint } from './showcase';
 
 // What VersaLabs builds for clients, shown on the home page and on /services.
 // Each service names example pages from src/content/projects by slug, so a
@@ -20,6 +21,8 @@ export interface Service {
   id: Exclude<keyof typeof PROJECT_TYPES, 'custom'>;
   // The service's name in a sentence ("Talk to Us About Online Stores").
   short: string;
+  // The colour of its icon and panel (src/content/showcase.ts).
+  tint: Tint;
   title: string;
   promise: string;
   description: string;
@@ -31,6 +34,7 @@ export const SERVICES: Service[] = [
   {
     id: 'erp',
     short: 'Custom ERP',
+    tint: 'cobalt',
     title: 'Custom ERP and Business Systems',
     promise: 'One place to run sales, stock, production and accounts.',
     description:
@@ -46,6 +50,7 @@ export const SERVICES: Service[] = [
   {
     id: 'ecommerce',
     short: 'Online Stores',
+    tint: 'orange',
     title: 'Online Stores and Ordering',
     promise: 'Sell online, take orders and get paid, the way your customers like to pay.',
     description:
@@ -56,11 +61,12 @@ export const SERVICES: Service[] = [
       'Real stock and prices, straight from your business system',
       'Order updates for your customers and your team',
     ],
-    examples: ['oskaz-ecommerce', 'printonline-et', 'tamem-kitfo', 'minab-clothing'],
+    examples: ['revax-addis', 'printonline-et', 'oskaz-ecommerce', 'tamem-kitfo', 'minab-clothing'],
   },
   {
     id: 'website',
     short: 'Websites',
+    tint: 'green',
     title: 'Websites',
     promise: 'A website that explains who you are and brings people in.',
     description:
@@ -71,11 +77,12 @@ export const SERVICES: Service[] = [
       'Content your team can update without us',
       'Fast on a phone and easy to find on search engines',
     ],
-    examples: ['live-addis', 'pana-sport', 'pavilion-360', 'unlock-ethiopia-potential'],
+    examples: ['apex-exam-center', 'revax-addis', 'live-addis', 'pana-sport', 'pavilion-360', 'unlock-ethiopia-potential'],
   },
   {
     id: 'ai',
     short: 'AI Tools',
+    tint: 'violet',
     title: 'AI Tools',
     promise: 'AI that takes a repetitive job off your team’s hands.',
     description:
@@ -97,10 +104,10 @@ export interface Step {
 }
 
 export const HOW_WE_WORK: Step[] = [
-  { step: '01', title: 'Discover', description: 'We learn how your business works, who will use the software and what success looks like for you.' },
-  { step: '02', title: 'Design', description: 'You see the screens before we build them, and we agree on what each one does.' },
-  { step: '03', title: 'Build', description: 'We build in short steps and show you working software along the way, so you can steer early.' },
-  { step: '04', title: 'Launch', description: 'We launch it, train your team, and stay on to support and improve it, as agreed with you up front.' },
+  { step: '1', title: 'Discover', description: 'We learn how your business works, who will use the software and what success looks like for you.' },
+  { step: '2', title: 'Design', description: 'You see the screens before we build them, and we agree on what each one does.' },
+  { step: '3', title: 'Build', description: 'We build in short steps and show you working software along the way, so you can steer early.' },
+  { step: '4', title: 'Launch', description: 'We launch it, train your team, and stay on to support and improve it, as agreed with you up front.' },
 ];
 
 // The example pages a service links to, named the way a buyer knows them (the

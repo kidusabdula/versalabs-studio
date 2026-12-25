@@ -1,6 +1,8 @@
 import CallToAction from '@/components/sections/CallToAction';
 import { ProductRows } from '@/components/sections/Products';
-import { CONTAINER, DISPLAY, EYEBROW, LEAD, PAGE_HEAD } from '@/components/ui/styles';
+import PageHero from '@/components/sections/PageHero';
+import { StatusDot } from '@/components/ui/Badge';
+import { CONTAINER } from '@/components/ui/styles';
 import { getProducts, toCard } from '@/content/projects';
 import { pageMetadata } from '@/lib/site';
 
@@ -18,35 +20,30 @@ export const metadata = pageMetadata({
 export default function ProductsPage() {
   return (
     <>
-      <header className={`${PAGE_HEAD} border-b border-line`}>
-        <div className={`${CONTAINER} grid gap-10 lg:grid-cols-12 lg:items-end`}>
-          <div className="lg:col-span-8">
-            <span className={EYEBROW}>Products</span>
-            <h1 className={`${DISPLAY} mt-5`}>Our Products</h1>
-            <p className={`${LEAD} mt-6`}>
-              Business software we make and keep improving, each set up for the business that uses it. There&apos;s no
-              online sign-up: we arrange each one with you directly.
-            </p>
-          </div>
-          <ul aria-label="Jump to a product" className="flex flex-wrap gap-2 lg:col-span-4 lg:justify-end">
+      <PageHero
+        eyebrow="Products"
+        title="Our"
+        accent="Products"
+        text="Business software we make and keep improving, each set up for the business that uses it. There's no online sign-up: we arrange each one with you directly."
+        aside={
+          <ul aria-label="Jump to a product" className="flex flex-wrap gap-2 lg:justify-end">
             {products.map((product) => (
               <li key={product.slug}>
                 <a
                   href={`#${product.slug}`}
-                  className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line px-3.5 text-[14px] font-medium text-fg-2 transition-colors hover:border-line-2 hover:text-foreground"
+                  className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-wash px-4 text-[16px] font-medium text-foreground transition-colors hover:bg-btn hover:text-btn-fg"
                 >
+                  <StatusDot status={product.status} />
                   {product.title}
                 </a>
               </li>
             ))}
           </ul>
-        </div>
-      </header>
+        }
+      />
 
-      <section aria-label="All products" className="py-16 md:py-24">
-        <div className={CONTAINER}>
-          <ProductRows products={products} />
-        </div>
+      <section aria-label="All products" className={`${CONTAINER} pt-3 sm:pt-5`}>
+        <ProductRows products={products} />
       </section>
 
       <CallToAction

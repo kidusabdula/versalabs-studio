@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CONTAINER, EYEBROW, H1, LEAD } from '@/components/ui/styles';
+import PageHero from '@/components/sections/PageHero';
+import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/components/ui/styles';
 
 // Notes replaces the old "coming soon" blog. Until the first note is published it stays out of the index and the
 // sitemap.
@@ -13,22 +14,18 @@ export const metadata = pageMetadata({
 
 export default function NotesPage() {
   return (
-    <div className={`${CONTAINER} flex min-h-[70svh] items-center py-16 md:py-28`}>
-      <div className="max-w-2xl">
-        <span className={EYEBROW}>Notes</span>
-        <h1 className={`${H1} mt-5`}>News and Updates</h1>
-        <p className={`${LEAD} mt-6 mb-10`}>
-          Short news and updates on our products and client launches will be published here. There are no notes yet.
-        </p>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/products" className={BUTTON_PRIMARY}>
-            See Our Products
-          </Link>
-          <Link href="/work" className={BUTTON_SECONDARY}>
-            See Client Work
-          </Link>
-        </div>
-      </div>
-    </div>
+    <PageHero
+      eyebrow="Notes"
+      title="News and"
+      accent="Updates"
+      text="Short news and updates on our products and client launches will be published here. There are no notes yet."
+    >
+      <Link href="/products" className={BUTTON_PRIMARY}>
+        See Our Products
+      </Link>
+      <Link href="/work" className={BUTTON_SECONDARY}>
+        See Client Work
+      </Link>
+    </PageHero>
   );
 }

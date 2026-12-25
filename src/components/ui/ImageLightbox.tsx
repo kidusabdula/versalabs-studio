@@ -17,11 +17,11 @@ interface ImageLightboxProps {
 }
 
 const CONTROL =
-  'absolute z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white transition-colors hover:border-white/40';
+  'absolute z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0d0d0f] transition-colors hover:bg-[#e7ebf3]';
 
 // The full-size viewer. It renders in a portal on <body>, so no transformed ancestor (a section settling into view)
-// can trap its fixed position. Escape closes it, the arrow keys step through, focus starts on Close and returns to
-// what opened it. The image cross-fades in with CSS (.fade-in), which reduced motion turns off. The viewer is always
+// can trap its fixed position. Escape closes it, the arrow keys step through, Tab stays inside, focus starts on Close
+// and returns to what opened it. The image cross-fades in with CSS (.fade-in), which reduced motion turns off. The viewer is always
 // dark, whatever the theme: photos read best on black.
 export default function ImageLightbox({
   images,
@@ -32,7 +32,8 @@ export default function ImageLightbox({
   title = 'Gallery',
 }: ImageLightboxProps) {
   const [mounted, setMounted] = useState(false);
-  const returnFocus = useRef<HTMLElement | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the portal target only exists in the browser
@@ -49,24 +50,33 @@ export default function ImageLightbox({
 
   useEffect(() => {
     if (!isOpen) return;
-    returnFocus.current = document.activeElement as HTMLElement | null;
-
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') goNext();
       if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'Tab') {
+        // Tab goes round the viewer's own controls, never to the page behind it.
+        const stops = [...(dialog.current?.querySelectorAll<HTMLElement>('button, a[href]') ?? [])];
+        const at = stops.indexOf(document.activeElement as HTMLElement);
+        e.preventDefault();
+        stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length]?.focus();
+      }
     };
-
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKey);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKey);
-    };
+    return () => window.removeEventListener('keydown', handleKey);
   }, [isOpen, goNext, goPrev, onClose]);
 
+  // Opening holds the page still and moves focus to Close; closing puts both back. The opener is read before focus
+  // moves, which is why Close has no autoFocus.
   useEffect(() => {
-    if (!isOpen) returnFocus.current?.focus();
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    closeButton.current?.focus();
+    return () => {
+      document.body.style.overflow = '';
+      opener?.focus();
+    };
   }, [isOpen]);
 
   if (!mounted || !isOpen) return null;
@@ -74,14 +84,14 @@ export default function ImageLightbox({
   if (!image) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-modal="true" aria-label={`${title} gallery`}>
+    <div ref={dialog} className="fixed inset-0 z-[100] flex items-center justify-center" role="dialog" aria-modal="true" aria-label={`${title} gallery`}>
       <div onClick={onClose} className="fade-in absolute inset-0 bg-black/95" aria-hidden="true" />
 
-      <button type="button" autoFocus onClick={onClose} aria-label="Close gallery" className={`${CONTROL} top-5 right-5`}>
+      <button ref={closeButton} type="button" onClick={onClose} aria-label="Close gallery" className={`${CONTROL} top-5 right-5`}>
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
 
-      <p className="absolute top-8 left-6 z-20 font-mono text-[13px] text-white/75 tabular-nums">
+      <p className="absolute top-8 left-6 z-20 text-[15px] font-medium text-white/80 tabular-nums">
         {currentIndex + 1} / {images.length}
       </p>
 
