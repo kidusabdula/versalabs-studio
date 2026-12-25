@@ -18,6 +18,9 @@ Read two ways, and both are done: those three set the visual language, and they 
 | Branch | `feat/redesign-v3` from `origin/main` `c0d6d3d`, worktree `C:/Users/kidus/w/studio-v3` |
 | Production | unchanged. Nothing merges without Kidus's OK |
 | Look | `docs/03-UI-UX-GUIDELINES.md`, rewritten for this version |
+| Preview | built by Vercel from `2faecf2`, behind the Vercel login: `versalabs-studio-git-feat-redesign-v3-versalabs-projects.vercel.app` |
+| Review page | `C:/Users/kidus/w/studio-v3-shots/review/index.html`, local: the session had no way to publish it |
+| Next | Kidus's answers below, then speed, then the merge |
 
 ## What Changed
 
@@ -55,7 +58,23 @@ Read two ways, and both are done: those three set the visual language, and they 
 
 ## Checks
 
-Run on the dev server and, for speed and the build itself, on the Vercel preview. The scripts are outside the repo, in
-`C:/Users/kidus/w/studio-v3-shots/`: `audit.mjs` (every route at five widths), `inter.mjs` (menu, filters, viewer, form,
-theme, reduced motion, social images), `multi.mjs` (screenshots), `lh.sh` (Lighthouse). No test sends an email: the form
-is tested with a field the server rejects, and with the hidden bot field.
+Results on 26 Dec 2026, on the dev server unless it says otherwise. The scripts are outside the repo, in
+`C:/Users/kidus/w/studio-v3-shots/`.
+
+| Check | Result |
+|---|---|
+| Vercel build | passes |
+| `pnpm typecheck`, `pnpm lint` | 0 errors |
+| `audit.mjs`: 27 routes at 360, 390, 768, 1024 and 1440px | 135 checks, 0 problems |
+| `inter.mjs`: menu, filters, viewer, form, theme, reduced motion, social images | 30 of 30 |
+| `axe2.mjs`: 26 pages, two widths, two themes | 104 runs, 0 violations; a planted fault is caught |
+| `check-contrast.mjs` | 382 pairs, lowest 4.79:1 |
+| Speed (Lighthouse) | **not measured**: the preview needs a login |
+
+Production's speed to hold (mobile, median of 3): 100 on `/`, `/products`, `/work` and `/products/versa-rent`, LCP 0.9 to
+1.1 s, CLS 0. The new home page loads about 200 KB of pictures on a phone before scrolling, where production loads none,
+so measure it before or straight after the merge (`lh.sh`).
+
+No test sends an email: the form is tested with a field the server rejects, and with the hidden bot field.
+
+Separate from this branch: `pnpm audit` lists 7 moderate Next.js advisories for 16.4.2, all fixed in 16.4.5.
