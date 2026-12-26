@@ -16,11 +16,11 @@ He approved listing them on 26 Dec 2026.
 | Item | State |
 |---|---|
 | Branch | `feat/redesign-v3` from `origin/main` `c0d6d3d`, worktree `C:/Users/kidus/w/studio-v3` |
-| Production | approved by Kidus on 26 Dec 2026; see `git log origin/main` |
+| Production | **live since 26 Dec 2026** at `933b1f9`, approved by Kidus. The version before it is `c0d6d3d` |
 | Look | `docs/03-UI-UX-GUIDELINES.md`, rewritten for this version |
 | Preview | built by Vercel from `2faecf2`, behind the Vercel login: `versalabs-studio-git-feat-redesign-v3-versalabs-projects.vercel.app` |
 | Review page | `C:/Users/kidus/w/studio-v3-shots/review/index.html`, local: the session had no way to publish it |
-| Next | Lighthouse on production after the merge |
+| Next | nothing open; the review page's pictures show the light theme |
 
 ## What Changed
 
@@ -72,7 +72,8 @@ Results on 26 Dec 2026, on the dev server unless it says otherwise. The scripts 
 | `inter.mjs`: menu, filters, viewer, form, theme, reduced motion, social images | 30 of 30 |
 | `axe2.mjs`: 26 pages, two widths, two themes | 104 runs, 0 violations; a planted fault is caught |
 | `check-contrast.mjs` | 382 pairs, lowest 4.79:1 |
-| Speed (Lighthouse) | **not measured**: the preview needs a login |
+| Live site, 26 Dec: `audit.mjs` and axe (`axe5.mjs`) | 135 checks, 0 problems; 104 runs, 0 violations, both planted faults caught |
+| Live speed (Lighthouse mobile, median of 3) | 100 in all four categories on `/`, `/products`, `/work`, `/products/versa-rent`, `/work/apex-exam-center`; LCP 0.9 to 1.2 s, CLS 0 |
 
 Production's speed to hold (mobile, median of 3): 100 on `/`, `/products`, `/work` and `/products/versa-rent`, LCP 0.9 to
 1.1 s, CLS 0. The new home page loads about 200 KB of pictures on a phone before scrolling, where production loads none,
