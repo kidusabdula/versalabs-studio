@@ -94,3 +94,11 @@ On a preview, waiting for Kidus's yes. Six fixes found by looking at the live si
    site shows event and attendee totals although it hasn't launched.
 5. VersaLabs ADE is lime. Its old ink panel disappeared into the dark page.
 6. On a phone the home page's products and featured work are swiped sideways. The page went from 11,821 to about 8,100px.
+
+Reduced motion: `globals.css` now uses `transition: none`. The old `transition-duration: 0.01ms` gave every element a
+transition, and a headline's second half could be painted at the wrong size.
+
+Checks (26 Dec 2026): 135 layout checks, 104 axe runs and 30 interaction checks clean on a local server; Lighthouse
+mobile 100 on six preview pages (median of 3; the preview's SEO reads low because of `noindex`). Known cost: the
+home page on a phone downloads 1,584 KB in Lighthouse against 937 KB before, because a swipe row loads all its
+pictures at once.
