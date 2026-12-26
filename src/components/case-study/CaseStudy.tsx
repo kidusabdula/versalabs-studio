@@ -440,7 +440,7 @@ export default function CaseStudy({ project, related }: { project: Project; rela
                 </div>
                 <div className={`${tint} rounded-[24px] bg-background p-6 py-10 text-foreground sm:p-10 lg:rounded-[32px] lg:p-14`}>
                   <h2 id="delivered" className={H2}>
-                    {isClient ? 'What We Delivered' : 'What We Made'}
+                    {unreleased ? "What We're Building" : isClient ? 'What We Delivered' : 'What We Made'}
                   </h2>
                   <p className={`${LEAD} mt-6`}>{project.delivered}</p>
                 </div>
