@@ -7,9 +7,9 @@
 /*
  * VersaLabs Studio design tokens (v3, December 2026).
  *
- * The page is a cool, light ground with white cards. Everything loud happens inside panels: large rounded blocks of one
- * flat colour, with the real product on them. Light is the default; the dark theme is chosen with the switch in the
- * header and kept in the browser (data-theme on <html>, set before the first paint by the script in src/app/layout.tsx).
+ * The page is a plain, cool ground with cards on it. Everything loud happens inside panels: large rounded blocks of one
+ * flat colour, with the real product on them. Dark is the default (data-theme="dark" on <html> in src/app/layout.tsx).
+ * :root below holds the light values; light is chosen with the switch in the header and kept in the browser.
  *
  * The one idea to know: a panel is a scope. `.ink` and every `.tint-*` class below redefine the same tokens the page
  * uses (--bg, --fg, --line, --btn ...), so text-foreground, a border or a button inside a panel takes that panel's

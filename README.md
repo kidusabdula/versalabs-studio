@@ -1,7 +1,7 @@
 # VersaLabs Studio
 
 The studio site at [www.versalabs-studio.com](https://www.versalabs-studio.com): a Next.js 16 App Router site with
-Tailwind CSS v4 (CSS-only motion), deployed on Vercel. Light by default, with a dark theme.
+Tailwind CSS v4 (CSS-only motion), deployed on Vercel. Dark by default, with a light theme.
 
 ## Getting Started
 

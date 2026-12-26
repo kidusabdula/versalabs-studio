@@ -14,7 +14,7 @@ export default defineProject({
   client: "Tamem Kitfo",
   links: {},
   gallery: [],
-  description: "Tamem Kitfo is a kitfo restaurant in Bole, Addis Ababa. We built it a website in English and Amharic where customers order, book a table or ask about catering from their phones, even on slow mobile data. The site is in beta ahead of handover to the owners.",
+  description: "Tamem Kitfo is a kitfo restaurant in Bole, Addis Ababa. We built it a website in English and Amharic where customers order, book a table or ask about catering from their phones, even on slow mobile data.",
   need: "The restaurant wanted a website it could trust and run itself. Many of its customers browse in Amharic on slow mobile data, where heavy English-only sites let them down.",
   delivered: "A website in English and Amharic where customers order for pickup, delivery or dine-in, book a table, ask about catering, and check their request with a code. Staff change dishes, prices, photos and opening hours from a private dashboard, and can pause online orders at any time. A Telegram bot is ready to send each new request to the staff group for one-tap confirmation; connecting it is part of handover.",
   features: [

@@ -2,7 +2,7 @@
 
 ## 1. Flat Colour, Real Screens
 
-A cool, light page with white cards. Everything loud happens inside panels: large rounded blocks of one flat colour,
+A dark page with raised cards, and a cool, light theme on the switch. Everything loud happens inside panels: large rounded blocks of one flat colour,
 with the real product standing on them. The look comes from the studio's own recent work: Apex Exam Center and Revax
 (two-tone headlines, the floating navigation pill) and Senior Academy (flat circles, icon tiles, colour blocks).
 
@@ -20,7 +20,7 @@ The shared class strings live in `src/components/ui/styles.ts`. Use them instead
 Every colour is a CSS variable in `src/app/globals.css`, mapped to Tailwind utilities through `@theme inline`.
 Components use only the semantic names (`bg-surface`, `text-fg-3`, `border-line`), never a hex value or a zinc class.
 
-| Token | Light (default) | Dark | Use |
+| Token | Light | Dark (default) | Use |
 |---|---|---|---|
 | `background` | `#F3F5F9` | `#0D0D0F` | The page, or the panel you are in |
 | `surface` / `surface-2` | `#FFFFFF` / `#E7EBF3` | `#17181C` / `#212329` | Cards; a recessed area |
@@ -45,7 +45,7 @@ or a panel drops below 4.5:1, or if the social card colours in `src/lib/og.tsx` 
 
 ### Theme
 
-Light by default. The switch in the header (`ThemeToggle`, a pressed/unpressed button) sets `data-theme` on `<html>` and
+Dark by default (`data-theme="dark"` on `<html>`; `:root` holds the light values). The switch in the header (`ThemeToggle`, a pressed/unpressed button) sets `data-theme` on `<html>` and
 keeps the choice in `localStorage` (`theme`). An inline script in `<head>` (`src/app/layout.tsx`) applies it before the
 first paint, so there is no flash. The `dark:` variant is only for what differs beyond the tokens (the switch's icon).
 

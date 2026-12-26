@@ -22,8 +22,8 @@ const outfit = Outfit({
   display: "optional",
 });
 
-// Applies a saved dark theme before the first paint (src/components/layout/ThemeToggle.tsx). Light needs nothing: it
-// is the default in globals.css. Wrapped in try because storage can be blocked.
+// Applies a saved theme before the first paint (src/components/layout/ThemeToggle.tsx). With nothing saved the page
+// stays dark, from data-theme on <html> below. Wrapped in try because storage can be blocked.
 const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 const DEFAULT_TITLE = `${SITE_NAME} | Business Software Products and Custom Builds`;
@@ -59,9 +59,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // suppressHydrationWarning: THEME_SCRIPT sets data-theme on <html> before React hydrates; nothing else differs.
+    // suppressHydrationWarning: THEME_SCRIPT may change data-theme on <html> before React hydrates; nothing else differs.
     <html
       lang="en"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${outfit.variable} h-full antialiased`}
     >

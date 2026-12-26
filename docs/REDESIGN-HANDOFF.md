@@ -9,23 +9,23 @@ Kidus, 25 Dec 2026: the site "looks hideous"; give it "a proper overhaul of desi
 projects, Apex, the Revax sites and Senior Academy.
 
 Read two ways, and both are done: those three set the visual language, and they are now client stories on the site.
-**Listing them needs his yes before production** (see "Decisions For Kidus").
+He approved listing them on 26 Dec 2026.
 
 ## Where It Stands
 
 | Item | State |
 |---|---|
 | Branch | `feat/redesign-v3` from `origin/main` `c0d6d3d`, worktree `C:/Users/kidus/w/studio-v3` |
-| Production | unchanged. Nothing merges without Kidus's OK |
+| Production | approved by Kidus on 26 Dec 2026; see `git log origin/main` |
 | Look | `docs/03-UI-UX-GUIDELINES.md`, rewritten for this version |
 | Preview | built by Vercel from `2faecf2`, behind the Vercel login: `versalabs-studio-git-feat-redesign-v3-versalabs-projects.vercel.app` |
 | Review page | `C:/Users/kidus/w/studio-v3-shots/review/index.html`, local: the session had no way to publish it |
-| Next | Kidus's answers below, then speed, then the merge |
+| Next | Lighthouse on production after the merge |
 
 ## What Changed
 
 - **Look:** dark and monochrome became light, with flat colour panels and real screens. Outfit only; Geist Mono is
-  gone. The logo mark is untouched. Dark is still there, on the switch in the header.
+  gone. The logo mark is untouched. Dark is the default (Kidus, 26 Dec); light is on the switch in the header.
 - **Every project has a colour and lead pictures** in `src/content/showcase.ts`. Versa Ops, Versa Rent and VersaLabs ADE
   used to show an empty diagram; now Versa Rent shows its demo workspace, and the other two show the labelled
   illustration from their own landing pages.
@@ -45,7 +45,10 @@ Read two ways, and both are done: those three set the visual language, and they 
   handles. Senior Academy's pictures are its published store pictures.
 - OSKAZ keeps no live link, PrintOnline's client stays unnamed, SafeFrame keeps its CC BY credit.
 
-## Decisions For Kidus
+## Decisions
+
+Kidus, 26 Dec 2026: yes to 1 and 2; **dark** is the default (3); "beta" and "MVP" come off (5, 6); Next.js goes to
+16.4.5. Item 4 got no answer, so it stays as built. The questions as asked:
 
 1. The new look goes to production.
 2. Apex, Revax and Senior Academy are listed as client work. To drop one: `visibility: 'hide'` in its project file,
