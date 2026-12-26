@@ -164,6 +164,13 @@ export function getImage(project: Project, src: string): GalleryImage | undefine
   return project.gallery.find((image) => image.src === src);
 }
 
+// One visible project's card. A slug that is hidden or missing fails the build instead of leaving a gap.
+export function cardBySlug(slug: string): ProjectCard {
+  const project = getProjectBySlug(slug);
+  if (!project) throw new Error(`No visible project has the slug "${slug}".`);
+  return toCard(project);
+}
+
 // What a listing card needs, and nothing more. Client components receive this
 // instead of the full project, which keeps the page text and the gallery out
 // of the listing pages' payload.

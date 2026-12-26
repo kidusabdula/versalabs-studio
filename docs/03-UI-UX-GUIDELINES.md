@@ -71,8 +71,13 @@ first paint, so there is no flash. The `dark:` variant is only for what differs 
 
 - **`ProjectTile`:** the one card for a product or a client story: the project's colour, its name, its screens running
   off the bottom edge. A project with no pictures shows its summary set large instead.
+- **`ScreenWall`:** four real screens on coloured tiles, at the right of a first panel. The home page and `PageHero`
+  (`tiles`) both use it. Which projects each page shows is set in `src/content/home.ts`.
 - **`PageHero`:** the ink panel that opens a listing page.
 - **`ClosingPanel`:** the coloured panel with the page's one call to action, at the foot of every page.
+  On a desktop a project's screens run off its right side (`screens`, or `show` on `CallToAction`); a phone leaves them out.
+- **`RAIL` / `RAIL_ITEM`:** a list of tiles that a phone swipes sideways, with the next tile showing at the edge. Used for
+  the home page's products and featured work. Listing pages keep the full column, so nothing is hidden there.
 - **Buttons:** 48px pills. `BUTTON_PRIMARY` is cobalt on the page and the strongest contrast inside a panel;
   `BUTTON_SECONDARY` is a quiet fill. `TEXT_LINK` has an arrow; `INLINE_LINK` is for running text.
 - **Cards** (`CARD`): white, 24px radius, a soft shadow, no border.

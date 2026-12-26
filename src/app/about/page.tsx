@@ -7,6 +7,7 @@ import { Reveal } from '@/components/ui/motion';
 import PageHero from '@/components/sections/PageHero';
 import { Disc } from '@/components/ui/ProductShot';
 import { BODY, BUTTON_PRIMARY, CARD, CONTAINER, H2, H3, LEAD, PANEL, PANEL_PAD, SECTION } from '@/components/ui/styles';
+import { pageTiles } from '@/content/home';
 import { VERSA_OPS, VERSA_RENT, VERSA_ESTATE } from '@/content/product-names';
 import { VISIBLE_TEAM } from '@/content/team';
 import { pageMetadata } from '@/lib/site';
@@ -88,6 +89,7 @@ export default function AboutPage() {
         title="A Product Studio"
         accent="in Addis Ababa"
         text="VersaLabs Studio makes business software. We make products of our own and build custom systems for companies, organisations and events in Ethiopia and abroad, then help their teams put it to work."
+        tiles={pageTiles('about')}
       />
 
       <section aria-label="What we do" className={`${CONTAINER} pt-3 sm:pt-5`}>
@@ -176,7 +178,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <CallToAction />
+      <CallToAction show="senior-academy" />
     </>
   );
 }

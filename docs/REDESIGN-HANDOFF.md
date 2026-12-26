@@ -82,3 +82,15 @@ so measure it before or straight after the merge (`lh.sh`).
 No test sends an email: the form is tested with a field the server rejects, and with the hidden bot field.
 
 Separate from this branch: `pnpm audit` lists 7 moderate Next.js advisories for 16.4.2, all fixed in 16.4.5.
+
+## Round Two (feat/redesign-v3-2)
+
+On a preview, waiting for Kidus's yes. Six fixes found by looking at the live site in the dark theme:
+
+1. Client Work, Services and About open with a wall of real screens (`ScreenWall`) instead of an empty right side.
+2. The closing panel shows a project's screens on a desktop.
+3. The home page's list of further work has small real pictures instead of dots (`public/images/thumbs/`, 288 by 192).
+4. Tamem Kitfo has its real screens, taken from its website on 26 Dec 2026. Eventology stays without pictures: its public
+   site shows event and attendee totals although it hasn't launched.
+5. VersaLabs ADE is lime. Its old ink panel disappeared into the dark page.
+6. On a phone the home page's products and featured work are swiped sideways. The page went from 11,821 to about 8,100px.

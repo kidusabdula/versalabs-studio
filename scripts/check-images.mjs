@@ -27,6 +27,10 @@ for (const file of fs.readdirSync(contentDir)) {
   for (const match of source.matchAll(/["'](\/(?:images|media)\/[^"']+)["']/g)) listed.add(match[1]);
 }
 
+// The home page's list thumbnails are named in src/content/home.ts.
+const home = fs.readFileSync(path.join(root, 'src', 'content', 'home.ts'), 'utf8');
+for (const match of home.matchAll(/'(\/images\/thumbs\/[^']+)'/g)) listed.add(match[1]);
+
 const problems = [];
 const onDisk = new Set();
 for (const { name, folderCap, fileCap } of ROOTS) {

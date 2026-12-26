@@ -35,7 +35,7 @@ export const SHOWCASE: Readonly<Record<string, Showcase>> = Object.fromEntries([
   of('versa-rent', 'amber', 'screen-arrears-desktop', ['screen-arrears-mobile']),
   of('safeframe', 'rose', 'screen-home-desktop', ['screen-home-mobile']),
   of('versa-estate', 'violet', 'screen-stacking-plan-desktop', ['screen-units-mobile']),
-  of('versalabs-ade', 'ink', 'mockup-window'),
+  of('versalabs-ade', 'lime', 'mockup-window'),
   // Client work
   of('revax-addis', 'sky', 'screen-home-desktop', ['screen-shop-mobile']),
   of('apex-exam-center', 'navy', 'screen-home-desktop', ['screen-home-mobile']),
@@ -46,7 +46,7 @@ export const SHOWCASE: Readonly<Record<string, Showcase>> = Object.fromEntries([
   of('live-addis', 'lemon', 'screen-home-desktop', ['screen-home-mobile']),
   of('pana-sport', 'green', 'screen-01', ['screen-23']),
   of('eventology', 'violet'),
-  of('tamem-kitfo', 'orange'),
+  of('tamem-kitfo', 'orange', 'screen-menu-desktop', ['screen-home-mobile']),
   of('unlock-ethiopia-potential', 'stone', 'screen-04', ['screen-10']),
   of('minab-clothing', 'rose', 'screen-home-desktop', ['screen-home-mobile']),
 ]);

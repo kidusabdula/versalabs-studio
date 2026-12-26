@@ -47,6 +47,7 @@ export default function ProductsPage() {
       </section>
 
       <CallToAction
+        show="safeframe"
         title="Want to See One Running?"
         text="Ask for a walkthrough of a product, or tell us what you would change to fit how your business works."
         secondary={{ href: '/work', label: 'See Client Work' }}

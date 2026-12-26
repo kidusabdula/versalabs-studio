@@ -421,6 +421,7 @@ export default function CaseStudy({ project, related }: { project: Project; rela
             badge={<StatusBadge status={project.status} />}
             title={cta.label === 'Get Notified' ? `Hear When ${project.title} Launches` : `See ${project.title} for Yourself`}
             text={availability}
+            screens={{ shot, phones }}
           >
             <CtaButton cta={cta} />
             {site && <OutLink href={site} label="Product Site" />}
@@ -456,6 +457,7 @@ export default function CaseStudy({ project, related }: { project: Project; rela
             tint={tint}
             title="Need Something Like This?"
             text="Tell us about your business and what you want to change. We'll reply with how we would approach it."
+            screens={{ shot, phones }}
           >
             <CtaButton cta={cta} />
             <Link href="/work" className={BUTTON_SECONDARY}>

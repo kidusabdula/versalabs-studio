@@ -7,6 +7,7 @@ import { Reveal } from '@/components/ui/motion';
 import { Disc } from '@/components/ui/ProductShot';
 import ServiceIcon from '@/components/ui/ServiceIcon';
 import { BODY, BUTTON_PRIMARY, BUTTON_SECONDARY, CARD, CONTAINER, H2, H3, SECTION, TEXT_LINK } from '@/components/ui/styles';
+import { pageTiles } from '@/content/home';
 import { HOW_WE_WORK, SERVICES, serviceExamples } from '@/content/services';
 import { tintClass } from '@/content/showcase';
 import { pageMetadata } from '@/lib/site';
@@ -43,6 +44,7 @@ export default function ServicesPage() {
         title="Software Built"
         accent="Around Your Business"
         text="When a ready-made product doesn't fit, we design and build the system your business needs: a custom ERP, an online store, a website or an AI tool. Then we help your team use it."
+        tiles={pageTiles('services')}
       >
         <Link href="/contact" className={BUTTON_PRIMARY}>
           Start a Project
@@ -130,7 +132,7 @@ export default function ServicesPage() {
         </Reveal>
       </section>
 
-      <CallToAction secondary={{ href: '/products', label: 'See Our Products' }} />
+      <CallToAction show="revax-addis" secondary={{ href: '/products', label: 'See Our Products' }} />
     </>
   );
 }

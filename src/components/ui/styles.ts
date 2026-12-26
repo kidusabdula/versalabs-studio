@@ -13,6 +13,12 @@ export const SECTION = 'pt-20 md:pt-28 lg:pt-36';
 export const PANEL = 'relative overflow-hidden rounded-[28px] bg-background text-foreground lg:rounded-[40px]';
 export const PANEL_PAD = 'px-6 sm:px-10 lg:px-16';
 
+// A list of tiles that a phone swipes sideways, one tile at a time with the next one showing at the edge. From a tablet
+// up the list is whatever grid the page gives it. RAIL goes on the list, RAIL_ITEM on each item.
+export const RAIL =
+  'max-md:-mx-3 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-3 max-md:overflow-x-auto max-md:px-3 max-md:[scrollbar-width:none]';
+export const RAIL_ITEM = 'max-md:w-[86%] max-md:shrink-0 max-md:snap-start';
+
 // Type: Outfit throughout, tight and heavy for headings.
 export const EYEBROW = 'block text-[15px] font-semibold tracking-[-0.005em] text-accent';
 export const DISPLAY =

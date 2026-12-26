@@ -1,13 +1,15 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { ProjectCard } from '@/content/projects';
+import type { ListedWork } from '@/content/home';
 import type { ExampleLink, Service, Step } from '@/content/services';
 import { tintClass, type Tint } from '@/content/showcase';
 import { Reveal } from '@/components/ui/motion';
 import ProjectTile from '@/components/case-study/ProjectTile';
 import Name from '@/components/ui/Name';
 import ServiceIcon from '@/components/ui/ServiceIcon';
-import { BODY, CARD, CONTAINER, EYEBROW, H2, H3, INLINE_LINK, LEAD, PANEL, PANEL_PAD, SECTION, TEXT_LINK } from '@/components/ui/styles';
+import { BODY, CARD, CONTAINER, EYEBROW, H2, H3, INLINE_LINK, LEAD, PANEL, PANEL_PAD, RAIL, RAIL_ITEM, SECTION, TEXT_LINK } from '@/components/ui/styles';
 
 // The home page below the hero, in the order a buyer reads it: who we've built for, the products, the client work that
 // proves we ship, what we build to order, how we work. Rendered on the server; each section settles into place as it
@@ -90,9 +92,9 @@ export function ProductsSection({ products }: { products: ProjectCard[] }) {
           intro="Each product says plainly where it stands: in production, or coming soon. We set each one up for the business that uses it."
           more={{ href: '/products', label: 'Compare the Products' }}
         />
-        <ul className="grid gap-3 sm:gap-5 lg:grid-cols-12">
+        <ul className={`${RAIL} grid gap-3 sm:gap-5 lg:grid-cols-12`}>
           {products.map((product, i) => (
-            <li key={product.slug} className={ZIGZAG[i % ZIGZAG.length]}>
+            <li key={product.slug} className={`${RAIL_ITEM} ${ZIGZAG[i % ZIGZAG.length]}`}>
               <ProjectTile project={product} />
             </li>
           ))}
@@ -103,7 +105,7 @@ export function ProductsSection({ products }: { products: ProjectCard[] }) {
 }
 
 // The proof: two client stories large, three beside each other, then the rest of the work as a list on one card.
-export function WorkSection({ featured, more }: { featured: ProjectCard[]; more: ProjectCard[] }) {
+export function WorkSection({ featured, more }: { featured: ProjectCard[]; more: ListedWork[] }) {
   return (
     <section aria-labelledby="client-work" className={SECTION}>
       <div className={CONTAINER}>
@@ -114,9 +116,9 @@ export function WorkSection({ featured, more }: { featured: ProjectCard[]; more:
           intro="What our clients needed and what we delivered, from an exam centre in Megenagna to an event company in Indianapolis."
           more={{ href: '/work', label: 'See All Client Work' }}
         />
-        <Reveal as="ul" className="grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <Reveal as="ul" className={`${RAIL} grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-6`}>
           {featured.map((card, i) => (
-            <li key={card.slug} className={i < 2 ? 'lg:col-span-3' : `lg:col-span-2 ${i === 4 ? 'md:col-span-2' : ''}`}>
+            <li key={card.slug} className={`${RAIL_ITEM} ${i < 2 ? 'lg:col-span-3' : `lg:col-span-2 ${i === 4 ? 'md:col-span-2' : ''}`}`}>
               <ProjectTile project={card} />
             </li>
           ))}
@@ -130,7 +132,12 @@ export function WorkSection({ featured, more }: { featured: ProjectCard[]; more:
                     href={card.href}
                     className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-5 rounded-[18px] px-3 py-4 transition-colors hover:bg-wash md:grid-cols-[auto_minmax(0,0.8fr)_minmax(0,1.4fr)_auto] md:px-4"
                   >
-                    <span aria-hidden="true" className={`${tintClass(card.tint)} h-10 w-10 rounded-full bg-background max-md:row-span-2`} />
+                    <span
+                      aria-hidden="true"
+                      className={`${tintClass(card.tint)} relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-[14px] bg-background font-display text-[24px] font-semibold text-foreground max-md:row-span-2 md:h-16 md:w-24`}
+                    >
+                      {card.thumb ? <Image src={card.thumb} alt="" fill sizes="96px" className="object-cover object-left-top" /> : card.title.charAt(0)}
+                    </span>
                     <span className="font-display text-[20px] font-semibold tracking-[-0.025em] text-foreground md:text-[22px]">
                       <Name>{card.title}</Name>
                     </span>
