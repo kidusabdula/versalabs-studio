@@ -22,6 +22,7 @@ const REMOVED = ["tibeb", "potentia", "pana-web", "fastpay", "threatmatrix-ai"];
 // of a 404. To show the project again, set it to 'show' and delete its line.
 const PARKED: Record<string, string> = {
   jarvis: "/products",
+  eventology: "/work",
 };
 
 const OTHER_SECTION = { work: "products", products: "work" } as const;

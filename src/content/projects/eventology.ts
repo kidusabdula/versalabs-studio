@@ -11,6 +11,8 @@ export default defineProject({
   status: "Coming Soon",
   kind: "client",
   industry: ["Events"],
+  // Off the site until it is finished (Kidus, 2026-12-26). Its old URLs go to /work (PARKED in next.config.ts).
+  visibility: 'hide',
   links: {},
   gallery: [],
   description: "Eventology is still in development and has not launched. It will help people in Addis Ababa find events, register and get a proper ticket, and let organizers run their guest list and door check-in from one place.",
