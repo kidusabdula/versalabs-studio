@@ -32,12 +32,6 @@ export const TEAM: TeamMember[] = [
     bio: 'Designs how our products look and feel, and builds the screens people use every day, so they are clear and pleasant to work with.',
     visibility: 'show',
   },
-  {
-    name: 'Naol Girma',
-    role: 'Backend Engineer & Project Manager',
-    bio: 'Leads project delivery: plans the timeline, keeps clients up to date, and builds the behind-the-scenes systems our software runs on.',
-    visibility: 'show',
-  },
 ];
 
 export const VISIBLE_TEAM = TEAM.filter((member) => member.visibility === 'show');

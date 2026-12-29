@@ -130,7 +130,7 @@ export default function AboutPage() {
             title="The People You'll Work With"
             intro="A small team, so you work directly with the people designing and building your software."
           />
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">
             {VISIBLE_TEAM.map((member) => (
               <li key={member.name} className={`${CARD} flex h-full flex-col overflow-hidden`}>
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2">
@@ -140,13 +140,13 @@ export default function AboutPage() {
                       alt={member.name}
                       fill
                       className="object-cover object-top"
-                      sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) 50vw, 300px"
+                      sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 33vw, 410px"
                     />
                   ) : (
                     <Initials name={member.name} />
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-6 sm:p-4 lg:p-6">
                   <h3 className={H3}>{member.name}</h3>
                   <p className="mt-1 text-[16px] font-medium text-accent">{member.role}</p>
                   <p className={`${BODY} mt-3`}>{member.bio}</p>
