@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { BUTTON_PRIMARY, BUTTON_PRIMARY_SMALL, CONTAINER, ICON_BUTTON } from '@/components/ui/styles';
+import { useEffect, useRef, useState } from 'react';
+import ButtonLink from '@/components/ui/Button';
+import { CONTAINER, ICON_BUTTON } from '@/components/ui/styles';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 
@@ -16,12 +17,12 @@ const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ];
 
-// A white pill that floats over the page as it scrolls. It sits in the page flow, so pages start right below it
-// without padding for a fixed header. Below lg the links fold into a card that closes on Escape, on a link and on
-// navigation. The header itself ignores the pointer, so the page beside the pill stays clickable.
+// A solid bar across the page that stays while it scrolls. Below lg the links open as a full screen of large rows,
+// which closes on Escape, on a link and on navigation, and holds the page still while it is open.
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLElement>(null);
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
@@ -31,80 +32,102 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!open) return;
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const close = () => setOpen(false);
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpen(false);
+      if (event.key === 'Escape') {
+        close();
+        bar.current?.querySelector<HTMLButtonElement>('[aria-controls="mobile-menu"]')?.focus();
+      }
+      if (event.key !== 'Tab') return;
+      // Tab goes round the bar and the open menu, never to the page behind them.
+      const stops = [...(bar.current?.querySelectorAll<HTMLElement>('a[href], button') ?? [])].filter((el) => el.offsetParent !== null);
+      const last = stops.at(-1);
+      if (event.shiftKey && document.activeElement === stops[0]) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        stops[0].focus();
+      }
     };
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    desktop.addEventListener('change', close);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      desktop.removeEventListener('change', close);
+    };
   }, [open]);
 
   return (
-    <header className="pointer-events-none sticky top-3 z-50 mt-3">
-      <div className={`${CONTAINER} relative`}>
-        <nav
-          aria-label="Main"
-          className="pointer-events-auto flex h-16 items-center justify-between gap-4 rounded-full bg-surface pr-3 pl-6 shadow-card"
-        >
-          <Link href="/" className="flex items-center gap-2.5 rounded-full" aria-label="VersaLabs Studio, home">
-            <Logo className="h-[22px] w-auto" />
-            <span className="font-display text-[18px] font-semibold tracking-[-0.02em] text-foreground">VersaLabs Studio</span>
-          </Link>
+    <header ref={bar} className="tint-ink sticky top-0 z-50 h-[var(--header)] bg-background text-foreground">
+      <nav aria-label="Main" className={`${CONTAINER} flex h-full items-center justify-between gap-4`}>
+        <Link href="/" className="flex items-center gap-3 rounded-full" aria-label="VersaLabs Studio, home">
+          <Logo className="h-6 w-auto" />
+          <span className="text-[1.15rem] font-extrabold tracking-[-0.03em] [font-stretch:112%]">VersaLabs Studio</span>
+        </Link>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {NAV_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={isActive(href) ? 'page' : undefined}
-                  className={`inline-flex h-10 items-center rounded-full px-4 text-[16px] font-medium transition-colors ${
-                    isActive(href) ? 'bg-wash text-foreground' : 'text-fg-3 hover:text-foreground'
-                  }`}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <ul className="hidden h-full items-center gap-8 lg:flex xl:gap-10">
+          {NAV_LINKS.map(({ href, label }) => (
+            <li key={href} className="h-full">
+              <Link
+                href={href}
+                aria-current={isActive(href) ? 'page' : undefined}
+                className={`relative flex h-full items-center text-[1.0625rem] font-semibold tracking-[-0.012em] after:absolute after:inset-x-0 after:bottom-0 after:h-[4px] after:origin-left after:bg-btn after:transition-transform after:duration-300 ${
+                  isActive(href) ? 'text-foreground after:scale-x-100' : 'text-fg-2 after:scale-x-0 hover:text-foreground hover:after:scale-x-100'
+                }`}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Link href="/contact" className={`${BUTTON_PRIMARY_SMALL} max-sm:hidden`}>
-              Start a Project
-            </Link>
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-label={open ? 'Close menu' : 'Open menu'}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              className={`${ICON_BUTTON} lg:hidden`}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                {open ? <path d="M6 6l12 12M6 18L18 6" /> : <path d="M5 8.5h14M5 15.5h14" />}
-              </svg>
-            </button>
-          </div>
-        </nav>
-
-        <div id="mobile-menu" hidden={!open} className="pointer-events-auto absolute inset-x-3 top-full mt-2 rounded-[28px] bg-surface p-3 shadow-shot sm:inset-x-5 lg:hidden">
-          <ul>
-            {NAV_LINKS.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={isActive(href) ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
-                  className={`flex min-h-14 items-center rounded-[18px] px-4 font-display text-[24px] font-semibold tracking-[-0.03em] text-foreground ${isActive(href) ? 'bg-wash' : ''}`}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="/contact" onClick={() => setOpen(false)} className={`${BUTTON_PRIMARY} mt-3 w-full`}>
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <ThemeToggle />
+          <ButtonLink href="/contact" small className="max-sm:!hidden">
             Start a Project
-          </Link>
+          </ButtonLink>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className={`${ICON_BUTTON} -mr-2 lg:hidden`}
+          >
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M6 18L18 6" /> : <path d="M3.5 8.5h17M3.5 15.5h17" />}
+            </svg>
+          </button>
         </div>
+      </nav>
+
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="absolute inset-x-0 top-full h-[calc(100dvh-var(--header))] overflow-y-auto bg-background px-[var(--gutter)] pb-8 lg:hidden"
+      >
+        <ul>
+          {NAV_LINKS.map(({ href, label }, i) => (
+            <li key={href} className="border-b-2 border-line">
+              <Link
+                href={href}
+                aria-current={isActive(href) ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className={`t2 drop flex min-h-[5.4rem] items-center ${isActive(href) ? '!text-accent' : ''}`}
+                style={{ '--d': `${i * 50}ms` } as React.CSSProperties}
+              >
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ButtonLink href="/contact" onClick={() => setOpen(false)} className="mt-8 w-full !justify-between">
+          Start a Project
+        </ButtonLink>
       </div>
     </header>
   );

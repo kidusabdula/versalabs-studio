@@ -1,4 +1,4 @@
-import { getProjectBySlug, getProjectsInSection, projectPath } from './projects';
+import { getProjectBySlug, projectPath } from './projects';
 import { VERSA_OPS } from './product-names';
 import type { PROJECT_TYPES } from '@/lib/contact-schema';
 import type { Tint } from './showcase';
@@ -21,7 +21,7 @@ export interface Service {
   id: Exclude<keyof typeof PROJECT_TYPES, 'custom'>;
   // The service's name in a sentence ("Talk to Us About Online Stores").
   short: string;
-  // The colour of its icon and panel (src/content/showcase.ts).
+  // The colour of its icon and panel (src/app/palettes.css).
   tint: Tint;
   title: string;
   promise: string;
@@ -50,7 +50,7 @@ export const SERVICES: Service[] = [
   {
     id: 'ecommerce',
     short: 'Online Stores',
-    tint: 'orange',
+    tint: 'citron',
     title: 'Online Stores and Ordering',
     promise: 'Sell online, take orders and get paid, the way your customers like to pay.',
     description:
@@ -61,12 +61,12 @@ export const SERVICES: Service[] = [
       'Real stock and prices, straight from your business system',
       'Order updates for your customers and your team',
     ],
-    examples: ['revax-addis', 'printonline-et', 'oskaz-ecommerce', 'tamem-kitfo', 'minab-clothing'],
+    examples: ['revax-store', 'printonline-et', 'oskaz-ecommerce', 'tamem-kitfo', 'minab-clothing'],
   },
   {
     id: 'website',
     short: 'Websites',
-    tint: 'green',
+    tint: 'mint',
     title: 'Websites',
     promise: 'A website that explains who you are and brings people in.',
     description:
@@ -82,7 +82,7 @@ export const SERVICES: Service[] = [
   {
     id: 'ai',
     short: 'AI Tools',
-    tint: 'violet',
+    tint: 'lilac',
     title: 'AI Tools',
     promise: 'AI that takes a repetitive job off your team’s hands.',
     description:
@@ -110,22 +110,13 @@ export const HOW_WE_WORK: Step[] = [
   { step: '4', title: 'Launch', description: 'We launch it, train your team, and stay on to support and improve it, as agreed with you up front.' },
 ];
 
-// The example pages a service links to, named the way a buyer knows them (the
-// client's name when it differs from the project title).
+// The example pages a service links to.
 export function serviceExamples(service: Service): ExampleLink[] {
   return service.examples.map((slug) => {
     const project = getProjectBySlug(slug);
     if (!project) {
       throw new Error(`Service "${service.id}" lists "${slug}" as an example, but no visible project has that slug.`);
     }
-    return { slug, href: projectPath(project), name: project.client ?? project.title };
+    return { slug, href: projectPath(project), name: project.title };
   });
-}
-
-// The businesses we've built for: client work only, never our own products,
-// demos or research, each linking to its story.
-export function clientLinks(): ExampleLink[] {
-  return getProjectsInSection('work')
-    .filter((project) => project.kind === 'client')
-    .map((project) => ({ slug: project.slug, href: projectPath(project), name: project.client ?? project.title }));
 }

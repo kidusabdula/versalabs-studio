@@ -1,17 +1,19 @@
 // Fails when a text colour drops below WCAG AA (4.5:1) on a ground it is used on, in either theme and on every panel.
-// It reads the tokens from src/app/globals.css the way the browser would: the theme first, then the panel's own values
-// on top. It also fails when the social cards' copy of the panel colours (src/lib/og.tsx) has drifted from them.
+// It reads the tokens from src/app/globals.css and the panels from src/app/palettes.css the way the browser would: the
+// theme first, then the panel's own values on top. It also fails when a project has no palette of its own.
 //
 // Run: node scripts/check-contrast.mjs (also the second step of `pnpm build`).
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
-const css = readFileSync(new URL('../src/app/globals.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
-const og = readFileSync(new URL('../src/lib/og.tsx', import.meta.url), 'utf8');
+const read = (file) => readFileSync(new URL(`../src/app/${file}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const globals = read('globals.css');
+// The theme tokens, then the panels, in the order the browser applies them.
+const css = globals.slice(0, globals.indexOf('@theme inline')) + read('palettes.css');
 const MIN = 4.5;
 
 // Every rule up to the theme mapping, in order: its selectors and the variables it sets.
-const rules = [...css.slice(0, css.indexOf('@theme inline')).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
+const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => ({
   selectors: selector.split(',').map((part) => part.replace(/^[\s\S]*;/, '').trim().replace(/\s+/g, ' ')),
   vars: Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()])),
 }));
@@ -21,7 +23,7 @@ const collect = (...wanted) =>
 const DARK = ':root[data-theme="dark"]';
 const light = collect(':root');
 const themes = { light, dark: { ...light, ...collect(DARK) } };
-const panels = [...new Set(rules.flatMap((rule) => rule.selectors).filter((s) => /^\.(ink|tint-[a-z]+)$/.test(s)))];
+const panels = [...new Set(rules.flatMap((rule) => rule.selectors).filter((s) => /^\.tint-[a-z0-9-]+$/.test(s)))];
 
 const parse = (value) => {
   const hex = /^#([0-9a-f]{6})$/i.exec(value);
@@ -58,28 +60,26 @@ for (const [theme, vars] of Object.entries(themes)) {
   for (const ground of ['bg', 'surface', 'surface-2']) for (const text of TEXT) check(theme, vars, text, ground);
   for (const text of ['fg', 'fg-2']) for (const ground of ['bg', 'surface']) check(theme, vars, text, ground, true);
   check(theme, vars, 'btn-fg', 'btn');
-  check(theme, vars, 'btn-fg', 'btn-hover');
   check(theme, vars, 'err', 'surface');
   check(theme, vars, 'err', 'err-bg');
   for (const panel of panels) {
-    const scope = { ...vars, ...collect(panel), ...(theme === 'dark' ? collect(`${DARK} ${panel}`) : {}) };
+    const scope = { ...vars, ...collect(panel) };
     const where = `${theme} ${panel}`;
-    for (const ground of ['bg', 'disc']) {
+    for (const ground of ['bg', 'disc', 'surface', 'surface-2']) {
       for (const text of TEXT) check(where, scope, text, ground);
       // Inside a panel only main text sits on a wash (secondary buttons and links that look like pills).
       check(where, scope, 'fg', ground, true);
     }
     check(where, scope, 'btn-fg', 'btn');
-    check(where, scope, 'btn-fg', 'btn-hover');
   }
 }
 
-for (const panel of panels) {
-  const name = panel.replace(/^\.(tint-)?/, '');
-  const row = new RegExp(`^\\s+${name}: \\[([^\\]]+)\\]`, 'm').exec(og)?.[1].match(/#[0-9a-f]{6}/gi);
-  const own = { ...light, ...collect(panel) };
-  const want = [own.bg, own.disc, own.fg, own['fg-2']];
-  if (!row || row.join() !== want.join()) failures.push(`src/lib/og.tsx has ${name} as [${row ?? 'nothing'}], globals.css has [${want}]`);
+// Every project has its own ground and its alternate.
+for (const file of readdirSync(new URL('../src/content/projects/', import.meta.url))) {
+  const source = readFileSync(new URL(`../src/content/projects/${file}`, import.meta.url), 'utf8');
+  const slug = /slug:\s*["']([^"']+)["']/.exec(source)?.[1];
+  if (!slug || /visibility:\s*["']hide["']/.test(source)) continue;
+  for (const name of [slug, `${slug}-alt`]) if (!panels.includes(`.tint-${name}`)) failures.push(`palettes.css has no .tint-${name}`);
 }
 
 if (panels.length < 2) failures.push('no panels found in globals.css: the check is not reading the file');

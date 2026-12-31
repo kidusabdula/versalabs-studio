@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import PageHero from '@/components/sections/PageHero';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/components/ui/styles';
+import ButtonLink from '@/components/ui/Button';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
@@ -12,17 +11,15 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PageHero
-      eyebrow="Error 404"
-      title="Page"
-      accent="Not Found"
+      title="Page Not Found"
       text="This page doesn't exist, or it has moved. Our products and client work are a click away."
     >
-      <Link href="/products" className={BUTTON_PRIMARY}>
+      <ButtonLink href="/products">
         See Our Products
-      </Link>
-      <Link href="/" className={BUTTON_SECONDARY}>
+      </ButtonLink>
+      <ButtonLink href="/" ghost>
         Go to the Home Page
-      </Link>
+      </ButtonLink>
     </PageHero>
   );
 }

@@ -87,7 +87,7 @@ export default function LoopVideo({ loop, sizes, className = '' }: { loop: Loop;
               onClick={() => setUserPaused((paused) => !paused)}
               aria-label={userPaused ? 'Play the recording' : 'Pause the recording'}
               aria-describedby={captionId}
-              className="absolute right-3 bottom-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-foreground shadow-card transition-colors hover:bg-btn hover:text-btn-fg"
+              className="absolute right-3 bottom-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-foreground shadow-shot transition-colors hover:bg-btn hover:text-btn-fg"
             >
               {userPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
             </button>

@@ -1,27 +1,21 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import type { Project } from '@/content/schema';
 import { KIND_LABEL, STATUS_LABEL } from '@/content/labels';
-import { SHOWCASE, type Tint } from '@/content/showcase';
 import { SITE_NAME } from '@/lib/site';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-// Each panel colour as [ground, circle, text, secondary text]. The card is drawn without the site's CSS, so the values
-// from src/app/globals.css are repeated here; scripts/check-contrast.mjs fails if the two drift apart.
-const PANELS: Record<Tint, [string, string, string, string]> = {
-  ink: ['#0d0d0f', '#18191e', '#ffffff', '#d6d8de'],
-  cobalt: ['#1f4dff', '#173fe0', '#ffffff', '#eaefff'],
-  navy: ['#0b1d44', '#142c62', '#ffffff', '#d3def5'],
-  green: ['#0b6b57', '#095948', '#ffffff', '#dcf3ec'],
-  rose: ['#c81e45', '#ae1639', '#ffffff', '#ffe9ee'],
-  violet: ['#5b3df5', '#4a2ddb', '#ffffff', '#ece8ff'],
-  lime: ['#b9e769', '#a8da52', '#0d0d0f', '#28320f'],
-  amber: ['#ffb938', '#f7a81a', '#0d0d0f', '#3a2904'],
-  orange: ['#ff8038', '#f56d20', '#0d0d0f', '#351500'],
-  lemon: ['#ffee82', '#f8e15f', '#0d0d0f', '#35300c'],
-  sky: ['#bfe0ff', '#a6d2fb', '#0d0d0f', '#1b3048'],
-  stone: ['#dbe2ec', '#cbd5e3', '#0d0d0f', '#30333c'],
-};
+// The card is drawn without the site's CSS, so it reads the project's colours from the stylesheet itself: ground,
+// circle, text, secondary text and button. Cards are made at build time, when the source is on disk.
+const PALETTES = readFileSync(join(process.cwd(), 'src/app/palettes.css'), 'utf8');
+function palette(tint: string) {
+  const rule = new RegExp(`\\.tint-${tint.replace(/[^a-z0-9-]/g, '')} \\{([^}]+)\\}`).exec(PALETTES)?.[1];
+  if (!rule) throw new Error(`palettes.css has no colours for "${tint}"`);
+  const read = (name: string) => new RegExp(`--${name}: ([^;]+);`).exec(rule)![1];
+  return { ground: read('bg'), disc: read('disc'), text: read('fg'), secondary: read('fg-2'), button: read('btn') };
+}
 
 // The social card for a project: its own panel, with the facts that matter in a link preview (title, one line on what
 // it is, type, status and year). Generated at build time from the project file, like the page itself.
@@ -32,7 +26,7 @@ export function projectOgImage(project: Project | undefined) {
   const facts = project
     ? [KIND_LABEL[project.kind], ...(project.section === 'products' ? [STATUS_LABEL[project.status]] : []), project.year].join('  ·  ')
     : '';
-  const [ground, disc, text, secondary] = PANELS[(project && SHOWCASE[project.slug]?.tint) ?? 'ink'];
+  const { ground, disc, text, secondary, button } = palette(project?.slug ?? 'ink');
 
   return new ImageResponse(
     (
@@ -51,7 +45,10 @@ export function projectOgImage(project: Project | undefined) {
         }}
       >
         <div style={{ position: 'absolute', right: -180, bottom: -340, width: 820, height: 820, borderRadius: 410, background: disc, display: 'flex' }} />
-        <div style={{ display: 'flex', fontSize: 30, color: secondary }}>{SITE_NAME}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 30, color: secondary }}>
+          <div style={{ width: 26, height: 26, borderRadius: 13, background: button, display: 'flex' }} />
+          {SITE_NAME}
+        </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: title.length > 24 ? 80 : 108, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>
             {title}

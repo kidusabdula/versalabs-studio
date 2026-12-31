@@ -32,15 +32,10 @@ function writeUrl(industry: string[], query: string) {
   window.history.replaceState(window.history.state, '', search ? `?${search}` : window.location.pathname);
 }
 
-// Rows of two, then three, then two again. Where the last row would come up short, its tiles share the width instead, so
-// no filter leaves a hole.
+// Two to a row, a wide tile and a narrow one that swap sides. An odd last tile takes the whole row.
 function tileSpan(i: number, total: number) {
-  const place = i % 5;
-  const rowStart = place < 2 ? i - place : i - (place - 2);
-  const inRow = Math.min(place < 2 ? 2 : 3, total - rowStart);
-  const span = inRow === 1 ? 'lg:col-span-6' : inRow === 2 ? 'lg:col-span-3' : 'lg:col-span-2';
-  // Two to a row on a tablet: an odd last tile takes the whole row.
-  return `${span} ${i === total - 1 && total % 2 === 1 ? 'md:max-lg:col-span-2' : ''}`;
+  if (i === total - 1 && total % 2 === 1) return 'md:col-span-2 lg:col-span-12';
+  return [0, 3].includes(i % 4) ? 'lg:col-span-7' : 'lg:col-span-5';
 }
 
 export default function WorkIndex({ cards }: { cards: ProjectCard[] }) {
@@ -86,9 +81,9 @@ export default function WorkIndex({ cards }: { cards: ProjectCard[] }) {
   const active = industry.length + (query.trim() ? 1 : 0);
 
   return (
-    <section aria-label="Client work" className="pt-8 md:pt-12">
+    <section aria-label="Client work" className="py-[clamp(2.5rem,5vw,5rem)]">
       <div className={CONTAINER}>
-        <div className="mb-8 flex flex-col gap-6 px-3 md:mb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:px-0">
+        <div className="mb-10 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-14">
           <fieldset className="min-w-0">
             <legend className={`${LABEL} mb-3`}>Filter by Industry</legend>
             <div className="flex flex-wrap gap-2">
@@ -113,7 +108,7 @@ export default function WorkIndex({ cards }: { cards: ProjectCard[] }) {
               <label htmlFor="work-search" className="sr-only">
                 Search client work
               </label>
-              <Search className="pointer-events-none absolute top-1/2 left-4 h-[18px] w-[18px] -translate-y-1/2 text-fg-3" aria-hidden="true" />
+              <Search className="pointer-events-none absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2 text-fg-3" aria-hidden="true" />
               <input
                 id="work-search"
                 type="search"
@@ -123,11 +118,11 @@ export default function WorkIndex({ cards }: { cards: ProjectCard[] }) {
                   setQuery(e.target.value);
                   writeUrl(industry, e.target.value);
                 }}
-                className={`${INPUT_BASE} rounded-full border-transparent bg-surface pl-11 shadow-card`}
+                className={`${INPUT_BASE} rounded-full border-line-2 bg-transparent pl-12`}
               />
             </div>
             <div className="flex min-h-9 items-center justify-between gap-4">
-              <p aria-live="polite" className="text-[15px] text-fg-3">
+              <p aria-live="polite" className="text-[1rem] text-fg-3">
                 Showing {filtered.length} of {cards.length} projects
               </p>
               {active > 0 && (
@@ -138,7 +133,7 @@ export default function WorkIndex({ cards }: { cards: ProjectCard[] }) {
                     setQuery('');
                     writeUrl([], '');
                   }}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-[15px] font-medium text-fg-2 hover:text-foreground"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-2 text-[1rem] font-bold text-fg-2 hover:text-foreground"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                   Clear Filters
@@ -149,15 +144,15 @@ export default function WorkIndex({ cards }: { cards: ProjectCard[] }) {
         </div>
 
         {filtered.length > 0 ? (
-          <ul className="grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
+          <ul className="grid gap-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-12">
             {filtered.map((card, i) => (
-              <li key={card.slug} className={tileSpan(i, filtered.length)}>
+              <li key={card.slug} className={`grow ${tileSpan(i, filtered.length)}`}>
                 <ProjectTile project={card} headingLevel="h2" eager={i === 0 && active === 0} />
               </li>
             ))}
           </ul>
         ) : (
-          <p className="py-24 text-center text-[17px] text-fg-3">Nothing matches these filters.</p>
+          <p className="py-24 text-center t3 text-fg-3">Nothing matches these filters.</p>
         )}
       </div>
     </section>

@@ -2,7 +2,7 @@ import CallToAction from '@/components/sections/CallToAction';
 import { ProductRows } from '@/components/sections/Products';
 import PageHero from '@/components/sections/PageHero';
 import { StatusDot } from '@/components/ui/Badge';
-import { CONTAINER } from '@/components/ui/styles';
+import { PILL, PILL_IDLE } from '@/components/ui/styles';
 import { getProducts, toCard } from '@/content/projects';
 import { pageMetadata } from '@/lib/site';
 
@@ -21,17 +21,15 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Products"
-        title="Our"
-        accent="Products"
+        title="Our Products"
         text="Business software we make and keep improving, each set up for the business that uses it. There's no online sign-up: we arrange each one with you directly."
         aside={
-          <ul aria-label="Jump to a product" className="flex flex-wrap gap-2 lg:justify-end">
+          <ul aria-label="Jump to a product" className="flex flex-wrap gap-2">
             {products.map((product) => (
               <li key={product.slug}>
                 <a
                   href={`#${product.slug}`}
-                  className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-wash px-4 text-[16px] font-medium text-foreground transition-colors hover:bg-btn hover:text-btn-fg"
+                  className={`${PILL} ${PILL_IDLE}`}
                 >
                   <StatusDot status={product.status} />
                   {product.title}
@@ -42,7 +40,7 @@ export default function ProductsPage() {
         }
       />
 
-      <section aria-label="All products" className={`${CONTAINER} pt-3 sm:pt-5`}>
+      <section aria-label="All products" className="mb-3 sm:mb-5">
         <ProductRows products={products} />
       </section>
 

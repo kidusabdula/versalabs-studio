@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -14,11 +14,13 @@ import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, CONTACT_EMAIL } from "@/lib/s
 // loaded". The fallbacks are metric-matched Arial, so a missed font only looks
 // slightly plainer on a slow first visit; later pages have it cached.
 //
-// One variable family, so one file whatever weights the pages use: Outfit, the brand face. Every font file starts
-// before the first paint and Lighthouse counts it toward the mobile LCP, so a second family has to earn its place.
-const outfit = Outfit({
-  variable: "--font-outfit",
+// One variable family, so one file whatever weights and widths the pages use: Mona Sans, set wide and heavy in headings.
+// Every font file starts before the first paint and Lighthouse counts it toward the mobile LCP, so a second family has
+// to earn its place.
+const mona = Mona_Sans({
+  variable: "--font-mona",
   subsets: ["latin"],
+  axes: ["wdth"],
   display: "optional",
 });
 
@@ -64,7 +66,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       suppressHydrationWarning
-      className={`${outfit.variable} h-full antialiased`}
+      className={`${mona.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

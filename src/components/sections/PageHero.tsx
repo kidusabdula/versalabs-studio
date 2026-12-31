@@ -1,49 +1,37 @@
 import type { ProjectCard } from '@/content/projects';
-import ScreenWall from '@/components/sections/ScreenWall';
-import { Disc } from '@/components/ui/ProductShot';
-import { CONTAINER, DISPLAY, EYEBROW, LEAD, PANEL, PANEL_PAD } from '@/components/ui/styles';
+import ScreenStrip from '@/components/sections/ScreenStrip';
+import { CONTAINER, LEAD } from '@/components/ui/styles';
+import { tintClass, type Tint } from '@/content/showcase';
 
-// The first view of every page that isn't a project: one ink panel with the page's name in two flat tones, a line on
-// what is here, and on the right a wall of real screens (`tiles`, four of them) or a control (`aside`). Rendered on the
-// server with no entrance animation, so the heading paints with the HTML.
+// The first view of every page that isn't a project: a full-width sheet with the page's name very large, a line on what
+// is here, and under them a control (`aside`) or a moving strip of real screens (`tiles`). The heading is server text
+// and never hidden, so it is the largest paint.
 export default function PageHero({
-  eyebrow,
   title,
-  accent,
   text,
+  tint = 'cobalt',
   aside,
   tiles,
   children,
 }: {
-  eyebrow: string;
   title: string;
-  // The end of the heading, in the panel's accent colour.
-  accent?: string;
   text: string;
+  tint?: Tint;
   aside?: React.ReactNode;
   tiles?: ProjectCard[];
   children?: React.ReactNode;
 }) {
   return (
-    <header className={`${CONTAINER} pt-3`}>
-      <div className={`${PANEL} ink`}>
-        {!tiles && <Disc className="-top-[40%] -right-[14%] w-[58%] min-w-[340px]" />}
-        <div className={`relative ${PANEL_PAD} grid pt-14 lg:grid-cols-12 ${
-            tiles ? 'gap-10 md:pt-20 lg:min-h-[600px] lg:gap-14 lg:py-0' : 'gap-12 pb-14 md:pt-24 md:pb-20 lg:items-end'
-          }`}>
-          <div className={tiles ? 'lg:col-span-7 lg:self-center lg:py-20' : aside ? 'lg:col-span-8' : 'lg:col-span-10'}>
-            <span className={EYEBROW}>{eyebrow}</span>
-            <h1 className={`${DISPLAY} mt-5`}>
-              {title}
-              {accent && <span className="text-accent"> {accent}</span>}
-            </h1>
-            <p className={`${LEAD} mt-7`}>{text}</p>
-            {children && <div className="mt-9 flex flex-wrap gap-3">{children}</div>}
-          </div>
-          {tiles && <ScreenWall tiles={tiles} short />}
-          {aside && <div className="lg:col-span-4">{aside}</div>}
+    <header className={`sheet ${tintClass(tint)}`}>
+      <div className={`${CONTAINER} pt-[clamp(3rem,7vw,7rem)] ${tiles ? 'pb-[clamp(2.5rem,4.5vw,4.5rem)]' : 'pb-[clamp(3.5rem,7vw,7rem)]'}`}>
+        <h1 className={`${title.length > 16 ? 't2 max-w-[16ch] lg:!text-[clamp(3.4rem,6.6vw,7.4rem)]' : 't1 max-w-[13ch]'} drop`}>{title}</h1>
+        <div className="mt-8 flex flex-col gap-8 lg:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <p className={LEAD}>{text}</p>
+          {children && <div className="flex shrink-0 flex-wrap gap-3">{children}</div>}
         </div>
+        {aside && <div className="mt-10">{aside}</div>}
       </div>
+      {tiles && <ScreenStrip tiles={tiles} />}
     </header>
   );
 }

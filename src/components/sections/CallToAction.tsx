@@ -1,49 +1,48 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { Reveal } from '@/components/ui/motion';
 import { cardBySlug, type ProjectCard } from '@/content/projects';
-import ProductShot, { Disc } from '@/components/ui/ProductShot';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CONTAINER, H1, LEAD, PANEL, PANEL_PAD, SECTION } from '@/components/ui/styles';
+import { tintClass, type Tint } from '@/content/showcase';
+import ButtonLink from '@/components/ui/Button';
+import ProductShot from '@/components/ui/ProductShot';
+import { Reveal } from '@/components/ui/motion';
+import { CONTAINER, LEAD } from '@/components/ui/styles';
 
 type Screens = Pick<ProjectCard, 'shot' | 'phones'>;
 
-// Real screens in the panel's right half, running off its bottom edge. Desktop only: a phone goes straight to the
-// buttons, and never downloads them. Decorative, because the same pictures are described on the project's page.
+// Real screens on the sheet's right, running off its lower edge. Decorative, because the same pictures are described on
+// the project's page.
 function ClosingScreens({ shot, phones }: Screens) {
   const [phone, second] = phones;
   return (
-    <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden w-[44%] lg:block">
-      {shot ? (
-        <>
-          <div className="absolute top-[22%] -right-16 -bottom-6 left-0">
-            <ProductShot image={shot} alt="" fill />
-          </div>
-          {phone && (
-            <div className="absolute top-[38%] -left-6 w-[190px]">
-              <ProductShot image={phone} alt="" />
+    <div aria-hidden="true" className="relative h-[62vw] sm:h-[50vw] lg:h-auto lg:flex-1 lg:self-stretch">
+      <div className="tilt absolute inset-0">
+        {shot ? (
+          <>
+            <div className="absolute top-0 left-0 w-[112%] lg:top-[16%] lg:left-[6%] lg:w-[130%]">
+              <ProductShot image={shot} alt="" />
             </div>
-          )}
-        </>
-      ) : (
-        <>
-          {second && (
-            <div className="absolute top-[30%] left-[4%] w-[280px]">
-              <ProductShot image={second} alt="" />
-            </div>
-          )}
-          <div className="absolute top-[14%] right-[10%] w-[300px]">
-            <ProductShot image={phone} alt="" />
+            {phone && (
+              <div className="absolute top-[12%] right-[2%] w-[30%] lg:top-[34%] lg:right-[14%] lg:w-[28%]">
+                <ProductShot image={phone} alt="" />
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="absolute inset-x-0 top-0 flex justify-center gap-6 lg:top-[14%]">
+            {[phone, second].filter(Boolean).map((image, i) => (
+              <div key={image.src} className={`w-[44%] max-w-[20rem] ${i === 1 ? 'mt-[12%]' : ''}`}>
+                <ProductShot image={image} alt="" />
+              </div>
+            ))}
           </div>
-        </>
-      )}
+        )}
+      </div>
     </div>
   );
 }
 
-// The panel that ends a page: cobalt, or the project's own colour, with what to do next and the project's screens.
+// The sheet that ends a page: the studio's cobalt, or the project's own colour, with what to do next.
 export function ClosingPanel({
   id,
-  tint = 'tint-cobalt',
+  tint = 'cobalt',
   badge,
   title,
   text,
@@ -51,7 +50,7 @@ export function ClosingPanel({
   children,
 }: {
   id: string;
-  tint?: string;
+  tint?: Tint;
   badge?: React.ReactNode;
   title: string;
   text: string;
@@ -60,21 +59,18 @@ export function ClosingPanel({
 }) {
   const shown = screens && (screens.shot || screens.phones.length > 0) ? screens : undefined;
   return (
-    <section aria-labelledby={id} className={SECTION}>
-      <Reveal className={CONTAINER}>
-        <div className={`${PANEL} ${tint}`}>
-          <Disc className="-right-[10%] -bottom-[70%] w-[62%] min-w-[380px]" />
-          {shown && <ClosingScreens {...shown} />}
-          <div className={`relative ${PANEL_PAD} py-16 md:py-24 ${shown ? 'lg:w-[51%] lg:pr-0' : ''}`}>
-            {badge && <div className="mb-6">{badge}</div>}
-            <h2 id={id} className={`${H1} max-w-[17ch]`}>
-              {title}
-            </h2>
-            <p className={`${LEAD} mt-6`}>{text}</p>
-            <div className="mt-10 flex flex-wrap gap-3">{children}</div>
-          </div>
-        </div>
-      </Reveal>
+    <section aria-labelledby={id} className={`sheet sheet-card ${tintClass(tint)}`}>
+      <div className={`${CONTAINER} flex flex-col gap-12 lg:min-h-[40rem] lg:flex-row lg:items-center lg:gap-10`}>
+        <Reveal className={`pt-[clamp(4rem,8vw,8rem)] lg:py-[clamp(5rem,8vw,8rem)] ${shown ? 'lg:w-[54%]' : 'pb-[clamp(4rem,8vw,8rem)]'}`}>
+          {badge && <div className="mb-6">{badge}</div>}
+          <h2 id={id} className="t2 max-w-[14ch]">
+            {title}
+          </h2>
+          <p className={`${LEAD} mt-7`}>{text}</p>
+          <div className="mt-10 flex flex-wrap gap-3">{children}</div>
+        </Reveal>
+        {shown && <ClosingScreens {...shown} />}
+      </div>
     </section>
   );
 }
@@ -94,13 +90,10 @@ export default function CallToAction({
 }) {
   return (
     <ClosingPanel id="get-in-touch" title={title} text={text} screens={cardBySlug(show)}>
-      <Link href="/contact" className={BUTTON_PRIMARY}>
-        Start a Project
-        <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-      </Link>
-      <Link href={secondary.href} className={BUTTON_SECONDARY}>
+      <ButtonLink href="/contact">Start a Project</ButtonLink>
+      <ButtonLink href={secondary.href} ghost>
         {secondary.label}
-      </Link>
+      </ButtonLink>
     </ClosingPanel>
   );
 }

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Disc } from '@/components/ui/ProductShot';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CARD, CONTAINER, DISPLAY, EYEBROW, INLINE_LINK, INPUT, LEAD } from '@/components/ui/styles';
-import { Send, CheckCircle, ArrowRight } from 'lucide-react';
+import { Knob } from '@/components/ui/Button';
+import { CONTAINER, INLINE_LINK, INPUT, LEAD } from '@/components/ui/styles';
+import { ArrowRight, CheckCircle } from 'lucide-react';
 import { BUDGETS, HONEYPOT_FIELD, PROJECT_TYPES } from '@/lib/contact-schema';
 
 const EMPTY_FORM = {
@@ -22,10 +22,10 @@ const EMPTY_FORM = {
 type FormField = keyof typeof EMPTY_FORM;
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
-const LABEL = 'mb-2 block text-[15px] font-medium text-foreground';
-const INFO_TERM = 'text-[15px] text-fg-3';
-const INFO_LINK = 'font-medium text-foreground underline decoration-line-2 underline-offset-4 transition-colors hover:decoration-foreground';
-const INFO_ROW = 'grid grid-cols-[4.75rem_minmax(0,1fr)] gap-3 border-t border-line py-4 text-[16px] sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-4 sm:text-[17px]';
+const LABEL = 'mb-2.5 block text-[1rem] font-bold text-foreground';
+const INFO_TERM = 'font-bold text-fg-2';
+const INFO_LINK = 'font-bold text-foreground underline decoration-2 decoration-line-2 underline-offset-4 transition-colors hover:decoration-foreground';
+const INFO_ROW = 'grid grid-cols-[6.25rem_minmax(0,1fr)] gap-3 border-t-2 border-line py-5 text-[1.1rem] sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4';
 
 const FALLBACK_ERROR = "We couldn't send your message. Please try again, or email us at contact@versalabs-studio.com.";
 
@@ -119,16 +119,17 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
   if (status === 'success') {
     return (
       <div className={`${CONTAINER} flex min-h-[70svh] items-center justify-center py-16 md:py-28`}>
-        <div className={`${CARD} max-w-2xl p-10 text-center md:p-16 lg:rounded-[40px]`}>
-          <CheckCircle className="mx-auto mb-6 h-12 w-12 text-ok" aria-hidden="true" />
-          <h1 ref={successHeading} tabIndex={-1} className="mb-4 font-display text-[40px] font-semibold leading-none tracking-[-0.035em] text-foreground">
+        <div className={`tint-citron w-full max-w-4xl rounded-[var(--big)] bg-background px-6 py-16 text-center text-foreground md:p-20`}>
+          <CheckCircle className="mx-auto mb-7 h-16 w-16" aria-hidden="true" />
+          <h1 ref={successHeading} tabIndex={-1} className="t2 mb-5">
             Message Received
           </h1>
-          <p className="mb-8 text-[18px] leading-[1.55] text-fg-2">
+          <p className="mb-9 text-[1.2rem] leading-[1.55] text-fg-2">
             Thank you for reaching out. We&apos;ll review your project details and reply by email.
           </p>
-          <button type="button" onClick={() => setStatus('idle')} className={BUTTON_SECONDARY}>
+          <button type="button" onClick={() => setStatus('idle')} className="btn">
             Submit Another Request
+            <Knob />
           </button>
         </div>
       </div>
@@ -138,21 +139,16 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
   const isSubmitting = status === 'submitting';
 
   return (
-    <div className={`${CONTAINER} pt-3`}>
-      <div className="grid gap-3 sm:gap-5 lg:grid-cols-12">
-        {/* Left: the heading and how to reach us. No entrance fade, so the heading and intro (the LCP) paint with
-            the server HTML instead of after hydration. */}
-        <div className="tint-cobalt relative flex flex-col overflow-hidden rounded-[28px] bg-background px-6 pt-14 pb-10 text-foreground sm:px-10 lg:col-span-5 lg:rounded-[40px] lg:px-12 lg:pt-20 lg:pb-12">
-          <Disc className="-right-[40%] -bottom-[26%] w-[120%]" />
-          <div className="relative">
-            <span className={EYEBROW}>Contact</span>
-            <h1 className={`${DISPLAY} mt-5`}>Let&apos;s Talk</h1>
-            <p className={`${LEAD} mt-6`}>
-              Ask for a demo of a product, or tell us about your project. We&apos;ll reply by email with how we would
-              approach it.
-            </p>
-          </div>
-          <div className="relative mt-12 lg:mt-auto lg:pt-16">
+    <div className="sheet tint-cobalt">
+      <div className={`${CONTAINER} grid gap-12 pt-[clamp(3rem,7vw,7rem)] pb-[var(--gutter)] lg:grid-cols-12 lg:gap-[clamp(3rem,5vw,6rem)] lg:pb-[clamp(4rem,7vw,7rem)]`}>
+        {/* Left: the heading and how to reach us. The heading and intro (the LCP) paint with the server HTML. */}
+        <div className="flex flex-col lg:col-span-5">
+          <h1 className="t1 drop">Let&apos;s Talk</h1>
+          <p className={`${LEAD} mt-7`}>
+            Ask for a demo of a product, or tell us about your project. We&apos;ll reply by email with how we would
+            approach it.
+          </p>
+          <div className="mt-12 lg:mt-auto lg:pt-16">
             <dl>
               <div className={INFO_ROW}>
                 <dt className={INFO_TERM}>Email</dt>
@@ -182,9 +178,9 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
                 </dd>
               </div>
             </dl>
-            <Link href="/services" className="group mt-6 inline-flex flex-wrap items-center gap-x-2 text-[17px] text-fg-2">
+            <Link href="/services" className="group mt-7 inline-flex flex-wrap items-center gap-x-2 text-[1.1rem] text-fg-2">
               Not sure what you need?
-              <span className="inline-flex items-center gap-1.5 font-semibold text-foreground underline decoration-line-2 underline-offset-4 group-hover:decoration-foreground">
+              <span className="inline-flex items-center gap-1.5 font-bold text-foreground underline decoration-2 decoration-line-2 underline-offset-4 group-hover:decoration-foreground">
                 Browse our services
                 <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
@@ -192,8 +188,8 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
           </div>
         </div>
 
-        {/* Right: the form */}
-        <div className={`${CARD} p-6 py-10 sm:p-10 lg:col-span-7 lg:rounded-[40px] lg:p-14`}>
+        {/* Right: the form, on a sheet of the page's own ground. */}
+        <div className="on-ground land rounded-[var(--big)] px-5 py-10 max-lg:-mx-[calc(var(--gutter)-0.5rem)] sm:p-10 lg:col-span-7 lg:p-14" style={{ '--spin': '4deg' } as React.CSSProperties}>
           <form onSubmit={handleSubmit} className="space-y-6" aria-busy={isSubmitting}>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
@@ -296,10 +292,10 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`${BUTTON_PRIMARY} w-full disabled:cursor-not-allowed disabled:opacity-50`}
+              className="btn w-full !justify-between"
             >
-              <Send className="h-4 w-4" aria-hidden="true" />
               {isSubmitting ? 'Sending...' : 'Send Message'}
+              <Knob />
             </button>
             <p className="text-center text-[15px] text-fg-3">
               We use your details to reply to you. See our{' '}

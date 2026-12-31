@@ -4,7 +4,9 @@ import { findBannedTerms } from '../plain-language';
 import { PRODUCT_SITES } from '../product-sites';
 import { AVAILABILITY } from '../labels';
 import { SHOWCASE, type Tint } from '../showcase';
+import cutsFile from '../cuts.json';
 import revaxAddis from './revax-addis';
+import revaxStore from './revax-store';
 import revaxExport from './revax-export';
 import apexExamCenter from './apex-exam-center';
 import seniorAcademy from './senior-academy';
@@ -33,6 +35,7 @@ const ENTRIES: ProjectInput[] = [
   versaOps,
   safeframe,
   revaxAddis,
+  revaxStore,
   revaxExport,
   apexExamCenter,
   printonlineEt,
@@ -99,6 +102,9 @@ for (const [slug, url] of Object.entries(PRODUCT_SITES)) {
   if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(url)) throw new Error(`PRODUCT_SITES["${slug}"] must be an https URL, got "${url}"`);
 }
 
+// The small copies of the showcase pictures, for everything but a project's own page (scripts/make-cuts.mjs).
+const CUTS: Readonly<Record<string, Pick<GalleryImage, 'src' | 'width' | 'height'>>> = cutsFile.cuts;
+
 // How each project looks on a tile and at the top of its page (src/content/showcase.ts): every visible project has an
 // entry, and each picture it names is in that project's gallery and the right way up.
 for (const project of LOADED) {
@@ -111,6 +117,7 @@ for (const project of LOADED) {
     const image = project.gallery.find((item) => item.src === src);
     if (!image) throw new Error(`showcase.ts gives "${project.slug}" the picture ${src}, which is not in its gallery`);
     if (image.height > image.width !== portrait) throw new Error(`showcase.ts: ${src} is the wrong way up for its place`);
+    if (!CUTS[src]) throw new Error(`${src} has no small copy for cards: run "node scripts/make-cuts.mjs"`);
   }
 }
 
@@ -205,17 +212,19 @@ export interface ProjectCard {
   phones: GalleryImage[];
 }
 
-// A project's colour and lead pictures, resolved from its gallery.
+// A project's colour (its slug names its palette) and lead pictures, resolved from its gallery.
 export function showcase(project: Project): { tint: Tint; shot?: GalleryImage; phones: GalleryImage[] } {
-  const { tint, shot, phones = [] } = SHOWCASE[project.slug];
+  const { shot, phones = [] } = SHOWCASE[project.slug];
   return {
-    tint,
+    tint: project.slug,
     shot: shot ? getImage(project, shot) : undefined,
     phones: phones.flatMap((src) => getImage(project, src) ?? []),
   };
 }
 
 export function toCard(project: Project): ProjectCard {
+  const { tint, shot, phones } = showcase(project);
+  const small = (image: GalleryImage): GalleryImage => ({ ...image, ...CUTS[image.src] });
   return {
     slug: project.slug,
     href: projectPath(project),
@@ -236,6 +245,8 @@ export function toCard(project: Project): ProjectCard {
     live: Boolean(project.links.live),
     liveUrl: project.links.live,
     site: project.section === 'products' ? PRODUCT_SITES[project.slug] : undefined,
-    ...showcase(project),
+    tint,
+    shot: shot && small(shot),
+    phones: phones.map(small),
   };
 }

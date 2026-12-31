@@ -16,7 +16,7 @@ function desktopFit(image: Pick<GalleryImage, 'width' | 'height'>) {
 
 export function BrowserFrame({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-surface shadow-shot sm:rounded-[16px] ${className}`}>
+    <div className={`relative aspect-[16/10] w-full overflow-hidden rounded-[clamp(0.6rem,1.1vw,1.1rem)] bg-surface shadow-shot ${className}`}>
       {children}
     </div>
   );
@@ -64,7 +64,7 @@ export default function ProductShot({ image, sizes = '(max-width: 1024px) 100vw,
 
   if (fill && !isPortrait(image)) {
     return (
-      <div className={`relative h-full w-full overflow-hidden rounded-[10px] bg-surface shadow-shot sm:rounded-[16px] ${className}`}>
+      <div className={`relative h-full w-full overflow-hidden rounded-[clamp(0.6rem,1.1vw,1.1rem)] bg-surface shadow-shot ${className}`}>
         {picture('object-cover object-left-top')}
       </div>
     );
@@ -72,7 +72,7 @@ export default function ProductShot({ image, sizes = '(max-width: 1024px) 100vw,
   if (image.kind === 'mockup') {
     return (
       <div
-        className={`relative w-full overflow-hidden ${isPortrait(image) ? 'rounded-[18px]' : 'rounded-[10px] shadow-shot sm:rounded-[16px]'} ${className}`}
+        className={`relative w-full overflow-hidden ${isPortrait(image) ? 'rounded-[18px]' : 'rounded-[clamp(0.6rem,1.1vw,1.1rem)] shadow-shot'} ${className}`}
         style={{ aspectRatio: `${image.width} / ${image.height}` }}
       >
         {picture('object-cover')}
@@ -81,10 +81,4 @@ export default function ProductShot({ image, sizes = '(max-width: 1024px) 100vw,
   }
   if (isPortrait(image)) return <PhoneFrame className={className}>{picture('object-cover object-top')}</PhoneFrame>;
   return <BrowserFrame className={className}>{picture(desktopFit(image))}</BrowserFrame>;
-}
-
-// The one ornament on a panel: a single large flat circle, a shade off the panel's own colour. Place and size it with
-// `className`; it sits behind everything.
-export function Disc({ className = '' }: { className?: string }) {
-  return <span aria-hidden="true" className={`pointer-events-none absolute aspect-square rounded-full bg-disc ${className}`} />;
 }

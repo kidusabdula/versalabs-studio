@@ -1,12 +1,11 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import CallToAction from '@/components/sections/CallToAction';
 import { SectionHeader } from '@/components/sections/HomeSections';
 import { Reveal } from '@/components/ui/motion';
 import PageHero from '@/components/sections/PageHero';
-import { Disc } from '@/components/ui/ProductShot';
-import { BODY, BUTTON_PRIMARY, CARD, CONTAINER, H2, H3, LEAD, PANEL, PANEL_PAD, SECTION } from '@/components/ui/styles';
+import ButtonLink from '@/components/ui/Button';
+import { CONTAINER, LEAD, SECTION } from '@/components/ui/styles';
+import { tintClass } from '@/content/showcase';
 import { pageTiles } from '@/content/home';
 import { VERSA_OPS, VERSA_RENT, VERSA_ESTATE } from '@/content/product-names';
 import { VISIBLE_TEAM } from '@/content/team';
@@ -29,14 +28,14 @@ const OFFERS = [
     text: `Business software of our own. ${VERSA_ESTATE}, for real estate developers, is out now. Versa FX, for forex bureaus, is open as a live demo, and ${VERSA_OPS} and ${VERSA_RENT} are coming soon.`,
     href: '/products',
     link: 'See Our Products',
-    tint: 'tint-violet',
+    tint: 'lilac',
   },
   {
     title: 'Custom Software',
     text: 'When a ready-made product doesn’t fit, we build what your business needs: a custom ERP, an online store, a website or an AI tool.',
     href: '/services',
     link: 'See Our Services',
-    tint: 'tint-lime',
+    tint: 'mint',
   },
 ];
 
@@ -76,7 +75,7 @@ function Initials({ name }: { name: string }) {
     .join('');
   return (
     <div className="tint-stone flex h-full w-full items-center justify-center bg-background" aria-hidden="true">
-      <span className="font-display text-[88px] font-semibold tracking-[-0.05em] text-foreground">{initials}</span>
+      <span className="text-[clamp(5rem,11vw,11rem)] font-black tracking-[-0.06em] [font-stretch:112%] text-foreground">{initials}</span>
     </div>
   );
 }
@@ -85,97 +84,91 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About VersaLabs Studio"
-        title="A Product Studio"
-        accent="in Addis Ababa"
+        title="A Product Studio in Addis Ababa"
         text="VersaLabs Studio makes business software. We make products of our own and build custom systems for companies, organisations and events in Ethiopia and abroad, then help their teams put it to work."
         tiles={pageTiles('about')}
       />
 
-      <section aria-label="What we do" className={`${CONTAINER} pt-3 sm:pt-5`}>
+      <section aria-label="What we do" className="mt-3 px-3 sm:mt-5 sm:px-5">
         <ul className="grid gap-3 sm:gap-5 md:grid-cols-2">
           {OFFERS.map((offer) => (
-            <li key={offer.title} className={`${PANEL} ${offer.tint} flex flex-col items-start px-6 py-10 sm:px-10 md:py-14 lg:px-14`}>
-              <Disc className="-right-[24%] -bottom-[60%] w-[90%]" />
-              <h2 className={`${H2} relative`}>{offer.title}</h2>
-              <p className={`${LEAD} relative mt-5 mb-10 flex-1`}>{offer.text}</p>
-              <Link href={offer.href} className={`${BUTTON_PRIMARY} relative`}>
-                {offer.link}
-                <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
-              </Link>
+            <li key={offer.title} className={`grow ${tintClass(offer.tint)} flex flex-col items-start rounded-[var(--big)] bg-background px-7 py-12 text-foreground sm:px-10 lg:min-h-[34rem] lg:px-14 lg:py-14`}>
+              <h2 className="t2">{offer.title}</h2>
+              <p className={`${LEAD} mt-6 mb-12`}>{offer.text}</p>
+              <div className="mt-auto">
+                <ButtonLink href={offer.href}>{offer.link}</ButtonLink>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
       <section aria-labelledby="how-we-work-with-you" className={SECTION}>
-        <Reveal className={CONTAINER}>
-          <SectionHeader id="how-we-work-with-you" eyebrow="Our Approach" title="How We Work With You" />
-          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <div className={CONTAINER}>
+          <SectionHeader id="how-we-work-with-you" title="How We Work With You" />
+          <ul className="border-t-2 border-line">
             {PRINCIPLES.map((principle) => (
-              <li key={principle.title} className={`${CARD} p-6 md:p-8`}>
-                <h3 className={H3}>{principle.title}</h3>
-                <p className={`${BODY} mt-3`}>{principle.text}</p>
+              <li key={principle.title} className="border-b-2 border-line py-8 lg:py-11">
+                <Reveal className="grid gap-4 lg:grid-cols-12 lg:items-baseline lg:gap-14">
+                  <h3 className="t3 lg:col-span-7 lg:!text-[clamp(2.2rem,3.7vw,3.9rem)]">{principle.title}</h3>
+                  <p className={`${LEAD} lg:col-span-5`}>{principle.text}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </section>
 
-      <section aria-labelledby="team" className={SECTION}>
-        <Reveal className={CONTAINER}>
+      <section aria-labelledby="team" className="pb-[clamp(4.5rem,9vw,9rem)]">
+        <div className={CONTAINER}>
           <SectionHeader
             id="team"
-            eyebrow="People"
             title="The People You'll Work With"
             intro="A small team, so you work directly with the people designing and building your software."
           />
           <ul className="grid gap-3 sm:grid-cols-3 sm:gap-5">
-            {VISIBLE_TEAM.map((member) => (
-              <li key={member.name} className={`${CARD} flex h-full flex-col overflow-hidden`}>
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-2">
+            {VISIBLE_TEAM.map((member, i) => (
+              <li key={member.name} className={`grow ${tintClass(['cobalt', 'lilac', 'mint'][i % 3])} flex h-full flex-col overflow-clip rounded-[var(--big)] bg-background text-foreground`}>
+                <div className="relative aspect-[4/5] w-full overflow-clip bg-surface-2">
                   {member.portrait ? (
                     <Image
                       src={member.portrait}
                       alt={member.name}
                       fill
                       className="object-cover object-top"
-                      sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 33vw, 410px"
+                      sizes="(max-width: 640px) 90vw, 33vw"
                     />
                   ) : (
                     <Initials name={member.name} />
                   )}
                 </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-4 lg:p-6">
-                  <h3 className={H3}>{member.name}</h3>
-                  <p className="mt-1 text-[16px] font-medium text-accent">{member.role}</p>
-                  <p className={`${BODY} mt-3`}>{member.bio}</p>
+                <div className="flex flex-1 flex-col p-7 sm:p-5 lg:p-9">
+                  <h3 className="t3">{member.name}</h3>
+                  <p className="mt-2 text-[1.1rem] font-bold text-accent">{member.role}</p>
+                  <p className="mt-4 text-[1.0625rem] leading-[1.55] text-fg-2 text-pretty">{member.bio}</p>
                 </div>
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </section>
 
-      <section aria-labelledby="milestones" className={SECTION}>
-        <Reveal className={CONTAINER}>
-          <div className={`${PANEL} ink ${PANEL_PAD} grid gap-10 py-14 md:py-20 lg:grid-cols-12`}>
-            <h2 id="milestones" className={`${H2} lg:col-span-4`}>
-              Milestones
-            </h2>
-            <ol className="lg:col-span-8">
-              {MILESTONES.map((milestone) => (
-                <li
-                  key={milestone.event}
-                  className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-4 border-t border-line py-6 first:border-t-0 first:pt-2 md:grid-cols-[8rem_minmax(0,1fr)]"
-                >
-                  <span className="font-display text-[22px] font-semibold tracking-[-0.03em] text-accent md:text-[28px] md:leading-[1.2]">{milestone.year}</span>
-                  <p className="text-[18px] leading-[1.5] text-foreground md:text-[20px]">{milestone.event}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Reveal>
+      <section aria-labelledby="milestones" className="tint-citron relative mb-3 overflow-clip rounded-[var(--big)] bg-background text-foreground sm:mb-5">
+        <div className={`${CONTAINER} py-[clamp(4rem,8vw,8rem)]`}>
+          <h2 id="milestones" className="t2">
+            Milestones
+          </h2>
+          <ol className="mt-12 border-t-2 border-foreground lg:mt-16">
+            {MILESTONES.map((milestone) => (
+              <li key={milestone.event} className="border-b-2 border-foreground py-7 lg:py-9">
+                <Reveal className="grid gap-3 md:grid-cols-[minmax(12rem,0.8fr)_2fr] md:items-center md:gap-10">
+                  <span className="t2 !leading-[0.85]">{milestone.year}</span>
+                  <p className="text-[clamp(1.2rem,1.9vw,1.8rem)] font-semibold leading-[1.25] tracking-[-0.015em] text-pretty">{milestone.event}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <CallToAction show="senior-academy" />

@@ -18,9 +18,8 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="Proof That We Ship"
-        title="Client"
-        accent="Work"
+        title="Client Work"
+        tint="ink"
         text="The businesses we've built for, what they needed and what we delivered. The few that are our own builds are marked Studio Build, so they never read as a client's."
         tiles={pageTiles('work')}
       />

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import ImageLightbox from '@/components/ui/ImageLightbox';
 import ProductShot from '@/components/ui/ProductShot';
-import { BUTTON_SECONDARY } from '@/components/ui/styles';
+import { Knob } from '@/components/ui/Button';
 import type { GalleryImage } from '@/content/schema';
 import { isPortrait } from '@/lib/shots';
 import MediaCredit from './MediaCredit';
@@ -22,7 +22,7 @@ function Shot({ image, sizes, onOpen }: { image: GalleryImage; sizes: string; on
         type="button"
         onClick={onOpen}
         aria-label={`View full size: ${image.alt}`}
-        className="block w-full cursor-zoom-in rounded-[18px] text-left transition-transform duration-300 ease-out hover:-translate-y-1"
+        className="block w-full cursor-zoom-in rounded-[18px] text-left transition-transform duration-500 ease-[var(--spring)] hover:-rotate-1 hover:scale-[1.025]"
       >
         <ProductShot image={image} alt="" sizes={sizes} />
       </button>
@@ -60,7 +60,7 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
       {shownDesktop.length > 0 && (
         <ul className="grid gap-x-5 gap-y-12 md:grid-cols-2">
           {shownDesktop.map((image, i) => (
-            <li key={image.src} className={i === 0 && shownDesktop.length % 2 === 1 ? 'md:col-span-2' : ''}>
+            <li key={image.src} className={`grow ${i === 0 && shownDesktop.length % 2 === 1 ? 'md:col-span-2' : ''}`}>
               <Shot image={image} sizes="(max-width: 768px) calc(100vw - 40px), 590px" onOpen={() => openAt(image)} />
             </li>
           ))}
@@ -70,12 +70,12 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
         <ul
           className={`${shownDesktop.length > 0 ? 'mt-14' : ''} ${
             shownPhone.length < 3
-              ? 'flex justify-center gap-5 rounded-[24px] bg-surface-2 px-5 py-10 sm:gap-14 md:py-16 lg:rounded-[32px]'
+              ? 'flex justify-center gap-5 rounded-[var(--big)] bg-surface px-5 py-10 sm:gap-14 md:py-16'
               : `grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:gap-x-8 ${shownPhone.length % 3 === 0 ? '' : 'lg:grid-cols-4'}`
           }`}
         >
           {shownPhone.map((image) => (
-            <li key={image.src} className={shownPhone.length < 3 ? 'w-full max-w-[280px]' : ''}>
+            <li key={image.src} className={shownPhone.length < 3 ? 'w-full max-w-[280px]' : 'grow'}>
               <Shot image={image} sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 400px" onOpen={() => openAt(image)} />
             </li>
           ))}
@@ -83,8 +83,9 @@ export function ScreenGallery({ images, title }: { images: GalleryImage[]; title
       )}
       {hidden > 0 && (
         <div className="mt-12 text-center">
-          <button type="button" onClick={() => setShowAll(true)} className={BUTTON_SECONDARY}>
+          <button type="button" onClick={() => setShowAll(true)} className="btn">
             Show All {images.length} {images.every((image) => image.kind === 'screen') ? 'Screenshots' : 'Pictures'}
+            <Knob />
           </button>
         </div>
       )}

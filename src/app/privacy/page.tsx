@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CONTACT_EMAIL, pageMetadata } from '@/lib/site';
-import { CARD, CONTAINER, EYEBROW, H1, INLINE_LINK, LEAD } from '@/components/ui/styles';
+import PageHero from '@/components/sections/PageHero';
+import { CONTAINER, EYEBROW, INLINE_LINK } from '@/components/ui/styles';
 
 export const metadata = pageMetadata({
   title: 'Privacy',
@@ -19,9 +20,9 @@ const LAST_UPDATED = '31 October 2026';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-line py-10 md:grid-cols-12 md:gap-10">
-      <h2 className="font-display text-[24px] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground md:col-span-4">{title}</h2>
-      <div className="flex flex-col gap-4 text-[17px] leading-[1.65] text-fg-2 md:col-span-8">{children}</div>
+    <section className="grid gap-4 border-b-2 border-line py-10 last:border-b-0 md:grid-cols-12 md:gap-10">
+      <h2 className="t3 md:col-span-4">{title}</h2>
+      <div className="flex flex-col gap-4 max-w-[68ch] text-[1.12rem] leading-[1.6] text-fg-2 md:col-span-8">{children}</div>
     </section>
   );
 }
@@ -30,15 +31,14 @@ export default function PrivacyPage() {
   const googleAnalytics = Boolean(process.env.NEXT_PUBLIC_GA_ID);
 
   return (
-    <div className={`${CONTAINER} pt-3`}>
-      <article className={`${CARD} px-6 py-14 sm:px-10 md:py-20 lg:rounded-[40px] lg:px-24`}>
-        <p className={EYEBROW}>Last updated {LAST_UPDATED}</p>
-        <h1 className={`${H1} mt-5`}>Privacy Notice</h1>
-        <p className={`${LEAD} mt-6 mb-14`}>
-          This page explains what VersaLabs Studio, a software studio in Addis Ababa, Ethiopia, collects through
-          www.versalabs-studio.com, what we do with it and how to reach us about it. We keep it short because the site
-          collects very little.
-        </p>
+    <article>
+      <PageHero
+        title="Privacy Notice"
+        tint="ink"
+        text="This page explains what VersaLabs Studio, a software studio in Addis Ababa, Ethiopia, collects through www.versalabs-studio.com, what we do with it and how to reach us about it. We keep it short because the site collects very little."
+        aside={<p className={EYEBROW}>Last updated {LAST_UPDATED}</p>}
+      />
+      <div className={`${CONTAINER} pt-10 pb-[clamp(4rem,8vw,8rem)]`}>
 
         <Section title="The Contact Form">
           <p>
@@ -107,7 +107,7 @@ export default function PrivacyPage() {
             .
           </p>
         </Section>
-      </article>
-    </div>
+      </div>
+    </article>
   );
 }

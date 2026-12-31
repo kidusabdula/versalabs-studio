@@ -17,7 +17,7 @@ export function StatusDot({ status }: { status: ProjectStatus }) {
   return (
     <span
       aria-hidden="true"
-      className={`h-2.5 w-2.5 shrink-0 rounded-full ${status === 'Production' ? 'bg-ok' : 'border-2 border-dev'}`}
+      className={`h-3 w-3 shrink-0 rounded-full ${status === 'Production' ? 'bg-ok' : 'border-[3px] border-dev'}`}
     />
   );
 }

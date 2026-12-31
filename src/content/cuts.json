@@ -1,0 +1,211 @@
+{
+  "atlas": {
+    "src": "/images/cuts/atlas.webp",
+    "width": 240,
+    "height": 150,
+    "cols": 5,
+    "slugs": [
+      "versa-ops",
+      "versa-fx",
+      "versa-rent",
+      "safeframe",
+      "versa-estate",
+      "versalabs-ade",
+      "revax-addis",
+      "revax-store",
+      "revax-export",
+      "apex-exam-center",
+      "printonline-et",
+      "senior-academy",
+      "pavilion-360",
+      "oskaz-ecommerce",
+      "live-addis",
+      "pana-sport",
+      "tamem-kitfo",
+      "unlock-ethiopia-potential",
+      "minab-clothing"
+    ]
+  },
+  "cuts": {
+    "/images/versa-ops/mockup-order-phone.webp": {
+      "src": "/images/cuts/versa-ops-mockup-order-phone.webp",
+      "width": 420,
+      "height": 804
+    },
+    "/images/versa-fx/screen-dashboard-light-desktop.webp": {
+      "src": "/images/cuts/versa-fx-screen-dashboard-light-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/versa-rent/screen-arrears-desktop.webp": {
+      "src": "/images/cuts/versa-rent-screen-arrears-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/versa-rent/screen-arrears-mobile.webp": {
+      "src": "/images/cuts/versa-rent-screen-arrears-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/safeframe/screen-home-desktop.webp": {
+      "src": "/images/cuts/safeframe-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/safeframe/screen-home-mobile.webp": {
+      "src": "/images/cuts/safeframe-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/versa-estate/screen-stacking-plan-desktop.webp": {
+      "src": "/images/cuts/versa-estate-screen-stacking-plan-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/versa-estate/screen-units-mobile.webp": {
+      "src": "/images/cuts/versa-estate-screen-units-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/versalabs-ade/mockup-window.webp": {
+      "src": "/images/cuts/versalabs-ade-mockup-window.webp",
+      "width": 960,
+      "height": 375
+    },
+    "/images/revax-addis/screen-home-desktop.webp": {
+      "src": "/images/cuts/revax-addis-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/revax-addis/screen-home-mobile.webp": {
+      "src": "/images/cuts/revax-addis-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/revax-store/screen-products-desktop.webp": {
+      "src": "/images/cuts/revax-store-screen-products-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/revax-store/screen-products-mobile.webp": {
+      "src": "/images/cuts/revax-store-screen-products-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/revax-export/screen-home-desktop.webp": {
+      "src": "/images/cuts/revax-export-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/revax-export/screen-coffee-mobile.webp": {
+      "src": "/images/cuts/revax-export-screen-coffee-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/apex-exam-center/screen-home-desktop.webp": {
+      "src": "/images/cuts/apex-exam-center-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/apex-exam-center/screen-home-mobile.webp": {
+      "src": "/images/cuts/apex-exam-center-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/printonline-et/screen-04.webp": {
+      "src": "/images/cuts/printonline-et-screen-04.webp",
+      "width": 960,
+      "height": 540
+    },
+    "/images/printonline-et/screen-10.webp": {
+      "src": "/images/cuts/printonline-et-screen-10.webp",
+      "width": 420,
+      "height": 932
+    },
+    "/images/senior-academy/mockup-home.webp": {
+      "src": "/images/cuts/senior-academy-mockup-home.webp",
+      "width": 420,
+      "height": 714
+    },
+    "/images/senior-academy/mockup-games.webp": {
+      "src": "/images/cuts/senior-academy-mockup-games.webp",
+      "width": 420,
+      "height": 714
+    },
+    "/images/senior-academy/mockup-podium.webp": {
+      "src": "/images/cuts/senior-academy-mockup-podium.webp",
+      "width": 420,
+      "height": 714
+    },
+    "/images/pavilion-360/screen-home-desktop.webp": {
+      "src": "/images/cuts/pavilion-360-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/pavilion-360/screen-home-mobile.webp": {
+      "src": "/images/cuts/pavilion-360-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/oskaz-ecommerce/screen-cart-items-desktop.webp": {
+      "src": "/images/cuts/oskaz-ecommerce-screen-cart-items-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/oskaz-ecommerce/screen-cart-items-mobile.webp": {
+      "src": "/images/cuts/oskaz-ecommerce-screen-cart-items-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/live-addis/screen-home-desktop.webp": {
+      "src": "/images/cuts/live-addis-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/live-addis/screen-home-mobile.webp": {
+      "src": "/images/cuts/live-addis-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/pana-sport/screen-01.webp": {
+      "src": "/images/cuts/pana-sport-screen-01.webp",
+      "width": 960,
+      "height": 540
+    },
+    "/images/pana-sport/screen-23.webp": {
+      "src": "/images/cuts/pana-sport-screen-23.webp",
+      "width": 420,
+      "height": 932
+    },
+    "/images/tamem-kitfo/screen-menu-desktop.webp": {
+      "src": "/images/cuts/tamem-kitfo-screen-menu-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/tamem-kitfo/screen-home-mobile.webp": {
+      "src": "/images/cuts/tamem-kitfo-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    },
+    "/images/unlock-ethiopia-potential/screen-04.webp": {
+      "src": "/images/cuts/unlock-ethiopia-potential-screen-04.webp",
+      "width": 960,
+      "height": 540
+    },
+    "/images/unlock-ethiopia-potential/screen-10.webp": {
+      "src": "/images/cuts/unlock-ethiopia-potential-screen-10.webp",
+      "width": 420,
+      "height": 932
+    },
+    "/images/minab-clothing/screen-home-desktop.webp": {
+      "src": "/images/cuts/minab-clothing-screen-home-desktop.webp",
+      "width": 960,
+      "height": 600
+    },
+    "/images/minab-clothing/screen-home-mobile.webp": {
+      "src": "/images/cuts/minab-clothing-screen-home-mobile.webp",
+      "width": 420,
+      "height": 909
+    }
+  }
+}

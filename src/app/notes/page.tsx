@@ -1,7 +1,6 @@
-import Link from 'next/link';
 import { pageMetadata } from '@/lib/site';
 import PageHero from '@/components/sections/PageHero';
-import { BUTTON_PRIMARY, BUTTON_SECONDARY } from '@/components/ui/styles';
+import ButtonLink from '@/components/ui/Button';
 
 // Notes replaces the old "coming soon" blog. Until the first note is published it stays out of the index and the
 // sitemap.
@@ -15,17 +14,15 @@ export const metadata = pageMetadata({
 export default function NotesPage() {
   return (
     <PageHero
-      eyebrow="Notes"
-      title="News and"
-      accent="Updates"
+      title="News and Updates"
       text="Short news and updates on our products and client launches will be published here. There are no notes yet."
     >
-      <Link href="/products" className={BUTTON_PRIMARY}>
+      <ButtonLink href="/products">
         See Our Products
-      </Link>
-      <Link href="/work" className={BUTTON_SECONDARY}>
+      </ButtonLink>
+      <ButtonLink href="/work" ghost>
         See Client Work
-      </Link>
+      </ButtonLink>
     </PageHero>
   );
 }
