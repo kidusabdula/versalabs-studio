@@ -150,7 +150,7 @@ function FeatureCards({ features, className = '' }: { features: Feature[]; class
     <ul className={`grid gap-3 sm:grid-cols-2 sm:gap-5 ${columns} ${className}`}>
       {features.map((feature) => (
         <li key={feature.title} className="grow flex flex-col rounded-[var(--round)] bg-surface p-7 md:p-9 lg:min-h-[19rem]">
-          <h3 className="t3 !text-[clamp(1.5rem,2vw,1.9rem)]">{feature.title}</h3>
+          <h3 className="t3 !text-[clamp(1.35rem,1.75vw,1.9rem)]">{feature.title}</h3>
           <p className={`${BODY} mt-4 !text-[1.12rem] lg:mt-auto lg:pt-10`}>{feature.description}</p>
         </li>
       ))}

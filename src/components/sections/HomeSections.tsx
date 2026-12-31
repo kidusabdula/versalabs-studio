@@ -59,12 +59,12 @@ export function Statement({ products, clientProjects }: { products: number; clie
         <Read className="t2 max-w-[22ch] !leading-[1.04]">
           We are a small studio in Addis Ababa. We make software of our own, and we build it for companies here and abroad.
         </Read>
-        <ul className="mt-[clamp(3rem,6vw,6rem)] grid gap-3 sm:gap-5 lg:grid-cols-[1fr_1fr_1.45fr]">
+        <ul className="mt-[clamp(3rem,6vw,6rem)] grid gap-3 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.75fr)]">
           {blocks.map((block) => (
             <li key={block.label} className="grow">
               <Link href={block.href} className={`group ${tintClass(block.tint)} flex h-full items-end justify-between gap-4 overflow-clip rounded-[var(--big)] bg-background px-7 pt-8 pb-7 text-foreground lg:min-h-[clamp(15rem,24vw,24rem)] lg:px-9 lg:pb-9`}>
                 <span>
-                  <span className="block text-[clamp(5.2rem,12.4vw,13rem)] font-black leading-[0.8] tracking-[-0.06em] [font-stretch:112%]">{block.value}</span>{' '}
+                  <span className="block text-[clamp(5.2rem,11.4vw,13rem)] font-black leading-[0.8] tracking-[-0.06em] [font-stretch:112%]">{block.value}</span>{' '}
                   <span className="t4 mt-6 block">{block.label}</span>
                 </span>
                 <span className="round" aria-hidden="true">
