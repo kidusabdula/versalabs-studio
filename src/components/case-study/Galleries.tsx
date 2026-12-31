@@ -22,7 +22,7 @@ function Shot({ image, sizes, onOpen }: { image: GalleryImage; sizes: string; on
         type="button"
         onClick={onOpen}
         aria-label={`View full size: ${image.alt}`}
-        className="block w-full cursor-zoom-in rounded-[18px] text-left transition-transform duration-500 ease-[var(--spring)] hover:-rotate-1 hover:scale-[1.025]"
+        className="block w-full cursor-zoom-in rounded-[18px] text-left transition-transform duration-500 ease-[var(--spring)] hover:scale-[1.025]"
       >
         <ProductShot image={image} alt="" sizes={sizes} />
       </button>

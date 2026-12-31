@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Knob } from '@/components/ui/Button';
+import ChatButtons from '@/components/ui/ChatButtons';
+import { LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE } from '@/lib/contact-links';
 import { CONTAINER, INLINE_LINK, INPUT, LEAD } from '@/components/ui/styles';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import { BUDGETS, HONEYPOT_FIELD, PROJECT_TYPES } from '@/lib/contact-schema';
@@ -145,11 +147,22 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
         <div className="flex flex-col lg:col-span-5">
           <h1 className="t1 drop">Let&apos;s Talk</h1>
           <p className={`${LEAD} mt-7`}>
-            Ask for a demo of a product, or tell us about your project. We&apos;ll reply by email with how we would
-            approach it.
+            Message us on WhatsApp or Telegram, call, or fill in the form. Tell us what you sell or what you need, and
+            we&apos;ll reply with how we would approach it.
           </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ChatButtons large />
+          </div>
           <div className="mt-12 lg:mt-auto lg:pt-16">
             <dl>
+              <div className={INFO_ROW}>
+                <dt className={INFO_TERM}>Phone</dt>
+                <dd>
+                  <a href={PHONE.href} className={INFO_LINK}>
+                    {PHONE.display}
+                  </a>
+                </dd>
+              </div>
               <div className={INFO_ROW}>
                 <dt className={INFO_TERM}>Email</dt>
                 <dd className="break-words">
@@ -163,17 +176,13 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
                 <dd>Addis Ababa, Ethiopia</dd>
               </div>
               <div className={INFO_ROW}>
-                <dt className={INFO_TERM}>Replies</dt>
-                <dd>By email, from the team directly</dd>
-              </div>
-              <div className={INFO_ROW}>
-                <dt className={INFO_TERM}>Elsewhere</dt>
+                <dt className={INFO_TERM}>LinkedIn</dt>
                 <dd className="flex flex-wrap gap-x-5 gap-y-1">
-                  <a href="https://t.me/kidusabdula" target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
-                    Telegram<span className="sr-only"> (opens in a new tab)</span>
+                  <a href={LINKEDIN_COMPANY} target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
+                    VersaLabs<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
                   </a>
-                  <a href="https://linkedin.com/company/versalabs-studio" target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
-                    LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                  <a href={LINKEDIN_KIDUS} target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
+                    Kidus Abdula<span className="sr-only"> on LinkedIn (opens in a new tab)</span>
                   </a>
                 </dd>
               </div>
@@ -189,7 +198,7 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
         </div>
 
         {/* Right: the form, on a sheet of the page's own ground. */}
-        <div className="on-ground land rounded-[var(--big)] px-5 py-10 max-lg:-mx-[calc(var(--gutter)-0.5rem)] sm:p-10 lg:col-span-7 lg:p-14" style={{ '--spin': '4deg' } as React.CSSProperties}>
+        <div className="on-ground land rounded-[var(--big)] px-5 py-10 max-lg:-mx-[calc(var(--gutter)-0.5rem)] sm:p-10 lg:col-span-7 lg:p-14">
           <form onSubmit={handleSubmit} className="space-y-6" aria-busy={isSubmitting}>
             <div className="grid gap-6 sm:grid-cols-2">
               <div>

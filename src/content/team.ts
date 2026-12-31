@@ -7,6 +7,8 @@ export interface TeamMember {
   role: string;
   portrait?: string;
   bio: string;
+  // Kidus is the person clients talk to, so his card carries the ways to reach him.
+  contact?: boolean;
   visibility: 'show' | 'hide';
 }
 
@@ -16,6 +18,7 @@ export const TEAM: TeamMember[] = [
     role: 'Founder & Engineer',
     portrait: '/images/team/kidus-abdula.webp',
     bio: 'Leads VersaLabs Studio. Designs and builds business software from the first idea to launch, and cares about delivering it quickly and well.',
+    contact: true,
     visibility: 'show',
   },
   {

@@ -1,6 +1,7 @@
 import { cardBySlug, type ProjectCard } from '@/content/projects';
 import { tintClass, type Tint } from '@/content/showcase';
 import ButtonLink from '@/components/ui/Button';
+import ChatButtons from '@/components/ui/ChatButtons';
 import ProductShot from '@/components/ui/ProductShot';
 import { Reveal } from '@/components/ui/motion';
 import { CONTAINER, LEAD } from '@/components/ui/styles';
@@ -15,16 +16,9 @@ function ClosingScreens({ shot, phones }: Screens) {
     <div aria-hidden="true" className="relative h-[62vw] sm:h-[50vw] lg:h-auto lg:flex-1 lg:self-stretch">
       <div className="tilt absolute inset-0">
         {shot ? (
-          <>
             <div className="absolute top-0 left-0 w-[112%] lg:top-[16%] lg:left-[6%] lg:w-[130%]">
               <ProductShot image={shot} alt="" />
             </div>
-            {phone && (
-              <div className="absolute top-[12%] right-[2%] w-[30%] lg:top-[34%] lg:right-[14%] lg:w-[28%]">
-                <ProductShot image={phone} alt="" />
-              </div>
-            )}
-          </>
         ) : (
           <div className="absolute inset-x-0 top-0 flex justify-center gap-6 lg:top-[14%]">
             {[phone, second].filter(Boolean).map((image, i) => (
@@ -75,24 +69,21 @@ export function ClosingPanel({
   );
 }
 
-// A page's closing call to action: one primary action (talk to us) and one way to keep reading, which defaults to the
-// products. `show` is the project whose screens stand beside it.
+// A page's closing call to action: chat with us, or the form for anyone who would rather write it out. `show` is the project whose screens stand beside it.
 export default function CallToAction({
   title = 'Tell Us What Your Business Needs',
-  text = 'Ask for a demo of one of our products, or tell us about the software you have in mind. We reply by email.',
+  text = 'Ask for a demo of one of our products, or tell us about the store, website or system you have in mind.',
   show = 'versa-estate',
-  secondary = { href: '/products', label: 'See Our Products' },
 }: {
   title?: string;
   text?: string;
   show?: string;
-  secondary?: { href: string; label: string };
 }) {
   return (
     <ClosingPanel id="get-in-touch" title={title} text={text} screens={cardBySlug(show)}>
-      <ButtonLink href="/contact">Start a Project</ButtonLink>
-      <ButtonLink href={secondary.href} ghost>
-        {secondary.label}
+      <ChatButtons large />
+      <ButtonLink href="/contact" ghost>
+        Use the Form
       </ButtonLink>
     </ClosingPanel>
   );

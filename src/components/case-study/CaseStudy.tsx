@@ -8,6 +8,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { galleryRest, isPortrait } from '@/lib/shots';
 import { Reveal } from '@/components/ui/motion';
 import ButtonLink from '@/components/ui/Button';
+import ChatButtons from '@/components/ui/ChatButtons';
 import ProductShot from '@/components/ui/ProductShot';
 import { StatusBadge } from '@/components/ui/Badge';
 import Name from '@/components/ui/Name';
@@ -76,12 +77,12 @@ function LeadShots({ shot, phones }: { shot?: GalleryImage; phones: GalleryImage
     const phone = phones[0];
     return (
       <div className="relative mt-12 md:mt-16">
-        <div className="land" style={{ '--d': '0.05s', '--spin': '5deg' } as React.CSSProperties}>
+        <div className="land" style={{ '--d': '0.05s' } as React.CSSProperties}>
           <ProductShot image={shot} sizes="(max-width: 1368px) 90vw, 1400px" priority className={`!rounded-b-none ${phone ? 'lg:w-[90%]' : ''}`} />
         </div>
         {phone && (
           <div className="drift absolute right-0 -bottom-[7%] w-[25%] lg:w-[21%]" style={{ '--drift': '-7rem' } as React.CSSProperties}>
-            <div className="land" style={{ '--d': '0.28s', '--spin': '-14deg' } as React.CSSProperties}>
+            <div className="land" style={{ '--d': '0.28s' } as React.CSSProperties}>
               <ProductShot image={phone} alt="" eager />
             </div>
           </div>
@@ -93,7 +94,7 @@ function LeadShots({ shot, phones }: { shot?: GalleryImage; phones: GalleryImage
     <div className="mt-12 grid grid-cols-2 items-end gap-4 sm:grid-cols-3 sm:gap-8 md:mt-16 lg:gap-14">
       {phones.map((phone, i) => (
         <div key={phone.src} className={`${i === 2 ? 'max-sm:hidden' : ''} ${i === 1 ? '' : '-mb-[14%]'}`}>
-          <div className="land" style={{ '--d': `${0.05 + i * 0.12}s`, '--spin': `${(i - 1) * 12}deg` } as React.CSSProperties}>
+          <div className="land" style={{ '--d': `${0.05 + i * 0.12}s` } as React.CSSProperties}>
             <ProductShot image={phone} sizes="(max-width: 640px) 45vw, 380px" eager className="mx-auto max-w-[24rem]" />
           </div>
         </div>
@@ -400,6 +401,7 @@ export default function CaseStudy({ project, related }: { project: Project; rela
             screens={{ shot, phones }}
           >
             <Cta cta={cta} />
+            <ChatButtons about={project.title} />
             {site && (
               <ButtonLink href={site} external ghost>
                 Product Site
@@ -414,10 +416,8 @@ export default function CaseStudy({ project, related }: { project: Project; rela
             text="Tell us about your business and what you want to change. We'll reply with how we would approach it."
             screens={{ shot, phones }}
           >
+            <ChatButtons about={`something like ${project.title}`} large />
             <Cta cta={cta} />
-            <ButtonLink href="/work" ghost>
-              More Client Work
-            </ButtonLink>
           </ClosingPanel>
         )}
       </div>

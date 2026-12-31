@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { getProducts, projectPath } from '@/content/projects';
 import { STATUS_LABEL } from '@/content/labels';
 import { CONTACT_EMAIL } from '@/lib/site';
+import { GITHUB_KIDUS, LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE } from '@/lib/contact-links';
+import ChatButtons from '@/components/ui/ChatButtons';
 import { StatusDot } from '@/components/ui/Badge';
 import { CONTAINER } from '@/components/ui/styles';
 import Logo from './Logo';
@@ -14,6 +16,8 @@ const productLinks = getProducts().map((product) => ({
 }));
 
 const companyLinks = [
+  { label: 'Online Stores', href: '/online-stores' },
+  { label: 'Websites', href: '/websites' },
   { label: 'Products', href: '/products' },
   { label: 'Client Work', href: '/work' },
   { label: 'Services', href: '/services' },
@@ -23,10 +27,12 @@ const companyLinks = [
 ];
 
 const socialLinks = [
-  { label: 'LinkedIn', href: 'https://linkedin.com/company/versalabs-studio' },
-  { label: 'Telegram', href: 'https://t.me/kidusabdula' },
+  { label: 'VersaLabs on LinkedIn', href: LINKEDIN_COMPANY },
+  { label: 'Kidus on LinkedIn', href: LINKEDIN_KIDUS },
+  { label: 'GitHub', href: GITHUB_KIDUS },
 ];
 
+const DIRECT = 'inline-flex min-h-7 items-center text-[1.15rem] font-bold text-accent underline decoration-2 underline-offset-[6px]';
 const HEADING = 'mb-5 text-[1rem] font-bold text-fg-3';
 const LINK = 'inline-flex min-h-7 items-center text-[1.15rem] font-bold tracking-[-0.015em] text-foreground underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors hover:decoration-current';
 
@@ -37,9 +43,21 @@ export default function Footer() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="t3 max-w-[17ch]">Software for the way your business works.</p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="mt-8 inline-block text-[1.15rem] font-bold text-accent underline decoration-2 underline-offset-[6px]">
-              {CONTACT_EMAIL}
-            </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ChatButtons large />
+            </div>
+            <ul className="mt-8 flex flex-col items-start gap-3">
+              <li>
+                <a href={PHONE.href} className={DIRECT}>
+                  {PHONE.display}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className={DIRECT}>
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-7">
@@ -98,7 +116,7 @@ export default function Footer() {
 
       {/* The name across the whole width, standing on the page's last edge. */}
       <Link href="/" aria-label="VersaLabs Studio, home" className="rise group mt-6 flex items-end justify-center gap-[1.6vw] px-[var(--gutter)] md:mt-10">
-        <Logo className="mb-[2.1vw] h-[11.4vw] w-auto transition-transform duration-700 ease-[var(--spring)] group-hover:-rotate-12" />
+        <Logo className="mb-[2.1vw] h-[11.4vw] w-auto" />
         <span aria-hidden="true" className="-mb-[3.2vw] text-[16.2vw] font-black leading-[1.02] tracking-[-0.055em] [font-stretch:112%]">
           VersaLabs
         </span>

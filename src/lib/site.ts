@@ -5,9 +5,10 @@ export const SITE_URL = 'https://www.versalabs-studio.com';
 export const SITE_NAME = 'VersaLabs Studio';
 export const CONTACT_EMAIL = 'contact@versalabs-studio.com';
 export const DEFAULT_DESCRIPTION =
-  'VersaLabs Studio makes business software: ready-to-use products, and custom ERP systems, online stores, websites and AI tools built for your business. Based in Addis Ababa, Ethiopia.';
+  'VersaLabs Studio builds online stores, websites and business software for companies in Ethiopia and abroad. Based in Addis Ababa. Message us on WhatsApp or Telegram.';
 
-const DEFAULT_OG_IMAGE = { url: '/versalabs-logo.png', width: 1000, height: 1000, alt: SITE_NAME };
+// Drawn by src/app/opengraph-image.tsx.
+export const DEFAULT_OG_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: SITE_NAME };
 
 interface PageMetadataInput {
   title: string;
@@ -39,7 +40,7 @@ export function pageMetadata({ title, description, path, image, generatedImage, 
       ...(generatedImage ? {} : { images: [ogImage] }),
     },
     twitter: {
-      card: image || generatedImage ? 'summary_large_image' : 'summary',
+      card: 'summary_large_image',
       title: fullTitle,
       description,
       ...(generatedImage ? {} : { images: [ogImage.url] }),

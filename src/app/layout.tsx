@@ -4,8 +4,10 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FloatingChat from "@/components/layout/FloatingChat";
 import JsonLd from "@/components/case-study/JsonLd";
-import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, CONTACT_EMAIL } from "@/lib/site";
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, CONTACT_EMAIL } from "@/lib/site";
+import { GITHUB_KIDUS, LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE, TELEGRAM_URL } from "@/lib/contact-links";
 
 // display "optional": the fonts are preloaded, and a preloaded optional font is
 // either ready for the first paint or not used on that page view, so it never
@@ -28,7 +30,7 @@ const mona = Mona_Sans({
 // stays dark, from data-theme on <html> below. Wrapped in try because storage can be blocked.
 const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
-const DEFAULT_TITLE = `${SITE_NAME} | Business Software Products and Custom Builds`;
+const DEFAULT_TITLE = `Online Stores, Websites and Business Software in Ethiopia | ${SITE_NAME}`;
 
 // Pages override title, description, canonical and social cards through
 // pageMetadata() in src/lib/site.ts; these are the home page and fallbacks.
@@ -45,13 +47,13 @@ export const metadata: Metadata = {
     url: "/",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [{ url: "/versalabs-logo.png", width: 1000, height: 1000, alt: SITE_NAME }],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: ["/versalabs-logo.png"],
+    images: [DEFAULT_OG_IMAGE.url],
   },
 };
 
@@ -76,11 +78,23 @@ export default function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
             name: SITE_NAME,
             url: SITE_URL,
             logo: `${SITE_URL}/versalabs-logo.png`,
             description: DEFAULT_DESCRIPTION,
             email: CONTACT_EMAIL,
+            telephone: PHONE.display,
+            sameAs: [LINKEDIN_COMPANY],
+            founder: { "@type": "Person", name: "Kidus Abdula", sameAs: [LINKEDIN_KIDUS, GITHUB_KIDUS, TELEGRAM_URL] },
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "sales",
+              telephone: PHONE.display,
+              email: CONTACT_EMAIL,
+              availableLanguage: ["en", "am"],
+            },
+            areaServed: { "@type": "Country", name: "Ethiopia" },
             foundingDate: "2023",
             address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
           }}
@@ -97,6 +111,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <FloatingChat />
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <script

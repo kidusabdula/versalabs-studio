@@ -98,7 +98,7 @@ export function ProjectBar({ project, last }: { project: ProjectCard; last: bool
       </span>
       <span className="hidden w-[24rem] text-[1.12rem] leading-[1.35] text-fg-2 text-pretty lg:block min-[1400px]:mr-[14rem] min-[1400px]:w-[17rem]">{project.subtitle}</span>
       {project.shot && (
-        <span aria-hidden="true" className="absolute top-[calc(100%+3rem)] right-[8rem] hidden w-[13rem] rotate-6 transition-transform duration-500 ease-[var(--spring)] group-hover:-translate-y-[118%] group-hover:-rotate-3 min-[1400px]:block">
+        <span aria-hidden="true" className="absolute top-[calc(100%+3rem)] right-[8rem] hidden w-[13rem] transition-transform duration-500 ease-[var(--spring)] group-hover:-translate-y-[118%] min-[1400px]:block">
           <ProductShot image={project.shot} alt="" />
         </span>
       )}

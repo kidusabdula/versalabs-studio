@@ -76,14 +76,20 @@ solution, synergy, world-class, enterprise-grade.
 
 Products first, then client work as proof, then services.
 
-1. **Hero:** what we do, in one line, "Explore the Products" and "Start a Project", and an index of the products
-   with each one's status.
+1. **Hero:** what we do, in one line, "Get an Online Store" (the offer we lead with, Kidus 2026-12-31), WhatsApp and
+   Telegram, and a level row of three stores we built.
 2. **Our Products:** each product's name, its value in one line, what it covers, and its status.
 3. **Client Work:** three featured client stories (`src/content/home.ts`), then the rest as a list.
-4. **Services:** the four things we build for clients (custom ERP, online stores, websites, AI tools), each with
+4. **Services:** the four things we build for clients (online stores, websites, custom ERP, AI tools), each with
    examples from our work.
 5. **How We Work:** Discover, Design, Build, Launch.
-6. **Contact:** one invitation to talk.
+6. **Contact:** WhatsApp, Telegram or the form.
+
+### Offer Pages (`/online-stores`, `/websites`)
+
+Written for someone arriving from a search or a message (`src/content/offers.ts`): the offer and chat buttons, why it
+helps, proof from our own projects, what you get, how we work, and the questions people ask first. No prices, delivery
+times or testimonials. The questions on the page and in the search data come from the same list.
 
 ### Product Pages (`/products/<slug>`)
 

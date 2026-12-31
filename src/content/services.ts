@@ -23,6 +23,8 @@ export interface Service {
   short: string;
   // The colour of its icon and panel (src/app/palettes.css).
   tint: Tint;
+  // Its own page, when it has one (src/content/offers.ts).
+  page?: string;
   title: string;
   promise: string;
   description: string;
@@ -32,25 +34,10 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    id: 'erp',
-    short: 'Custom ERP',
-    tint: 'cobalt',
-    title: 'Custom ERP and Business Systems',
-    promise: 'One place to run sales, stock, production and accounts.',
-    description:
-      `We set up a business system around the way your company already works, so your team stops juggling spreadsheets, paper and chat threads. We are also building our own, ${VERSA_OPS}, for companies that make, sell or import goods.`,
-    benefits: [
-      'Customers, quotes, orders and invoices in one place',
-      'Stock you can trust across every store and warehouse',
-      'Production and purchasing that follow your own process',
-      'Reports your managers can read at a glance',
-    ],
-    examples: ['versa-ops', 'oskaz-ecommerce'],
-  },
-  {
     id: 'ecommerce',
     short: 'Online Stores',
     tint: 'citron',
+    page: '/online-stores',
     title: 'Online Stores and Ordering',
     promise: 'Sell online, take orders and get paid, the way your customers like to pay.',
     description:
@@ -67,6 +54,7 @@ export const SERVICES: Service[] = [
     id: 'website',
     short: 'Websites',
     tint: 'mint',
+    page: '/websites',
     title: 'Websites',
     promise: 'A website that explains who you are and brings people in.',
     description:
@@ -78,6 +66,22 @@ export const SERVICES: Service[] = [
       'Fast on a phone and easy to find on search engines',
     ],
     examples: ['apex-exam-center', 'revax-addis', 'revax-export', 'live-addis', 'pana-sport', 'pavilion-360', 'unlock-ethiopia-potential'],
+  },
+  {
+    id: 'erp',
+    short: 'Custom ERP',
+    tint: 'cobalt',
+    title: 'Custom ERP and Business Systems',
+    promise: 'One place to run sales, stock, production and accounts.',
+    description:
+      `We set up a business system around the way your company already works, so your team stops juggling spreadsheets, paper and chat threads. We are also building our own, ${VERSA_OPS}, for companies that make, sell or import goods.`,
+    benefits: [
+      'Customers, quotes, orders and invoices in one place',
+      'Stock you can trust across every store and warehouse',
+      'Production and purchasing that follow your own process',
+      'Reports your managers can read at a glance',
+    ],
+    examples: ['versa-ops', 'oskaz-ecommerce'],
   },
   {
     id: 'ai',

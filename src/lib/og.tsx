@@ -17,16 +17,9 @@ function palette(tint: string) {
   return { ground: read('bg'), disc: read('disc'), text: read('fg'), secondary: read('fg-2'), button: read('btn') };
 }
 
-// The social card for a project: its own panel, with the facts that matter in a link preview (title, one line on what
-// it is, type, status and year). Generated at build time from the project file, like the page itself.
-export function projectOgImage(project: Project | undefined) {
-  const title = project?.title ?? SITE_NAME;
-  const subtitle = project?.subtitle ?? '';
-  // A client's work carries no status, like its tile on the site.
-  const facts = project
-    ? [KIND_LABEL[project.kind], ...(project.section === 'products' ? [STATUS_LABEL[project.status]] : []), project.year].join('  ·  ')
-    : '';
-  const { ground, disc, text, secondary, button } = palette(project?.slug ?? 'ink');
+// The card itself: a panel in one palette with a large title, a line under it and a last line of facts.
+export function ogCard({ title, subtitle, facts, tint }: { title: string; subtitle: string; facts: string; tint: string }) {
+  const { ground, disc, text, secondary, button } = palette(tint);
 
   return new ImageResponse(
     (
@@ -64,4 +57,16 @@ export function projectOgImage(project: Project | undefined) {
     ),
     OG_SIZE,
   );
+}
+
+// The social card for a project: its own panel, with the facts that matter in a link preview (title, one line on what
+// it is, type, status and year). Generated at build time from the project file, like the page itself.
+export function projectOgImage(project: Project | undefined) {
+  const title = project?.title ?? SITE_NAME;
+  const subtitle = project?.subtitle ?? '';
+  // A client's work carries no status, like its tile on the site.
+  const facts = project
+    ? [KIND_LABEL[project.kind], ...(project.section === 'products' ? [STATUS_LABEL[project.status]] : []), project.year].join('  ·  ')
+    : '';
+  return ogCard({ title, subtitle, facts, tint: project?.slug ?? 'ink' });
 }

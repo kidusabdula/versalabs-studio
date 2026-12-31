@@ -252,6 +252,33 @@ body {
     background: transparent;
     box-shadow: inset 0 0 0 2px var(--fg);
   }
+  .btn-large {
+    min-height: 4.5rem;
+    padding: 0.6rem 0.6rem 0.6rem 2rem;
+    gap: 1.6rem;
+    font-size: 1.3rem;
+  }
+  .btn-large .knob {
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+  /* The chat apps keep their own colours on every sheet, so people know them at a glance. */
+  .btn-whatsapp,
+  .chat-whatsapp {
+    --face: #25d366;
+    --ink: #04220f;
+  }
+  .btn-telegram,
+  .chat-telegram {
+    --face: #4cb9ee;
+    --ink: #03202f;
+  }
+  .chat-whatsapp,
+  .chat-telegram {
+    background: var(--face);
+    color: var(--ink);
+    box-shadow: 0 0 0 3px var(--ink);
+  }
   .btn-small {
     min-height: 2.75rem;
     padding: 0.3rem 0.3rem 0.3rem 1.2rem;
@@ -340,10 +367,10 @@ body {
   }
   @media (hover: hover) {
     .group:hover .turn {
-      transform: rotate(-3.5deg) scale(1.05);
+      transform: scale(1.05);
     }
     .group:hover .turn-more {
-      transform: translateY(-6%) rotate(7deg) scale(1.08);
+      transform: translateY(-6%) scale(1.08);
     }
   }
 }
@@ -352,7 +379,7 @@ body {
    and grows but never fades, so it is readable in every frame. Without scroll-driven animations, or with reduced
    motion asked for, everything is simply in its place. */
 @media (prefers-reduced-motion: no-preference) {
-  /* The screens in a page's first view fly up into place, one after another (--d is each one's delay). */
+  /* The screens in a page's first view rise a little into place, always level, one after another (--d is each one's delay). */
   .land {
     animation: land 1.05s var(--spring) var(--d, 0s) backwards;
   }
@@ -420,7 +447,7 @@ body {
 
 @keyframes land {
   from {
-    transform: translateY(70vh) rotate(var(--spin, 14deg)) scale(0.72);
+    transform: translateY(3.5rem);
   }
 }
 @keyframes drop {
@@ -440,12 +467,12 @@ body {
 }
 @keyframes tilt {
   from {
-    transform: perspective(90rem) rotateX(24deg) scale(0.86);
+    transform: translateY(3rem);
   }
 }
 @keyframes drift {
   to {
-    transform: translateY(var(--drift, -8rem)) rotate(var(--turn, 0deg));
+    transform: translateY(var(--drift, -8rem));
   }
 }
 @keyframes strip {
@@ -468,13 +495,13 @@ body {
 }
 @keyframes roll {
   from {
-    transform: translateX(22%) rotate(12deg) scale(0.86);
+    transform: translateX(22%) scale(0.86);
   }
   50% {
     transform: none;
   }
   to {
-    transform: translateX(-22%) rotate(-12deg) scale(0.86);
+    transform: translateX(-22%) scale(0.86);
   }
 }
 

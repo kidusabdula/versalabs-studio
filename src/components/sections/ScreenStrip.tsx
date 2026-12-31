@@ -12,7 +12,7 @@ export default function ScreenStrip({ tiles }: { tiles: ProjectCard[] }) {
           <div
             key={tile.slug}
             className={`${tintClass(tile.tint)} land relative h-[46vw] w-[64vw] shrink-0 overflow-clip rounded-t-[var(--round)] bg-background sm:h-[16rem] sm:w-[24rem] lg:h-[clamp(15rem,21vw,23rem)] lg:w-[clamp(24rem,33vw,36rem)]`}
-            style={{ '--d': `${0.05 + i * 0.08}s`, '--spin': '6deg' } as React.CSSProperties}
+            style={{ '--d': `${0.05 + i * 0.08}s` } as React.CSSProperties}
           >
             {tile.shot ? (
               <div className="absolute top-[13%] left-[9%] w-[100%]">

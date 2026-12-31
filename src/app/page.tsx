@@ -18,7 +18,7 @@ export default function Home() {
       <WorkSection featured={featuredWork()} more={moreWork()} />
       <ServicesSection services={services} />
       <HowWeWork steps={HOW_WE_WORK} />
-      <CallToAction secondary={{ href: '/work', label: 'See Client Work' }} />
+      <CallToAction />
     </>
   );
 }

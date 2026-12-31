@@ -3,8 +3,8 @@
 ## 1. Sheets of Colour, Real Screens, Movement
 
 Version 4 (31 December 2026), modelled at Kidus's request on the Revax Export site: a page is a stack of full-width
-sheets of flat colour with large round corners, very wide and heavy headings, and real screens that fly in, turn and
-stack as the page scrolls.
+sheets of flat colour with large round corners, very wide and heavy headings, and real screens, always level and never
+piled up (Kidus, 2026-12-31).
 
 - **Every project owns its colours, from its own site.** The card, the whole project page, its related links and its
   social card use the same two palettes, so a visitor who clicks a green card lands on a green page.
@@ -64,7 +64,10 @@ their colours in both themes.
 
 - **`ButtonLink` / `.btn`** (`ui/Button.tsx`): a pill with a round arrow, whose disc fills the pill on hover. `ghost` is
   the second choice; `external` opens a new tab and says so. `.round` is the same arrow alone.
-- **`Hero`, `Deck`** (home): screens landing on cobalt; the products as a swiped deck.
+- **`Hero`, `Deck`** (home): a level row of online stores on cobalt; the products as a swiped deck.
+- **`ChatButtons`, `FloatingChat`:** WhatsApp and Telegram in their own colours, with the first message already typed.
+  The floating pair hides while the page's own buttons are on screen. All numbers and links are in
+  `src/lib/contact-links.ts`.
 - **`PageHero`:** a sheet with the page's name, and a `ScreenStrip` that slides sideways with the scroll.
 - **`ProjectTile` / `ProjectBar`:** a project as a tile, or as a bar in an overlapping stack.
 - **`ProductRows`, `ServicesSection`:** full-width sheets that slide over one another.
@@ -100,10 +103,11 @@ their colours in both themes.
 All in `globals.css`, driven by the scroll position with no script. Only `Deck` uses JavaScript. No pinned or canvas scenes:
 the home page's was removed at Kidus's request (2026-12-31).
 
-- **First view:** `.land` (screens fly up into place) and `.drop` (the heading).
-- **On scroll:** `.rise` / `Reveal`, `.grow` (tiles), `.tilt` (screens stand up), `.drift`, `.strip`, `Read` (a sentence
+- **First view:** `.land` (screens rise a little into place) and `.drop` (the heading).
+- **On scroll:** `.rise` / `Reveal`, `.grow` (tiles), `.tilt` (screens rise), `.drift`, `.strip`, `Read` (a sentence
   fills in word by word), `.draw` (the line down the steps).
-- **On hover:** `.turn` and `.turn-more` lift and turn a tile's screens.
+- **On hover:** `.turn` and `.turn-more` lift a tile's screens.
+- **Nothing is rotated**, at rest or on the way in.
 - **Clip, never hide:** `animation-timeline: view()` follows the nearest scroll container, and `overflow: hidden` makes
   one. Anything holding these classes uses `overflow-clip`.
 - **Reduced motion** turns all of it off.

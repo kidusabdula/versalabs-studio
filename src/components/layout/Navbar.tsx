@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import ButtonLink from '@/components/ui/Button';
+import ChatButtons from '@/components/ui/ChatButtons';
 import { CONTAINER, ICON_BUTTON } from '@/components/ui/styles';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 
-// Products first, then the proof, then what we build to order.
+// The offer we lead with (Kidus, 2026-12-31), then the products, the proof and what else we build.
 const NAV_LINKS = [
+  { href: '/online-stores', label: 'Online Stores' },
   { href: '/products', label: 'Products' },
   { href: '/work', label: 'Client Work' },
   { href: '/services', label: 'Services' },
@@ -69,9 +71,10 @@ export default function Navbar() {
           <span className="text-[1.15rem] font-extrabold tracking-[-0.03em] [font-stretch:112%]">VersaLabs Studio</span>
         </Link>
 
-        <ul className="hidden h-full items-center gap-8 lg:flex xl:gap-10">
+        <ul className="hidden h-full items-center gap-5 whitespace-nowrap lg:flex xl:gap-9">
+          {/* Contact waits for a wide screen: Start a Project beside it opens the same page. */}
           {NAV_LINKS.map(({ href, label }) => (
-            <li key={href} className="h-full">
+            <li key={href} className={`h-full ${href === '/contact' ? 'max-xl:hidden' : ''}`}>
               <Link
                 href={href}
                 aria-current={isActive(href) ? 'page' : undefined}
@@ -128,6 +131,9 @@ export default function Navbar() {
         <ButtonLink href="/contact" onClick={() => setOpen(false)} className="mt-8 w-full !justify-between">
           Start a Project
         </ButtonLink>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <ChatButtons className="!justify-between" />
+        </div>
       </div>
     </header>
   );

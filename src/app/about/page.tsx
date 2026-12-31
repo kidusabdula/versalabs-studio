@@ -4,6 +4,8 @@ import { SectionHeader } from '@/components/sections/HomeSections';
 import { Reveal } from '@/components/ui/motion';
 import PageHero from '@/components/sections/PageHero';
 import ButtonLink from '@/components/ui/Button';
+import ChatButtons from '@/components/ui/ChatButtons';
+import { LINKEDIN_KIDUS } from '@/lib/contact-links';
 import { CONTAINER, LEAD, SECTION } from '@/components/ui/styles';
 import { tintClass } from '@/content/showcase';
 import { pageTiles } from '@/content/home';
@@ -146,6 +148,14 @@ export default function AboutPage() {
                   <h3 className="t3">{member.name}</h3>
                   <p className="mt-2 text-[1.1rem] font-bold text-accent">{member.role}</p>
                   <p className="mt-4 text-[1.0625rem] leading-[1.55] text-fg-2 text-pretty">{member.bio}</p>
+                  {member.contact && (
+                    <div className="mt-7 flex flex-wrap gap-2.5">
+                      <ChatButtons />
+                      <ButtonLink href={LINKEDIN_KIDUS} external ghost>
+                        LinkedIn
+                      </ButtonLink>
+                    </div>
+                  )}
                 </div>
               </li>
             ))}

@@ -93,7 +93,8 @@ export default function PrivacyPage() {
 
         <Section title="Links to Other Sites">
           <p>
-            Our pages link to live client sites, demos and our profiles on LinkedIn and Telegram. Those
+            Our pages link to live client sites, demos and our profiles on LinkedIn, Telegram and
+            GitHub. If you message us on WhatsApp or Telegram, that app handles the conversation under its own terms. Those
             sites have their own privacy practices, which this notice doesn&apos;t cover.
           </p>
         </Section>
