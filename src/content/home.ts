@@ -20,6 +20,7 @@ const PAGE_TILES = {
 // screen. Images are served as they are, so the full screens would be far too heavy here. A project without one shows
 // its initial.
 const THUMBS: Readonly<Record<string, string>> = {
+  'revax-export': '/images/thumbs/revax-export.webp',
   'oskaz-ecommerce': '/images/thumbs/oskaz-ecommerce.webp',
   'live-addis': '/images/thumbs/live-addis.webp',
   'pana-sport': '/images/thumbs/pana-sport.webp',

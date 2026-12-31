@@ -38,6 +38,7 @@ export const SHOWCASE: Readonly<Record<string, Showcase>> = Object.fromEntries([
   of('versalabs-ade', 'lime', 'mockup-window'),
   // Client work
   of('revax-addis', 'sky', 'screen-home-desktop', ['screen-shop-mobile']),
+  of('revax-export', 'lemon', 'screen-home-desktop', ['screen-coffee-mobile']),
   of('apex-exam-center', 'navy', 'screen-home-desktop', ['screen-home-mobile']),
   of('printonline-et', 'orange', 'screen-04', ['screen-10']),
   of('senior-academy', 'cobalt', undefined, ['mockup-home', 'mockup-games', 'mockup-podium']),

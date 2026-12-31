@@ -5,6 +5,7 @@ import { PRODUCT_SITES } from '../product-sites';
 import { AVAILABILITY } from '../labels';
 import { SHOWCASE, type Tint } from '../showcase';
 import revaxAddis from './revax-addis';
+import revaxExport from './revax-export';
 import apexExamCenter from './apex-exam-center';
 import seniorAcademy from './senior-academy';
 import versaOps from './versa-ops';
@@ -32,6 +33,7 @@ const ENTRIES: ProjectInput[] = [
   versaOps,
   safeframe,
   revaxAddis,
+  revaxExport,
   apexExamCenter,
   printonlineEt,
   seniorAcademy,

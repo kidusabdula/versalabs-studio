@@ -77,7 +77,7 @@ export const SERVICES: Service[] = [
       'Content your team can update without us',
       'Fast on a phone and easy to find on search engines',
     ],
-    examples: ['apex-exam-center', 'revax-addis', 'live-addis', 'pana-sport', 'pavilion-360', 'unlock-ethiopia-potential'],
+    examples: ['apex-exam-center', 'revax-addis', 'revax-export', 'live-addis', 'pana-sport', 'pavilion-360', 'unlock-ethiopia-potential'],
   },
   {
     id: 'ai',
