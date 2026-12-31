@@ -72,7 +72,7 @@ export function ClosingPanel({
 // A page's closing call to action: chat with us, or the form for anyone who would rather write it out. `show` is the project whose screens stand beside it.
 export default function CallToAction({
   title = 'Tell Us What Your Business Needs',
-  text = 'Ask for a demo of one of our products, or tell us about the store, website or system you have in mind.',
+  text = 'Ask for a demo of one of our products, or tell us about the software you have in mind.',
   show = 'versa-estate',
 }: {
   title?: string;

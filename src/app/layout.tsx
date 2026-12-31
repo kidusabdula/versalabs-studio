@@ -30,7 +30,7 @@ const mona = Mona_Sans({
 // stays dark, from data-theme on <html> below. Wrapped in try because storage can be blocked.
 const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
-const DEFAULT_TITLE = `Online Stores, Websites and Business Software in Ethiopia | ${SITE_NAME}`;
+const DEFAULT_TITLE = `Business Software and Custom Systems in Ethiopia | ${SITE_NAME}`;
 
 // Pages override title, description, canonical and social cards through
 // pageMetadata() in src/lib/site.ts; these are the home page and fallbacks.

@@ -9,9 +9,8 @@ import { CONTAINER, ICON_BUTTON } from '@/components/ui/styles';
 import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 
-// The offer we lead with (Kidus, 2026-12-31), then the products, the proof and what else we build.
+// Products first, then the proof, then what we build to order.
 const NAV_LINKS = [
-  { href: '/online-stores', label: 'Online Stores' },
   { href: '/products', label: 'Products' },
   { href: '/work', label: 'Client Work' },
   { href: '/services', label: 'Services' },
@@ -71,10 +70,9 @@ export default function Navbar() {
           <span className="text-[1.15rem] font-extrabold tracking-[-0.03em] [font-stretch:112%]">VersaLabs Studio</span>
         </Link>
 
-        <ul className="hidden h-full items-center gap-5 whitespace-nowrap lg:flex xl:gap-9">
-          {/* Contact waits for a wide screen: Start a Project beside it opens the same page. */}
+        <ul className="hidden h-full items-center gap-8 lg:flex xl:gap-10">
           {NAV_LINKS.map(({ href, label }) => (
-            <li key={href} className={`h-full ${href === '/contact' ? 'max-xl:hidden' : ''}`}>
+            <li key={href} className="h-full">
               <Link
                 href={href}
                 aria-current={isActive(href) ? 'page' : undefined}

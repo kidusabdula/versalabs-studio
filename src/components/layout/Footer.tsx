@@ -16,8 +16,6 @@ const productLinks = getProducts().map((product) => ({
 }));
 
 const companyLinks = [
-  { label: 'Online Stores', href: '/online-stores' },
-  { label: 'Websites', href: '/websites' },
   { label: 'Products', href: '/products' },
   { label: 'Client Work', href: '/work' },
   { label: 'Services', href: '/services' },

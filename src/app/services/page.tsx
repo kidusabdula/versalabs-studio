@@ -73,13 +73,8 @@ export default function ServicesPage() {
                   </h2>
                   <p className="t4 mt-6 max-w-[34ch] !text-[clamp(1.3rem,1.7vw,1.7rem)]">{service.promise}</p>
                   <p className={`${LEAD} mt-5`}>{service.description}</p>
-                  <div className="mt-10 flex flex-wrap gap-3">
+                  <div className="mt-10">
                     <ButtonLink href={`/contact?service=${service.id}`}>Talk to Us About {service.short}</ButtonLink>
-                    {service.page && (
-                      <ButtonLink href={service.page} ghost>
-                        More About {service.short}
-                      </ButtonLink>
-                    )}
                   </div>
                 </div>
                 <div className="flex flex-col justify-between gap-12 lg:col-span-5">
@@ -131,7 +126,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CallToAction show="revax-store" />
+      <CallToAction show="revax-store" secondary={{ href: '/products', label: 'See Our Products' }} />
     </>
   );
 }

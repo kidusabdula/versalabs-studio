@@ -4,8 +4,8 @@ import { cardBySlug, getProjectBySlug, getProjectsInSection, toCard, type Projec
 // leaving a gap. The rest of /work follows them as bars. PrintOnline stays featured (Kidus, 2026-11-04).
 const FEATURED_WORK = ['revax-export', 'apex-exam-center', 'printonline-et', 'senior-academy', 'pavilion-360', 'revax-store'];
 
-// The level row in the home page's first view: online stores, the offer we lead with. A phone shows only the first.
-const HERO_TILES = ['printonline-et', 'revax-store', 'tamem-kitfo'];
+// The level row in the home page's first view: our own products. A phone shows only the first.
+const HERO_TILES = ['versa-estate', 'versa-fx', 'safeframe'];
 
 // The strip of screens under the heading of the other main pages. Each page shows different projects, and never the
 // ones its own first tiles show.

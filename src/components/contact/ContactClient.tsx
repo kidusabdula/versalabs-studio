@@ -147,7 +147,7 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
         <div className="flex flex-col lg:col-span-5">
           <h1 className="t1 drop">Let&apos;s Talk</h1>
           <p className={`${LEAD} mt-7`}>
-            Message us on WhatsApp or Telegram, call, or fill in the form. Tell us what you sell or what you need, and
+            Message us on WhatsApp or Telegram, call, or fill in the form. Ask for a demo of a product, or tell us about your project, and
             we&apos;ll reply with how we would approach it.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

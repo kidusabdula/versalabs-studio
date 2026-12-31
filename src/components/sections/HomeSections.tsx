@@ -155,7 +155,7 @@ export function ServicesSection({ services }: { services: (Service & { exampleLi
                 <h3 className="t2 max-w-[13ch]">{service.title}</h3>
                 <p className="t4 mt-6 max-w-[34ch] text-fg-2">{service.promise}</p>
                 <div className="mt-9 lg:mt-auto lg:pt-10">
-                  <ButtonLink href={service.page ?? `/services#${service.id}`}>About {service.short}</ButtonLink>
+                  <ButtonLink href={`/services#${service.id}`}>About {service.short}</ButtonLink>
                 </div>
               </div>
               <div className="flex flex-col justify-between gap-10 lg:col-span-5">

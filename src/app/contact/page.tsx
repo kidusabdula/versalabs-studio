@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/site';
 export const metadata = pageMetadata({
   title: 'Contact',
   description:
-    'Message VersaLabs Studio on WhatsApp or Telegram, call +251 933 019 585, or send the form. Ask about an online store, a website, a custom system or a product demo.',
+    'Message VersaLabs Studio on WhatsApp or Telegram, call +251 933 019 585, or send the form. Ask for a product demo, or about a custom ERP, an online store, a website or an AI tool.',
   path: '/contact',
 });
 
