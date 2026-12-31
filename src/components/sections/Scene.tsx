@@ -10,7 +10,8 @@ import { useEffect, useRef } from 'react';
 // The links and their names are ordinary HTML in a grid; the canvas only draws the screens, over the same grid. The
 // scroll position alone decides what is drawn, so it runs backwards too. With no script, or with reduced motion, there
 // is no canvas and no pinning: each link shows its picture (`.scene` in src/app/globals.css). Focusing a link moves
-// everything to its stack at once, so nobody tabs to something they can't see.
+// everything to its stack at once, so nobody tabs to something they can't see. The links carry an aria-label because the
+// visible names are hidden until the stacks land.
 
 export interface SceneAtlas {
   src: string;
@@ -244,7 +245,7 @@ export default function Scene({ projects, atlas }: { projects: SceneProject[]; a
         <ul className="relative mt-6 grid flex-1 grid-cols-3 gap-x-3 gap-y-3 sm:grid-cols-4 lg:mt-4 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-4">
           {projects.map((project) => (
             <li key={project.slug} className="flex min-h-0">
-              <Link href={project.href} className="stack group flex min-h-0 w-full flex-col rounded-2xl">
+              <Link href={project.href} aria-label={project.title} className="stack group flex min-h-0 w-full flex-col rounded-2xl">
                 <span data-stack className="relative block min-h-[4.5rem] flex-1">
                   <Image src={project.picture} alt="" fill sizes="200px" loading="lazy" className="stack-still rounded-xl object-contain object-bottom" />
                 </span>
