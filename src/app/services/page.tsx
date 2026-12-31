@@ -126,7 +126,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <CallToAction show="revax-store" secondary={{ href: '/products', label: 'See Our Products' }} />
+      <CallToAction show="revax-store" />
     </>
   );
 }

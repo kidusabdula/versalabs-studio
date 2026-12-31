@@ -76,7 +76,7 @@ solution, synergy, world-class, enterprise-grade.
 
 Products first, then client work as proof, then services.
 
-1. **Hero:** what we do, in one line, "Explore the Products", WhatsApp and Telegram, and a level row of three of our products.
+1. **Hero:** what we do, in one line, "Explore the Products", WhatsApp and Telegram, and one of our products shown whole at full width.
    Products stay up front; online stores get no page or emphasis of their own (Kidus, 2026-12-31).
 2. **Our Products:** each product's name, its value in one line, what it covers, and its status.
 3. **Client Work:** three featured client stories (`src/content/home.ts`), then the rest as a list.

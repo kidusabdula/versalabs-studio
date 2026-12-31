@@ -64,7 +64,7 @@ their colours in both themes.
 
 - **`ButtonLink` / `.btn`** (`ui/Button.tsx`): a pill with a round arrow, whose disc fills the pill on hover. `ghost` is
   the second choice; `external` opens a new tab and says so. `.round` is the same arrow alone.
-- **`Hero`, `Deck`** (home): a level row of our products on cobalt; the products as a swiped deck.
+- **`Hero`, `Deck`** (home): one product screen, whole and at full width, on cobalt; the products as a swiped deck.
 - **`ChatButtons`, `FloatingChat`:** WhatsApp and Telegram in their own colours, with the first message already typed.
   The floating pair hides while the page's own buttons are on screen. All numbers and links are in
   `src/lib/contact-links.ts`.
