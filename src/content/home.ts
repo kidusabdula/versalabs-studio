@@ -4,9 +4,6 @@ import { cardBySlug, getProjectBySlug, getProjectsInSection, toCard, type Projec
 // leaving a gap. The rest of /work follows them as bars. PrintOnline stays featured (Kidus, 2026-11-04).
 const FEATURED_WORK = ['revax-export', 'apex-exam-center', 'printonline-et', 'senior-academy', 'pavilion-360', 'revax-store'];
 
-// The product whose screen fills the home page's first view. It needs a desktop shot.
-const HERO_PRODUCT = 'versa-estate';
-
 // The strip of screens under the heading of the other main pages. Each page shows different projects, and never the
 // ones its own first tiles show.
 const PAGE_TILES = {
@@ -19,12 +16,6 @@ function visible(slug: string, where: string) {
   const project = getProjectBySlug(slug);
   if (!project) throw new Error(`${where} names "${slug}", but no visible project has that slug.`);
   return project;
-}
-
-export function heroProduct(): ProjectCard {
-  const card = toCard(visible(HERO_PRODUCT, 'HERO_PRODUCT'));
-  if (!card.shot) throw new Error(`HERO_PRODUCT "${HERO_PRODUCT}" has no desktop shot.`);
-  return card;
 }
 
 export function pageTiles(page: keyof typeof PAGE_TILES): ProjectCard[] {
