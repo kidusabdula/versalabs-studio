@@ -7,7 +7,7 @@ import Footer from "@/components/layout/Footer";
 import FloatingChat from "@/components/layout/FloatingChat";
 import JsonLd from "@/components/case-study/JsonLd";
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, CONTACT_EMAIL } from "@/lib/site";
-import { GITHUB_KIDUS, LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE, TELEGRAM_URL } from "@/lib/contact-links";
+import { GITHUB_KIDUS, LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE, TELEGRAM_CHANNEL, TELEGRAM_URL } from "@/lib/contact-links";
 
 // display "optional": the fonts are preloaded, and a preloaded optional font is
 // either ready for the first paint or not used on that page view, so it never
@@ -85,7 +85,7 @@ export default function RootLayout({
             description: DEFAULT_DESCRIPTION,
             email: CONTACT_EMAIL,
             telephone: PHONE.display,
-            sameAs: [LINKEDIN_COMPANY],
+            sameAs: [LINKEDIN_COMPANY, TELEGRAM_CHANNEL],
             founder: { "@type": "Person", name: "Kidus Abdula", sameAs: [LINKEDIN_KIDUS, GITHUB_KIDUS, TELEGRAM_URL] },
             contactPoint: {
               "@type": "ContactPoint",

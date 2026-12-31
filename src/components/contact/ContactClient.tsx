@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Knob } from '@/components/ui/Button';
 import ChatButtons from '@/components/ui/ChatButtons';
-import { LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE } from '@/lib/contact-links';
+import { LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE, TELEGRAM_CHANNEL } from '@/lib/contact-links';
 import { CONTAINER, INLINE_LINK, INPUT, LEAD } from '@/components/ui/styles';
 import { ArrowRight, CheckCircle } from 'lucide-react';
 import { BUDGETS, HONEYPOT_FIELD, PROJECT_TYPES } from '@/lib/contact-schema';
@@ -174,6 +174,14 @@ export default function ContactClient({ topics = {} }: { topics?: Record<string,
               <div className={INFO_ROW}>
                 <dt className={INFO_TERM}>Location</dt>
                 <dd>Addis Ababa, Ethiopia</dd>
+              </div>
+              <div className={INFO_ROW}>
+                <dt className={INFO_TERM}>Channel</dt>
+                <dd>
+                  <a href={TELEGRAM_CHANNEL} target="_blank" rel="noopener noreferrer" className={INFO_LINK}>
+                    VersaLabs on Telegram<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </dd>
               </div>
               <div className={INFO_ROW}>
                 <dt className={INFO_TERM}>LinkedIn</dt>

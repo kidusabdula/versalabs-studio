@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getProducts, projectPath } from '@/content/projects';
 import { STATUS_LABEL } from '@/content/labels';
 import { CONTACT_EMAIL } from '@/lib/site';
-import { GITHUB_KIDUS, LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE } from '@/lib/contact-links';
+import { GITHUB_KIDUS, LINKEDIN_COMPANY, LINKEDIN_KIDUS, PHONE, TELEGRAM_CHANNEL } from '@/lib/contact-links';
 import ChatButtons from '@/components/ui/ChatButtons';
 import { StatusDot } from '@/components/ui/Badge';
 import { CONTAINER } from '@/components/ui/styles';
@@ -25,6 +25,7 @@ const companyLinks = [
 ];
 
 const socialLinks = [
+  { label: 'Telegram Channel', href: TELEGRAM_CHANNEL },
   { label: 'VersaLabs on LinkedIn', href: LINKEDIN_COMPANY },
   { label: 'Kidus on LinkedIn', href: LINKEDIN_KIDUS },
   { label: 'GitHub', href: GITHUB_KIDUS },

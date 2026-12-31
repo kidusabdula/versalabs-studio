@@ -8,6 +8,8 @@ export const LINKEDIN_COMPANY = 'https://www.linkedin.com/company/versalabs-stud
 export const LINKEDIN_KIDUS = 'https://www.linkedin.com/in/kidus-abdula-194382199';
 export const GITHUB_KIDUS = 'https://github.com/kidusabdula';
 export const TELEGRAM_URL = `https://t.me/${TELEGRAM_USER}`;
+// Our public channel, for following along. The Telegram buttons open a chat with Kidus instead.
+export const TELEGRAM_CHANNEL = 'https://t.me/versalabs_studio';
 
 // The chat opens with this already typed; the visitor can change it before sending. It names what they were looking at.
 export function chatMessage(about?: string): string {
