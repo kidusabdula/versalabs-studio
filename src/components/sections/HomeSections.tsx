@@ -11,7 +11,7 @@ import Name from '@/components/ui/Name';
 import ServiceIcon from '@/components/ui/ServiceIcon';
 import { CONTAINER, LEAD, PILL, PILL_IDLE, SECTION, TEXT_LINK } from '@/components/ui/styles';
 
-// The home page below the first view and the scene: who we are in one sentence, the products, the client work, what we
+// The home page below the first view: who we are in one sentence, the products, the client work, what we
 // build to order, how we work. Rendered on the server; the movement is CSS (src/app/globals.css).
 
 // A section's heading, with its introduction and a link beside it on a desktop.

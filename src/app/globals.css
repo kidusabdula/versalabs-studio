@@ -478,48 +478,6 @@ body {
   }
 }
 
-/* ── The home page's scene ── Pinned while its screens form the mark and fall into stacks
-   (src/components/sections/Scene.tsx). With no script or with reduced motion it is a plain grid of links. */
-.scene-stage {
-  position: relative;
-}
-.scene canvas {
-  display: none;
-}
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .scene {
-    height: 330svh;
-  }
-  .scene-stage {
-    position: sticky;
-    top: var(--header);
-    height: calc(100svh - var(--header));
-  }
-  .scene canvas {
-    display: block;
-  }
-  .scene .stack-still {
-    display: none;
-  }
-  /* The names arrive with their stacks, and can't be clicked before. */
-  .scene .stack {
-    pointer-events: none;
-  }
-  .scene .stack-name {
-    visibility: hidden;
-    transform: translateY(0.8rem);
-    transition: transform 0.4s var(--spring);
-  }
-  .scene [data-landed="true"] .stack {
-    pointer-events: auto;
-  }
-  .scene [data-landed="true"] .stack-name,
-  .scene .stack:focus-visible .stack-name {
-    visibility: visible;
-    transform: none;
-  }
-}
-
 /* The full-size viewer cross-fades its images. */
 @keyframes fade-in {
   from {

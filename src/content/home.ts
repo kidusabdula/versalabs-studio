@@ -43,15 +43,10 @@ export function moreWork(): ProjectCard[] {
     .map(toCard);
 }
 
-// The client projects that fall into stacks in the home page's scene, and how much there is of each kind of work. The
-// numbers are counted from the project files, so they are always true.
-export function sceneProjects(): { slug: string; title: string; href: string; picture: string }[] {
-  return getProjectsInSection('work')
-    .filter((project) => project.kind === 'client')
-    .map(toCard)
-    .map(({ slug, title, href, shot, phones }) => ({ slug, title, href, picture: (shot ?? phones[0]).src }));
-}
-
+// How much there is of each kind of work, counted from the project files so the numbers are always true.
 export function counts() {
-  return { products: getProjectsInSection('products').length, clientProjects: sceneProjects().length };
+  return {
+    products: getProjectsInSection('products').length,
+    clientProjects: getProjectsInSection('work').filter((project) => project.kind === 'client').length,
+  };
 }

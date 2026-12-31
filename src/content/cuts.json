@@ -1,31 +1,4 @@
 {
-  "atlas": {
-    "src": "/images/cuts/atlas.webp",
-    "width": 240,
-    "height": 150,
-    "cols": 5,
-    "slugs": [
-      "versa-ops",
-      "versa-fx",
-      "versa-rent",
-      "safeframe",
-      "versa-estate",
-      "versalabs-ade",
-      "revax-addis",
-      "revax-store",
-      "revax-export",
-      "apex-exam-center",
-      "printonline-et",
-      "senior-academy",
-      "pavilion-360",
-      "oskaz-ecommerce",
-      "live-addis",
-      "pana-sport",
-      "tamem-kitfo",
-      "unlock-ethiopia-potential",
-      "minab-clothing"
-    ]
-  },
   "cuts": {
     "/images/versa-ops/mockup-order-phone.webp": {
       "src": "/images/cuts/versa-ops-mockup-order-phone.webp",

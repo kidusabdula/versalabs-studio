@@ -51,7 +51,7 @@ their colours in both themes.
 - **One family:** Mona Sans, one variable file with its width axis, preloaded with `display: optional`.
 - **Headings:** `.t1` (a page's name), `.t2` (a section, or a long page name), `.t3` (a tile or a card), `.t4` (a
   subtitle). Extra bold, set wide, tight, balanced, in Title Case.
-- **Text** (`styles.ts`): `LEAD`, `BODY`, `LABEL`. Nothing under 13px, and only the scene's names go that small.
+- **Text** (`styles.ts`): `LEAD`, `BODY`, `LABEL`. Nothing under 13px.
 - **Names** with a hyphen go through `<Name>`, so "E-Commerce" is never split across two lines.
 
 ### Layout
@@ -64,8 +64,7 @@ their colours in both themes.
 
 - **`ButtonLink` / `.btn`** (`ui/Button.tsx`): a pill with a round arrow, whose disc fills the pill on hover. `ghost` is
   the second choice; `external` opens a new tab and says so. `.round` is the same arrow alone.
-- **`Hero`, `Scene`, `Deck`** (home): screens landing on cobalt; the pinned scene, where screens from every client
-  project form the VersaLabs mark and fall into one linked stack each; the products as a swiped deck.
+- **`Hero`, `Deck`** (home): screens landing on cobalt; the products as a swiped deck.
 - **`PageHero`:** a sheet with the page's name, and a `ScreenStrip` that slides sideways with the scroll.
 - **`ProjectTile` / `ProjectBar`:** a project as a tile, or as a bar in an overlapping stack.
 - **`ProductRows`, `ServicesSection`:** full-width sheets that slide over one another.
@@ -84,7 +83,7 @@ their colours in both themes.
   sits in a plain bezel. No drawn browser bar.
 - **What leads a project** is set in `src/content/showcase.ts`: a desktop shot with a phone in front of it, or up to
   three phones.
-- **Small copies:** tiles use `public/images/cuts/`, and the scene uses one sheet, `cuts/atlas.webp`. Run
+- **Small copies:** tiles use `public/images/cuts/`. Run
   `node scripts/make-cuts.mjs` after changing a lead picture. The build fails if one is missing.
 - **The gallery** shows the screens not already on the page, then "Show All".
 - **No layout shift:** every frame has a fixed shape before its image loads. The lead shot is fetched first
@@ -98,7 +97,8 @@ their colours in both themes.
 
 ## 5. Motion
 
-All in `globals.css`, driven by the scroll position with no script. Only `Scene` and `Deck` use JavaScript.
+All in `globals.css`, driven by the scroll position with no script. Only `Deck` uses JavaScript. No pinned or canvas scenes:
+the home page's was removed at Kidus's request (2026-12-31).
 
 - **First view:** `.land` (screens fly up into place) and `.drop` (the heading).
 - **On scroll:** `.rise` / `Reveal`, `.grow` (tiles), `.tilt` (screens stand up), `.drift`, `.strip`, `Read` (a sentence
@@ -106,8 +106,7 @@ All in `globals.css`, driven by the scroll position with no script. Only `Scene`
 - **On hover:** `.turn` and `.turn-more` lift and turn a tile's screens.
 - **Clip, never hide:** `animation-timeline: view()` follows the nearest scroll container, and `overflow: hidden` makes
   one. Anything holding these classes uses `overflow-clip`.
-- **Reduced motion** turns all of it off, and the scene becomes a plain grid of links. The same grid shows with no
-  script.
+- **Reduced motion** turns all of it off.
 - **Recordings** (`LoopVideo`): muted, with a poster, playing only in view, with a pause button.
 - **The viewer** (`ImageLightbox`) keeps the focus inside, closes on Escape and returns the focus.
 

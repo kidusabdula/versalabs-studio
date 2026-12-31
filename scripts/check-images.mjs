@@ -29,7 +29,7 @@ for (const file of fs.readdirSync(contentDir)) {
 
 // The small copies made by scripts/make-cuts.mjs are named in src/content/cuts.json.
 const cuts = JSON.parse(fs.readFileSync(path.join(root, 'src', 'content', 'cuts.json'), 'utf8'));
-for (const { src } of [cuts.atlas, ...Object.values(cuts.cuts)]) listed.add(src);
+for (const { src } of Object.values(cuts.cuts)) listed.add(src);
 
 const problems = [];
 const onDisk = new Set();
